@@ -1,0 +1,830 @@
+<!--
+  Три напрями дизайну (крок new-work, /impeccable) — ВЕРСІЯ 4.
+  v1: «не той настрій» + «занадто безпечно/генерично».
+  v2: виправила масштаб виконання, але прибрала вино цілком —
+  «забули що тут основна тема все ж вино».
+  v3: повернула вино через колір/фото, обережно (пляшково-зелений,
+  мулений баклажановий) — обережність і була проблемою.
+  v4: користувач дав 6 реальних референсів галузі напряму
+  (concept/references.md, «Раунд 4»): drinkavaline.com, giustiwine.com,
+  3 Dribbble-шоти (Muriano, VineWinner, Vintage Vines), Chateau
+  Noireval (зображення). Висновок: справжні, якісні сайти виноробень
+  упевнено використовують серифний (деколи курсивний) дисплейний
+  шрифт, глибокий винний/бордовий колір і реальне фото виноградника
+  чи пляшки — і це НЕ «AI-кліше», якщо виконано стримано й з реальним
+  контентом. Перевірка «чи вгадується з категорії» стосується
+  лінивого ВИКОНАННЯ, не самої мови галузі — v2–v3 захищались від не
+  того.
+
+  Три напрями:
+  - A «Estate Ledger» — світлий, тепле фото виноградника (Giusti Wine
+    / Muriano), капітель-серифний заголовок, мулений бордовий акцент.
+  - B «Cellar Noir» — темний, реальне фото пляшки (VineWinner /
+    Chateau Noireval), курсивний серифний вордмарк, тонка золота лінія.
+  - C «Vintner's Press» — оверсайз бордовий серифний дисплей
+    (Vintage Vines), кругла печатка-бейдж довіри.
+  + D «Estate Press» — перший мікс A+C: фото виноградника з A +
+  оверсайз Playfair Display з C, колір між акцентами обох (#7C1F2C).
+  + E «Estate Reserve» — користувач уточнив мікс: «кольори C і
+  шрифти A» буквально — палітра C (#8A1F2E, кремовий папір) на
+  шарі й шрифтах A (Cormorant small-caps, не оверсайз Playfair,
+  той самий layout і фото виноградника).
+  + F «Vintner's Mark» — ОБРАНО. Фінальне уточнення користувача:
+  шрифт заголовків від A (витонченіший), колір від C (винна гама),
+  а структура теж від C («лаконічніший» — без фото, щільний бордовий
+  блок, бейдж). На відміну від E, тут немає фото виноградника; ключове
+  число подано шрифтом IBM Plex Mono, не дисплейним серифом — для
+  чіткості цифр (окрема вимога користувача в наступному кроці).
+  Дані в ключовому блоці — ті самі в усіх шести.
+  Жоден не вигадує неправдивих даних і не ставить ілюстрацію НА МІСЦІ
+  факт-блоку (DESIGN.md, «Не хочу») — ілюстративні/декоративні штрихи
+  (золота лінія, печатка) лишаються поряд із реальними даними, не
+  замість них.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VH Selection — design directions v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<style>
+  :root { --page-bg: #e4e1da; --page-ink: #17140f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page-bg); color: var(--page-ink); font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  .page-head { max-width: 1440px; margin: 0 auto; padding: 28px 24px 8px; }
+  .page-head h1 { font-size: 20px; margin: 0 0 6px; }
+  .page-head p { font-size: 14px; color: #46423b; margin: 0 0 4px; max-width: 80ch; }
+  .page-head .v-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #17140f; color: #fff; padding: 2px 8px; border-radius: 3px; margin-right: 8px; }
+  .lanes { max-width: 1440px; margin: 0 auto; padding: 16px 24px 64px; display: flex; gap: 20px; align-items: flex-start; overflow-x: auto; }
+  .direction { width: 450px; flex: 0 0 450px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.16); }
+  .d-head { padding: 18px 20px 16px; }
+  .d-head .label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+  .d-head h2 { margin: 2px 0 6px; font-size: 23px; }
+  .d-head .note { font-size: 12.5px; opacity: .8; margin: 0; }
+  .d-body { padding: 20px; display: flex; flex-direction: column; gap: 22px; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatch { display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: var(--mono); }
+  .swatch i { width: 16px; height: 16px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+
+  .type-sample .font-name { font-size: 12px; opacity: .85; margin: 0 0 4px; font-family: "IBM Plex Mono", monospace; }
+  .type-sample .display-line { font-family: var(--display); line-height: 1; margin: 0 0 10px; }
+  .type-sample table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+  .type-sample td { padding: 5px 6px; font-variant-numeric: tabular-nums; }
+  .type-sample td.num { text-align: right; font-weight: 700; }
+
+  .badge { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 108px; height: 108px; border-radius: 50%; text-align: center; line-height: 1.2; }
+  .badge .b1 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .badge .b2 { font-family: var(--display); font-size: 16px; font-weight: 700; margin: 3px 0; }
+  .badge .b3 { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+
+  .block-card { padding: 0; overflow: hidden; }
+  .block-card .hero-copy { padding: 20px 20px 16px; }
+  .block-card h3 { font-family: var(--display); line-height: 1.1; margin: 0 0 10px; }
+  .block-card .disclaimer { font-size: 11.5px; opacity: .75; margin: 10px 0 0; }
+  .fact-row { display: flex; align-items: baseline; gap: 10px; padding: 14px 20px; }
+  .fact-row .fact-num { font-family: var(--display); font-weight: 700; line-height: .9; }
+  .fact-row .fact-label { font-size: 12.5px; max-width: 18ch; }
+  .bars { display: flex; flex-direction: column; gap: 10px; padding: 0 20px 20px; }
+  .bar-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; }
+  .bar-track { grid-column: 1 / -1; height: 8px; overflow: hidden; background: rgba(0,0,0,.08); }
+  .bar-fill { height: 100%; }
+  .bar-val { font-family: var(--mono); font-weight: 700; font-size: 12.5px; }
+
+  .cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn-main { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; font-weight: 700; padding: 12px 18px; border: none; cursor: pointer; border-radius: var(--radius-btn); display: inline-flex; align-items: center; gap: 7px; }
+
+  .status-group { display: flex; flex-direction: column; gap: 8px; }
+  .status-group .ent-label { font-size: 11px; opacity: .65; text-transform: uppercase; letter-spacing: .06em; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { font-size: 11.5px; padding: 5px 10px; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .pill .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .empty-frame { border: 1.5px dashed; padding: 20px; text-align: center; }
+  .empty-frame .caption { font-size: 12px; font-style: italic; opacity: .8; margin: 0 0 10px; }
+  .empty-frame p.msg { font-size: 13px; margin: 0 0 12px; }
+  .btn-ghost { font-size: 12.5px; font-weight: 700; padding: 8px 15px; border-radius: var(--radius-btn); display: inline-block; background: transparent; }
+
+  .icon-row { display: flex; gap: 14px; font-size: 20px; }
+  .photo-credit { font-size: 12px; padding: 6px 20px 0; opacity: .8; }
+
+  /* ================= A — Estate Ledger ================= */
+  .direction--a {
+    --bg: #f2ede3; --surface: #faf7f1; --ink: #211c17; --ink-soft: #6a6258;
+    --accent: #6b1f2a; --accent-soft: #ecdddc;
+    --radius-btn: 2px;
+    --display: "Cormorant", serif; --mono: "IBM Plex Mono", monospace;
+    background: var(--bg); color: var(--ink);
+  }
+  .direction--a .d-head { background: var(--surface); border-bottom: 1px solid #ddd3c4; }
+  .direction--a .type-sample .display-line { font-size: 40px; font-weight: 600; letter-spacing: .02em; font-variant: small-caps; }
+  .direction--a .block-card {
+    background:
+      linear-gradient(180deg, rgba(20,15,8,.6) 0%, rgba(20,15,8,.8) 85%),
+      url('https://images.unsplash.com/photo-1761489179799-c8ecad6ec719?w=1200&q=70&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+    border: 1px solid #ddd3c4;
+  }
+  .direction--a .block-card h3 { font-size: 27px; font-weight: 600; color: #fff; font-variant: small-caps; letter-spacing: .02em; }
+  .direction--a .block-card .disclaimer { color: #e8e2d8; }
+  .direction--a .fact-row { background: rgba(107,31,42,.82); border-top: 1px solid rgba(255,255,255,.2); }
+  .direction--a .fact-row .fact-num { font-size: 52px; color: #fff; }
+  .direction--a .fact-row .fact-label { color: #f3e9e8; }
+  .direction--a .btn-main { background: var(--accent); color: #fff; }
+  .direction--a .btn-ghost { border: 1.5px solid var(--ink); color: var(--ink); }
+  .direction--a .bar-fill { background: var(--accent); }
+  .direction--a .empty-frame { border-color: #ddd3c4; background: var(--surface); }
+  .direction--a .icon-row { color: var(--accent); }
+  .direction--a .pill { background: var(--accent-soft); color: var(--accent); }
+  .direction--a .pill.neutral { background: #e8e2d6; color: var(--ink-soft); }
+  .direction--a .pill.done { background: var(--ink); color: #fff; }
+  .direction--a .pill .dot { background: var(--accent); }
+  .direction--a .pill.done .dot { background: #fff; }
+  .direction--a .pill.neutral .dot { background: var(--ink-soft); }
+  .direction--a .badge { border: 1.5px solid var(--accent); color: var(--accent); background: var(--surface); }
+
+  /* ================= B — Cellar Noir ================= */
+  .direction--b {
+    --bg: #110d0a; --surface: #1c1612; --ink: #f2ece4; --ink-soft: #a89f93;
+    --border: #332a22; --accent: #c9962f; --accent-soft: #3a2e1a;
+    --radius-btn: 999px;
+    --display: "Playfair Display", serif; --mono: "IBM Plex Mono", monospace;
+    background: var(--bg); color: var(--ink);
+  }
+  .direction--b .d-head { background: var(--surface); border-bottom: 1px solid var(--border); position: relative; }
+  .direction--b .d-head::after { content: ""; position: absolute; top: 0; right: 18px; width: 1px; height: 100%; background: linear-gradient(var(--accent), transparent); transform: rotate(12deg); opacity: .6; }
+  .direction--b .type-sample .display-line { font-style: italic; font-size: 36px; font-weight: 600; }
+  .direction--b .block-card {
+    background:
+      linear-gradient(180deg, rgba(8,6,4,.25) 0%, rgba(8,6,4,.92) 82%),
+      url('https://images.unsplash.com/photo-1626895903360-fef8b970c8de?w=1200&q=70&auto=format&fit=crop');
+    background-size: cover; background-position: center 30%;
+    border: 1px solid var(--border);
+  }
+  .direction--b .block-card h3 { font-size: 24px; font-style: italic; font-weight: 600; color: #fff; }
+  .direction--b .block-card .disclaimer { color: #cfc6ba; }
+  .direction--b .fact-row { background: rgba(201,150,47,.14); border-top: 1px solid rgba(201,150,47,.35); border-bottom: 1px solid rgba(201,150,47,.35); }
+  .direction--b .fact-row .fact-num { font-size: 50px; color: var(--accent); font-style: italic; }
+  .direction--b .fact-row .fact-label { color: #f2ece4; }
+  .direction--b .btn-main { background: var(--accent); color: #1c1104; box-shadow: 0 4px 16px rgba(201,150,47,.3); }
+  .direction--b .btn-ghost { border: 1px solid var(--border); color: var(--ink); }
+  .direction--b .bar-fill { background: var(--accent); }
+  .direction--b .empty-frame { border-color: var(--border); background: var(--surface); }
+  .direction--b .icon-row { color: var(--accent); }
+  .direction--b .pill { background: var(--accent-soft); color: #e8c37a; }
+  .direction--b .pill.neutral { background: var(--border); color: var(--ink-soft); }
+  .direction--b .pill.done { background: #2a2016; color: var(--accent); }
+  .direction--b .pill .dot { background: #e8c37a; }
+  .direction--b .pill.done .dot { background: var(--accent); }
+  .direction--b .pill.neutral .dot { background: var(--ink-soft); }
+  .direction--b .badge { border: 1px solid var(--accent); color: var(--accent); background: var(--surface); }
+
+  /* ================= C — Vintner's Press ================= */
+  .direction--c {
+    --bg: #f4ede1; --surface: #faf5ec; --ink: #241c16; --ink-soft: #5c5345;
+    --accent: #8a1f2e; --accent-soft: #f1dcdd;
+    --radius-btn: 0px;
+    --display: "Playfair Display", serif; --mono: "DM Sans", sans-serif;
+    background: var(--bg); color: var(--ink);
+  }
+  .direction--c .d-head { background: var(--accent); color: #fff; }
+  .direction--c .d-head .note { color: #f3dadd; }
+  .direction--c .type-sample .display-line { font-size: 46px; font-weight: 800; color: var(--accent); }
+  .direction--c .block-card { background: var(--surface); border: 3px solid var(--accent); }
+  .direction--c .block-card h3 { font-size: 26px; font-weight: 700; }
+  .direction--c .fact-row { background: var(--accent); color: #fff; }
+  .direction--c .fact-row .fact-num { font-size: 58px; }
+  .direction--c .btn-main { background: var(--accent); color: #fff; }
+  .direction--c .btn-ghost { border: 2px solid var(--accent); color: var(--accent); }
+  .direction--c .bar-fill { background: var(--accent); }
+  .direction--c .empty-frame { border-color: var(--accent); background: var(--surface); border-width: 2px; border-style: solid; }
+  .direction--c .icon-row { color: var(--accent); }
+  .direction--c .pill { background: var(--accent-soft); color: var(--accent); }
+  .direction--c .pill.neutral { background: #ece3d6; color: var(--ink-soft); }
+  .direction--c .pill.done { background: var(--ink); color: #fff; }
+  .direction--c .pill .dot { background: var(--accent); }
+  .direction--c .pill.done .dot { background: #fff; }
+  .direction--c .pill.neutral .dot { background: var(--ink-soft); }
+  .direction--c .badge { border: 2px solid var(--accent); color: var(--accent); background: var(--surface); }
+
+  /* ================= D — Estate Press (mix of A + C) ================= */
+  .direction--d {
+    --bg: #f3ece0; --surface: #faf6ee; --ink: #221b15; --ink-soft: #5c5345;
+    --accent: #7c1f2c; --accent-soft: #efdbdc;
+    --radius-btn: 1px;
+    --display: "Playfair Display", serif; --mono: "IBM Plex Mono", monospace;
+    background: var(--bg); color: var(--ink);
+  }
+  .direction--d .d-head {
+    background:
+      linear-gradient(180deg, rgba(20,13,8,.62) 0%, rgba(20,13,8,.85) 100%),
+      url('https://images.unsplash.com/photo-1761489179799-c8ecad6ec719?w=800&q=70&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+  }
+  .direction--d .d-head .label, .direction--d .d-head h2, .direction--d .d-head .note { color: #fff; }
+  .direction--d .d-head h2 { font-family: var(--display); font-weight: 800; font-size: 28px; }
+  .direction--d .type-sample .display-line { font-size: 44px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+  .direction--d .type-sample .display-line + p { font-family: "Cormorant", serif; font-variant: small-caps; font-size: 18px; font-weight: 600; letter-spacing: .03em; margin: 0 0 10px; }
+  .direction--d .block-card {
+    background:
+      linear-gradient(180deg, rgba(20,13,8,.6) 0%, rgba(20,13,8,.85) 88%),
+      url('https://images.unsplash.com/photo-1761489179799-c8ecad6ec719?w=1200&q=70&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+    border: 1px solid #ddd0c0;
+  }
+  .direction--d .block-card h3 { font-size: 30px; font-weight: 800; color: #fff; }
+  .direction--d .block-card .disclaimer { color: #ecdfd8; }
+  .direction--d .fact-row { background: rgba(124,31,44,.85); border-top: 1px solid rgba(255,255,255,.2); }
+  .direction--d .fact-row .fact-num { font-size: 56px; color: #fff; }
+  .direction--d .fact-row .fact-label { color: #f6e4e4; }
+  .direction--d .btn-main { background: var(--accent); color: #fff; }
+  .direction--d .btn-ghost { border: 1.5px solid var(--accent); color: var(--accent); }
+  .direction--d .bar-fill { background: var(--accent); }
+  .direction--d .empty-frame { border-color: var(--accent); background: var(--surface); }
+  .direction--d .icon-row { color: var(--accent); }
+  .direction--d .pill { background: var(--accent-soft); color: var(--accent); }
+  .direction--d .pill.neutral { background: #ece2d4; color: var(--ink-soft); }
+  .direction--d .pill.done { background: var(--ink); color: #fff; }
+  .direction--d .pill .dot { background: var(--accent); }
+  .direction--d .pill.done .dot { background: #fff; }
+  .direction--d .pill.neutral .dot { background: var(--ink-soft); }
+  .direction--d .badge { border: 2px solid var(--accent); color: var(--accent); background: var(--surface); }
+  .direction--d .badge .b2 { font-family: "Playfair Display", serif; }
+
+  /* ================= E — Estate Reserve (C's colors + A's fonts) ================= */
+  .direction--e {
+    --bg: #f4ede1; --surface: #faf5ec; --ink: #241c16; --ink-soft: #5c5345;
+    --accent: #8a1f2e; --accent-soft: #f1dcdd;
+    --radius-btn: 2px;
+    --display: "Cormorant", serif; --mono: "IBM Plex Mono", monospace;
+    background: var(--bg); color: var(--ink);
+  }
+  .direction--e .d-head { background: var(--surface); border-bottom: 1px solid #e3d6ce; }
+  .direction--e .type-sample .display-line { font-size: 40px; font-weight: 600; letter-spacing: .02em; font-variant: small-caps; color: var(--ink); }
+  .direction--e .block-card {
+    background:
+      linear-gradient(180deg, rgba(20,15,8,.6) 0%, rgba(20,15,8,.8) 85%),
+      url('https://images.unsplash.com/photo-1761489179799-c8ecad6ec719?w=1200&q=70&auto=format&fit=crop');
+    background-size: cover; background-position: center;
+    border: 1px solid #e3d6ce;
+  }
+  .direction--e .block-card h3 { font-size: 27px; font-weight: 600; color: #fff; font-variant: small-caps; letter-spacing: .02em; }
+  .direction--e .block-card .disclaimer { color: #f3e4e0; }
+  .direction--e .fact-row { background: rgba(138,31,46,.85); border-top: 1px solid rgba(255,255,255,.2); }
+  .direction--e .fact-row .fact-num { font-size: 52px; color: #fff; }
+  .direction--e .fact-row .fact-label { color: #f6e2e4; }
+  .direction--e .btn-main { background: var(--accent); color: #fff; }
+  .direction--e .btn-ghost { border: 1.5px solid var(--accent); color: var(--accent); }
+  .direction--e .bar-fill { background: var(--accent); }
+  .direction--e .empty-frame { border-color: #e3d6ce; background: var(--surface); }
+  .direction--e .icon-row { color: var(--accent); }
+  .direction--e .pill { background: var(--accent-soft); color: var(--accent); }
+  .direction--e .pill.neutral { background: #ece2d4; color: var(--ink-soft); }
+  .direction--e .pill.done { background: var(--ink); color: #fff; }
+  .direction--e .pill .dot { background: var(--accent); }
+  .direction--e .pill.done .dot { background: #fff; }
+  .direction--e .pill.neutral .dot { background: var(--ink-soft); }
+  .direction--e .badge { border: 1.5px solid var(--accent); color: var(--accent); background: var(--surface); }
+
+  /* ================= F — Vintner's Mark (CHOSEN: C's structure/colors + A's font) ================= */
+  .direction--f {
+    --bg: #f4ede1; --surface: #faf5ec; --ink: #241c16; --ink-soft: #5c5345;
+    --accent: #8a1f2e; --accent-soft: #f1dcdd;
+    --radius-btn: 2px;
+    --display: "Cormorant", serif; --mono: "IBM Plex Mono", monospace;
+    background: var(--bg); color: var(--ink);
+  }
+  .direction--f .d-head { background: var(--accent); color: #fff; }
+  .direction--f .d-head .note { color: #f3dadd; }
+  .direction--f .type-sample .display-line { font-size: 42px; font-weight: 600; font-variant: small-caps; letter-spacing: .02em; color: var(--accent); }
+  .direction--f .block-card { background: var(--surface); border: 3px solid var(--accent); }
+  .direction--f .block-card h3 { font-size: 27px; font-weight: 600; font-variant: small-caps; letter-spacing: .02em; }
+  .direction--f .fact-row { background: var(--accent); color: #fff; }
+  .direction--f .fact-row .fact-num { font-family: var(--mono); font-size: 50px; font-weight: 700; }
+  .direction--f .btn-main { background: var(--accent); color: #fff; }
+  .direction--f .btn-ghost { border: 2px solid var(--accent); color: var(--accent); }
+  .direction--f .bar-fill { background: var(--accent); }
+  .direction--f .empty-frame { border-color: var(--accent); background: var(--surface); border-width: 2px; border-style: solid; }
+  .direction--f .icon-row { color: var(--accent); }
+  .direction--f .pill { background: var(--accent-soft); color: var(--accent); }
+  .direction--f .pill.neutral { background: #ece2d4; color: var(--ink-soft); }
+  .direction--f .pill.done { background: var(--ink); color: #fff; }
+  .direction--f .pill .dot { background: var(--accent); }
+  .direction--f .pill.done .dot { background: #fff; }
+  .direction--f .pill.neutral .dot { background: var(--ink-soft); }
+  .direction--f .badge { border: 2px solid var(--accent); color: var(--accent); background: var(--surface); }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1><span class="v-tag">v4</span>VH Selection — six design directions</h1>
+  <p>Built from real references the user sent (<code>concept/references.md</code>, «Раунд 4»): A, B, C are the three source directions. D, E, F are three requested mixes of A and C, each one step more precise. <strong>F "Vintner's Mark" is the chosen direction</strong> — see <code>DESIGN.md</code>, «Напрями і вибір», and its values in <code>design-system/tokens.css</code>. Every number is identical across all six.</p>
+</div>
+
+<div class="lanes">
+
+  <!-- ================= DIRECTION A ================= -->
+  <section class="direction direction--a">
+    <div class="d-head">
+      <div class="label">Direction A</div>
+      <h2>Estate Ledger</h2>
+      <p class="note">Warm, light — a real vineyard photo (Giusti Wine, Muriano), small-caps serif headline, one muted wine-dark accent for the one action and key numbers.</p>
+    </div>
+    <div class="d-body">
+
+      <div class="swatches">
+        <span class="swatch"><i style="background:#f2ede3"></i>#F2EDE3 bg</span>
+        <span class="swatch"><i style="background:#faf7f1"></i>#FAF7F1 surface</span>
+        <span class="swatch"><i style="background:#211c17"></i>#211C17 ink</span>
+        <span class="swatch"><i style="background:#6b1f2a"></i>#6B1F2A wine accent</span>
+      </div>
+
+      <div class="type-sample">
+        <p class="font-name">Display: Cormorant, small caps · Numbers/tables: IBM Plex Mono</p>
+        <p class="display-line">Reach a real export deal</p>
+        <table>
+          <tr><td>Min. project size</td><td class="num">$50,000+</td></tr>
+          <tr><td>Hourly rate</td><td class="num">$100–149</td></tr>
+        </table>
+      </div>
+
+      <div class="badge">
+        <span class="b1">VH</span><span class="b2">Selection</span><span class="b3">Vetted Partner</span>
+      </div>
+
+      <div class="block-card">
+        <div class="hero-copy">
+          <h3>Reach a real export deal through a vetted partner</h3>
+        </div>
+        <div class="fact-row">
+          <span class="fact-num">[?]N</span>
+          <span class="fact-label">wineries represented through a vetted partner</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Applications reviewed monthly</span><span class="bar-val">[?] N</span>
+            <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="bar-row"><span>Accepted into the portfolio</span><span class="bar-val">[?] X%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+          <p class="disclaimer">Exact figures aren't confirmed yet.</p>
+        </div>
+      </div>
+      <p class="photo-credit">Photo: sunlit vineyard rows, free Unsplash License — unsplash.com/photos/DPNmKutv5D4</p>
+
+      <div class="cta-row">
+        <a class="btn-main" href="#">Start the conversation <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="status-group">
+        <div><span class="ent-label">ВИНОРОБНЯ — winery status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>Under review</span>
+            <span class="pill"><i class="dot"></i>Accepted into portfolio</span>
+            <span class="pill done"><i class="dot"></i>Published</span>
+          </div></div>
+        <div><span class="ent-label">ЗАЯВКА — application status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>New</span>
+            <span class="pill"><i class="dot"></i>In progress</span>
+            <span class="pill done"><i class="dot"></i>Closed</span>
+          </div></div>
+      </div>
+
+      <div class="empty-frame">
+        <p class="caption">Illustration concept: an empty shelf-label rack — tags for a region and a certificate side by side, no bottle slotted in</p>
+        <p class="msg">No wineries match these filters. None in the catalog fit this combination.</p>
+        <a class="btn-ghost" href="#">Try broader filters</a>
+      </div>
+
+      <div class="icon-row">
+        <i class="bi bi-bar-chart"></i>
+        <i class="bi bi-funnel"></i>
+        <i class="bi bi-patch-check"></i>
+        <i class="bi bi-building"></i>
+        <i class="bi bi-inbox"></i>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DIRECTION B ================= -->
+  <section class="direction direction--b">
+    <div class="d-head">
+      <div class="label">Direction B</div>
+      <h2>Cellar Noir</h2>
+      <p class="note">Dark, a real studio bottle photo (VineWinner, Chateau Noireval), italic serif wordmark, one thin gold line as the only decorative flourish — not an illustration standing in for data.</p>
+    </div>
+    <div class="d-body">
+
+      <div class="swatches">
+        <span class="swatch"><i style="background:#110d0a"></i>#110D0A bg</span>
+        <span class="swatch"><i style="background:#1c1612"></i>#1C1612 surface</span>
+        <span class="swatch"><i style="background:#f2ece4"></i>#F2ECE4 ink</span>
+        <span class="swatch"><i style="background:#c9962f"></i>#C9962F gold accent</span>
+      </div>
+
+      <div class="type-sample">
+        <p class="font-name">Display: Playfair Display italic · Numbers/tables: IBM Plex Mono</p>
+        <p class="display-line">Reach a real export deal</p>
+        <table>
+          <tr><td>Min. project size</td><td class="num">$50,000+</td></tr>
+          <tr><td>Hourly rate</td><td class="num">$100–149</td></tr>
+        </table>
+      </div>
+
+      <div class="badge">
+        <span class="b1">VH</span><span class="b2">Selection</span><span class="b3">Vetted Partner</span>
+      </div>
+
+      <div class="block-card">
+        <div class="hero-copy">
+          <h3>Reach a real export deal through a vetted partner</h3>
+        </div>
+        <div class="fact-row">
+          <span class="fact-num">[?]N</span>
+          <span class="fact-label">wineries represented through a vetted partner</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Applications reviewed monthly</span><span class="bar-val">[?] N</span>
+            <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="bar-row"><span>Accepted into the portfolio</span><span class="bar-val">[?] X%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+          <p class="disclaimer">Exact figures aren't confirmed yet.</p>
+        </div>
+      </div>
+      <p class="photo-credit">Photo: a bottle of wine on a table, free Unsplash License — unsplash.com/photos/RycZY-SLefE</p>
+
+      <div class="cta-row">
+        <a class="btn-main" href="#">Start the conversation <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="status-group">
+        <div><span class="ent-label">ВИНОРОБНЯ — winery status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>Under review</span>
+            <span class="pill"><i class="dot"></i>Accepted into portfolio</span>
+            <span class="pill done"><i class="dot"></i>Published</span>
+          </div></div>
+        <div><span class="ent-label">ЗАЯВКА — application status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>New</span>
+            <span class="pill"><i class="dot"></i>In progress</span>
+            <span class="pill done"><i class="dot"></i>Closed</span>
+          </div></div>
+      </div>
+
+      <div class="empty-frame">
+        <p class="caption">Illustration concept: an empty shelf-label rack — tags for a region and a certificate side by side, no bottle slotted in</p>
+        <p class="msg">No wineries match these filters. None in the catalog fit this combination.</p>
+        <a class="btn-ghost" href="#">Try broader filters</a>
+      </div>
+
+      <div class="icon-row">
+        <i class="bi bi-bar-chart"></i>
+        <i class="bi bi-funnel"></i>
+        <i class="bi bi-patch-check"></i>
+        <i class="bi bi-building"></i>
+        <i class="bi bi-inbox"></i>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DIRECTION C ================= -->
+  <section class="direction direction--c">
+    <div class="d-head">
+      <div class="label">Direction C</div>
+      <h2>Vintner's Press</h2>
+      <p class="note">Bold, oversized serif display in a confident wine-dark red (Vintage Vines), a trust badge/seal instead of a kicker label, cream paper ground.</p>
+    </div>
+    <div class="d-body">
+
+      <div class="swatches">
+        <span class="swatch"><i style="background:#f4ede1"></i>#F4EDE1 bg</span>
+        <span class="swatch"><i style="background:#faf5ec"></i>#FAF5EC surface</span>
+        <span class="swatch"><i style="background:#241c16"></i>#241C16 ink</span>
+        <span class="swatch"><i style="background:#8a1f2e"></i>#8A1F2E wine red</span>
+      </div>
+
+      <div class="type-sample">
+        <p class="font-name" style="font-family:'IBM Plex Mono',monospace;">Display: Playfair Display, bold · Numbers/tables: DM Sans</p>
+        <p class="display-line">EXPORT<br>DEAL</p>
+        <table>
+          <tr><td>Min. project size</td><td class="num">$50,000+</td></tr>
+          <tr><td>Hourly rate</td><td class="num">$100–149</td></tr>
+        </table>
+      </div>
+
+      <div class="badge">
+        <span class="b1">VH</span><span class="b2">Selection</span><span class="b3">Vetted Partner</span>
+      </div>
+
+      <div class="block-card">
+        <div class="hero-copy">
+          <h3>Reach a real export deal through a vetted partner</h3>
+        </div>
+        <div class="fact-row">
+          <span class="fact-num">[?]N</span>
+          <span class="fact-label">wineries represented through a vetted partner</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Applications reviewed monthly</span><span class="bar-val">[?] N</span>
+            <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="bar-row"><span>Accepted into the portfolio</span><span class="bar-val">[?] X%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+          <p class="disclaimer">Exact figures aren't confirmed yet.</p>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-main" href="#">Start the conversation <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="status-group">
+        <div><span class="ent-label">ВИНОРОБНЯ — winery status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>Under review</span>
+            <span class="pill"><i class="dot"></i>Accepted into portfolio</span>
+            <span class="pill done"><i class="dot"></i>Published</span>
+          </div></div>
+        <div><span class="ent-label">ЗАЯВКА — application status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>New</span>
+            <span class="pill"><i class="dot"></i>In progress</span>
+            <span class="pill done"><i class="dot"></i>Closed</span>
+          </div></div>
+      </div>
+
+      <div class="empty-frame">
+        <p class="caption">Illustration concept: an empty shelf-label rack — tags for a region and a certificate side by side, no bottle slotted in</p>
+        <p class="msg">No wineries match these filters. None in the catalog fit this combination.</p>
+        <a class="btn-ghost" href="#">Try broader filters</a>
+      </div>
+
+      <div class="icon-row">
+        <i class="bi bi-bar-chart"></i>
+        <i class="bi bi-funnel"></i>
+        <i class="bi bi-patch-check"></i>
+        <i class="bi bi-building"></i>
+        <i class="bi bi-inbox"></i>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DIRECTION D (mix of A + C) ================= -->
+  <section class="direction direction--d">
+    <div class="d-head">
+      <div class="label">Direction D — mix</div>
+      <h2>Estate Press</h2>
+      <p class="note">A's real vineyard photography + C's confident oversized Playfair Display, in one wine-dark red between the two source accents (#7C1F2C).</p>
+    </div>
+    <div class="d-body">
+
+      <div class="swatches">
+        <span class="swatch"><i style="background:#f3ece0"></i>#F3ECE0 bg</span>
+        <span class="swatch"><i style="background:#faf6ee"></i>#FAF6EE surface</span>
+        <span class="swatch"><i style="background:#221b15"></i>#221B15 ink</span>
+        <span class="swatch"><i style="background:#7c1f2c"></i>#7C1F2C wine red</span>
+      </div>
+
+      <div class="type-sample">
+        <p class="font-name">Display: Playfair Display, bold (C) · Secondary: Cormorant small caps (A) · Numbers/tables: IBM Plex Mono</p>
+        <p class="display-line">EXPORT DEAL</p>
+        <p>through a vetted partner</p>
+        <table>
+          <tr><td>Min. project size</td><td class="num">$50,000+</td></tr>
+          <tr><td>Hourly rate</td><td class="num">$100–149</td></tr>
+        </table>
+      </div>
+
+      <div class="badge">
+        <span class="b1">VH</span><span class="b2">Selection</span><span class="b3">Vetted Partner</span>
+      </div>
+
+      <div class="block-card">
+        <div class="hero-copy">
+          <h3>Reach a real export deal through a vetted partner</h3>
+        </div>
+        <div class="fact-row">
+          <span class="fact-num">[?]N</span>
+          <span class="fact-label">wineries represented through a vetted partner</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Applications reviewed monthly</span><span class="bar-val">[?] N</span>
+            <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="bar-row"><span>Accepted into the portfolio</span><span class="bar-val">[?] X%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+          <p class="disclaimer">Exact figures aren't confirmed yet.</p>
+        </div>
+      </div>
+      <p class="photo-credit">Photo: sunlit vineyard rows, free Unsplash License — unsplash.com/photos/DPNmKutv5D4</p>
+
+      <div class="cta-row">
+        <a class="btn-main" href="#">Start the conversation <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="status-group">
+        <div><span class="ent-label">ВИНОРОБНЯ — winery status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>Under review</span>
+            <span class="pill"><i class="dot"></i>Accepted into portfolio</span>
+            <span class="pill done"><i class="dot"></i>Published</span>
+          </div></div>
+        <div><span class="ent-label">ЗАЯВКА — application status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>New</span>
+            <span class="pill"><i class="dot"></i>In progress</span>
+            <span class="pill done"><i class="dot"></i>Closed</span>
+          </div></div>
+      </div>
+
+      <div class="empty-frame">
+        <p class="caption">Illustration concept: an empty shelf-label rack — tags for a region and a certificate side by side, no bottle slotted in</p>
+        <p class="msg">No wineries match these filters. None in the catalog fit this combination.</p>
+        <a class="btn-ghost" href="#">Try broader filters</a>
+      </div>
+
+      <div class="icon-row">
+        <i class="bi bi-bar-chart"></i>
+        <i class="bi bi-funnel"></i>
+        <i class="bi bi-patch-check"></i>
+        <i class="bi bi-building"></i>
+        <i class="bi bi-inbox"></i>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DIRECTION E (C's colors + A's fonts) ================= -->
+  <section class="direction direction--e">
+    <div class="d-head">
+      <div class="label">Direction E — mix</div>
+      <h2>Estate Reserve</h2>
+      <p class="note">C's bolder wine red (#8A1F2E) and cream paper, on A's layout and type: small-caps Cormorant headline, the real vineyard photo, no oversized display.</p>
+    </div>
+    <div class="d-body">
+
+      <div class="swatches">
+        <span class="swatch"><i style="background:#f4ede1"></i>#F4EDE1 bg (C)</span>
+        <span class="swatch"><i style="background:#faf5ec"></i>#FAF5EC surface (C)</span>
+        <span class="swatch"><i style="background:#241c16"></i>#241C16 ink (C)</span>
+        <span class="swatch"><i style="background:#8a1f2e"></i>#8A1F2E wine red (C)</span>
+      </div>
+
+      <div class="type-sample">
+        <p class="font-name">Display: Cormorant, small caps (A) · Numbers/tables: IBM Plex Mono (A)</p>
+        <p class="display-line">Reach a real export deal</p>
+        <table>
+          <tr><td>Min. project size</td><td class="num">$50,000+</td></tr>
+          <tr><td>Hourly rate</td><td class="num">$100–149</td></tr>
+        </table>
+      </div>
+
+      <div class="badge">
+        <span class="b1">VH</span><span class="b2">Selection</span><span class="b3">Vetted Partner</span>
+      </div>
+
+      <div class="block-card">
+        <div class="hero-copy">
+          <h3>Reach a real export deal through a vetted partner</h3>
+        </div>
+        <div class="fact-row">
+          <span class="fact-num">[?]N</span>
+          <span class="fact-label">wineries represented through a vetted partner</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Applications reviewed monthly</span><span class="bar-val">[?] N</span>
+            <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="bar-row"><span>Accepted into the portfolio</span><span class="bar-val">[?] X%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+          <p class="disclaimer">Exact figures aren't confirmed yet.</p>
+        </div>
+      </div>
+      <p class="photo-credit">Photo: sunlit vineyard rows, free Unsplash License — unsplash.com/photos/DPNmKutv5D4</p>
+
+      <div class="cta-row">
+        <a class="btn-main" href="#">Start the conversation <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="status-group">
+        <div><span class="ent-label">ВИНОРОБНЯ — winery status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>Under review</span>
+            <span class="pill"><i class="dot"></i>Accepted into portfolio</span>
+            <span class="pill done"><i class="dot"></i>Published</span>
+          </div></div>
+        <div><span class="ent-label">ЗАЯВКА — application status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>New</span>
+            <span class="pill"><i class="dot"></i>In progress</span>
+            <span class="pill done"><i class="dot"></i>Closed</span>
+          </div></div>
+      </div>
+
+      <div class="empty-frame">
+        <p class="caption">Illustration concept: an empty shelf-label rack — tags for a region and a certificate side by side, no bottle slotted in</p>
+        <p class="msg">No wineries match these filters. None in the catalog fit this combination.</p>
+        <a class="btn-ghost" href="#">Try broader filters</a>
+      </div>
+
+      <div class="icon-row">
+        <i class="bi bi-bar-chart"></i>
+        <i class="bi bi-funnel"></i>
+        <i class="bi bi-patch-check"></i>
+        <i class="bi bi-building"></i>
+        <i class="bi bi-inbox"></i>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DIRECTION F — CHOSEN ================= -->
+  <section class="direction direction--f" style="outline: 3px solid #241c16; outline-offset: 3px;">
+    <div class="d-head">
+      <div class="label">Direction F — CHOSEN</div>
+      <h2>Vintner's Mark</h2>
+      <p class="note">C's laconic structure and colors (wine red, no photo), with A's more refined Cormorant small-caps instead of C's oversized Playfair Display. Key numbers set in mono for legibility, not the display serif.</p>
+    </div>
+    <div class="d-body">
+
+      <div class="swatches">
+        <span class="swatch"><i style="background:#f4ede1"></i>#F4EDE1 bg</span>
+        <span class="swatch"><i style="background:#faf5ec"></i>#FAF5EC surface</span>
+        <span class="swatch"><i style="background:#241c16"></i>#241C16 ink</span>
+        <span class="swatch"><i style="background:#8a1f2e"></i>#8A1F2E accent</span>
+      </div>
+
+      <div class="type-sample">
+        <p class="font-name">Display: Cormorant, small caps (A) · Numbers/tables: IBM Plex Mono</p>
+        <p class="display-line">Reach a real export deal</p>
+        <table>
+          <tr><td>Min. project size</td><td class="num">$50,000+</td></tr>
+          <tr><td>Hourly rate</td><td class="num">$100–149</td></tr>
+        </table>
+      </div>
+
+      <div class="badge">
+        <span class="b1">VH</span><span class="b2">Selection</span><span class="b3">Vetted Partner</span>
+      </div>
+
+      <div class="block-card">
+        <div class="hero-copy">
+          <h3>Reach a real export deal through a vetted partner</h3>
+        </div>
+        <div class="fact-row">
+          <span class="fact-num">[?]N</span>
+          <span class="fact-label">wineries represented through a vetted partner</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Applications reviewed monthly</span><span class="bar-val">[?] N</span>
+            <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+          <div class="bar-row"><span>Accepted into the portfolio</span><span class="bar-val">[?] X%</span>
+            <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></div>
+          <p class="disclaimer">Exact figures aren't confirmed yet.</p>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-main" href="#">Start the conversation <i class="bi bi-arrow-right"></i></a>
+      </div>
+
+      <div class="status-group">
+        <div><span class="ent-label">ВИНОРОБНЯ — winery status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>Under review</span>
+            <span class="pill"><i class="dot"></i>Accepted into portfolio</span>
+            <span class="pill done"><i class="dot"></i>Published</span>
+          </div></div>
+        <div><span class="ent-label">ЗАЯВКА — application status [?]</span>
+          <div class="pills">
+            <span class="pill neutral"><i class="dot"></i>New</span>
+            <span class="pill"><i class="dot"></i>In progress</span>
+            <span class="pill done"><i class="dot"></i>Closed</span>
+          </div></div>
+      </div>
+
+      <div class="empty-frame">
+        <p class="caption">Illustration concept: an empty shelf-label rack — tags for a region and a certificate side by side, no bottle slotted in</p>
+        <p class="msg">No wineries match these filters. None in the catalog fit this combination.</p>
+        <a class="btn-ghost" href="#">Try broader filters</a>
+      </div>
+
+      <div class="icon-row">
+        <i class="bi bi-bar-chart"></i>
+        <i class="bi bi-funnel"></i>
+        <i class="bi bi-patch-check"></i>
+        <i class="bi bi-building"></i>
+        <i class="bi bi-inbox"></i>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

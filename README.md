@@ -20,6 +20,13 @@
 - [wireframes/home.html](wireframes/home.html) — вайрфрейми продукту (усі 4 екрани й стани, сірим, у рамці `.device`)
 - [microcopy.md](microcopy.md) — інвентар тексту інтерфейсу (ключ, екран, зона, рядок)
 - [voice.md](voice.md) — голос продукту: принципи, словник термінів і дій, заборонене, правила мікрокопі за типом елемента
+- [PRODUCT.md](PRODUCT.md) — контекст продукту для `/impeccable`
+- [DESIGN.md](DESIGN.md) — смак дизайнера, атрибути, напрями і вибір, перенесення на екрани, аудит і виправлення
+- [concept/references.md](concept/references.md) — референси дизайну: конкуренти, стилі, екрани, з прийомами й обґрунтуванням
+- [concept/directions.html](concept/directions.html) — знімок вибору: шість напрямів дизайну поруч, обраний напрям позначено
+- [design-system/tokens.css](design-system/tokens.css) — токени обраного напряму (кольори, шрифти, форма, графік)
+- [design-system/inventory.md](design-system/inventory.md) — реєстр компонентів
+- [wireframes/screens.css](wireframes/screens.css) — спільний візуальний шар для екранів, на які вже перенесено дизайн
 
 ## Посилання
 

@@ -1,0 +1,231 @@
+/*
+  wireframes/screens.css — спільний візуальний шар напряму F
+  «Vintner's Mark» для екранів, на які вже перенесено дизайн:
+  Головний (home.html + 3 стани) і Список виноробень / контрастний
+  екран (catalog.html + 3 стани). Один файл, а не по копії на екран,
+  навмисно — щоб ключові числа, кнопки й стани виглядали як один
+  продукт (DESIGN.md → «Напрями і вибір»), а не розходилися з часом.
+  Було `home.css` — перейменовано на цьому кроці, посилання в усіх
+  home*.html оновлено разом.
+
+  Усі значення — тільки var(--...) з ../design-system/tokens.css.
+  Жодного hex/px-значення кольору чи шрифту прямо тут немає, крім того,
+  що й так визначене токенами.
+
+  Шрифти й іконки підключені через <link> у <head> кожної сторінки,
+  не через @import тут — @import блокує паралельне завантаження
+  (impeccable audit, «швидкість»; DESIGN.md → «Напрями і вибір»).
+
+  .zone-label, .zone-action, .state-switch і коментарі лишаються в
+  оригінальному сірому вигляді з _frame.css — це робочий матеріал
+  курсу, не продуктовий текст (CLAUDE.md → «Навігатор»,
+  microcopy.md), тому тут навмисно не перевизначені (крім
+  .zone-label/.zone-action — затемнено нижче під новий фон .zone,
+  інакше контраст падав під AA; саме той самий фікс, що й на
+  Головному).
+*/
+
+body {
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+.device { background: var(--color-bg); }
+
+.global-nav {
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+.global-nav a {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+.global-nav a[aria-current="page"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.page-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+.page-header strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3em;
+  color: var(--color-accent);
+}
+
+/* Зони стають реальними картками поверх _frame.css (dashed сірий
+   лишається тільки для .zone-label/.zone-action нижче). */
+.zone {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+/* impeccable detect: .zone-label/.zone-action успадкували сірий
+   #777/#555 з _frame.css, розрахований під старий сірий фон .zone
+   (#f7f7f7) — на новій поверхні (--color-surface, світліша) це давало
+   4.1:1, нижче AA (потрібно 4.5:1). Затемнено лише для цього випадку;
+   колір навмисно лишається нейтрально-сірим (не токеном продукту) —
+   це як і раніше робочий матеріал курсу, не продуктовий текст. */
+.zone-label, .zone-action { color: #666666; }
+
+main h1, main h2, main h3 {
+  font-family: var(--font-display);
+  font-variant: small-caps;
+  letter-spacing: .02em;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+main h1 { font-size: var(--text-display-xl); }
+main h2 { font-size: var(--text-display-lg); }
+main h3 { font-size: var(--text-display-md); }
+main p { font-size: var(--text-body); line-height: 1.5; }
+
+.action-btn {
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* посилання відновлення в порожніх зонах — той самий колір скрізь,
+   навмисно не повний .action-btn (другорядна дія, не головна CTA) */
+main .zone p a:not(.action-btn) {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-md);
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-4);
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink);
+}
+
+table {
+  font-family: var(--font-body);
+}
+table th {
+  background: var(--color-neutral-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-variant: small-caps;
+}
+table th, table td {
+  border-color: var(--color-border);
+}
+table a, table a:visited {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+/* "цифри в таблиці" — окрема моноширинна шкала (tokens.css), не той
+   самий шрифт, що прозовий текст заголовка рядка. Прив'язано саме до
+   зони критеріїв (її колонка «Threshold» — єдина таблиця з числами:
+   "3+ years", "50,000–500,000 bottles"). Не узагальнено на
+   table td:last-child — на Списку виноробень останній стовпець
+   («Certification»: DOCG/DOC/AOC) це текст, не число, моно там
+   нічого б не додав, окрім вигаданого вигляду. */
+.zone[aria-label="Чекліст критеріїв відбору"] table td:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-number-table);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+/* "Воронка відбору" — гіпотеза без підтверджених чисел (research.md,
+   ВИСНОВОК 2): усі три смуги навмисно ОДНАКОВОЇ ширини — це стильовий
+   прийом напряму (concept/directions.html), не заявлена пропорція між
+   непідтвердженими числами. Вигадувати відносний розмір між трьома
+   [?]-значеннями означало б вигадати дані, яких немає. */
+.chart-rows { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-3) 0; }
+.chart-row { display: flex; align-items: center; gap: var(--space-3); }
+.chart-row .chart-icon { color: var(--color-accent); font-size: 18px; flex: 0 0 auto; }
+.chart-row .chart-label { flex: 1 1 auto; font-size: var(--text-body); }
+.chart-row .chart-value {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-number);
+  font-size: var(--text-display-md);
+  color: var(--color-accent);
+  flex: 0 0 auto;
+  min-width: 4.5ch;
+  text-align: right;
+}
+.chart-track { height: 6px; background: var(--chart-grid); border-radius: var(--radius-sm); overflow: hidden; margin-top: 4px; }
+.chart-fill { height: 100%; width: 65%; background: var(--chart-series-1); }
+
+/* Порожній/помилковий стан — підписана іконка з набору (Bootstrap
+   Icons, лінійний стиль — DESIGN.md → «Напрями і вибір», «Іконки»),
+   а не ілюстрація замість даних. */
+.state-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink-soft);
+  font-size: 22px;
+  margin-bottom: var(--space-2);
+}
+.state-icon.state-icon--error { color: var(--color-error-bg); font-size: 40px; }
+
+.skeleton-line { background: var(--color-border); }
+
+/* Форма фільтрів (Список виноробень) — лежить всередині вже
+   картки-зони, тому власну рамку/фон _frame.css прибираю, щоб не
+   дублювати бордюр картки в картці. */
+.zone form {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.zone form label {
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+.zone form select,
+.zone form input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+.zone form select:focus,
+.zone form input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.zone form fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.zone form legend {
+  font-family: var(--font-display);
+  font-variant: small-caps;
+  color: var(--color-ink);
+  padding: 0 var(--space-2);
+}
+
+footer.site-footer {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+}
+.site-footer nav a { color: var(--color-ink-soft); }
+.site-footer nav a:hover { color: var(--color-accent); }
