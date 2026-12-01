@@ -1,0 +1,105 @@
+<!--
+  Концепт Головного екрана, напрям F «Vintner's Mark» — окрема вкладка
+  навігатора, не вайрфрейм. Показує хіро й блок довіри з реальним
+  текстом (той самий, що в wireframes/home.html), на останній версії
+  шрифтів (DESIGN.md, «Шрифти — друга ітерація»): Cormorant
+  (заголовки), DM Sans (текст), Italiana (лише вордмарк), IBM Plex
+  Mono (числа). Значення — лише з design-system/tokens.css й класів
+  wireframes/screens.css, нічого не вписано напряму.
+  Не вайрфрейм (без .zone-label/.zone-action/перемикача станів) —
+  це єдиний поточний концепт, не порівняння варіантів
+  (concept/directions.html лишається окремо, як історичний запис).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept — Vintner's Mark — VH Selection</title>
+<link rel="stylesheet" href="../_nav/nav.css">
+<link rel="stylesheet" href="../wireframes/_frame.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant:wght@500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../wireframes/screens.css">
+</head>
+<body>
+<div class="page-layout">
+  <div id="repo-nav" data-root="../"></div>
+  <div class="device-holder">
+  <div class="device">
+  <div class="shell">
+
+    <nav class="global-nav" aria-label="Глобальна навігація">
+      <ul>
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#">Catalog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="content-area">
+
+      <header class="page-header">
+        <strong>VH Selection</strong> — export consulting and
+        marketing for wine
+      </header>
+
+      <main>
+
+        <section aria-label="Main job primary-персони">
+          <h1>Reach a real export deal through a vetted
+          partner</h1>
+          <p>For wineries without an in-house international sales
+          team. We open access to promising wine markets and connect
+          you directly with vetted importers. We guide your export
+          growth from start to finish.</p>
+          <p>
+            <a class="action-btn" href="#">Start the
+            conversation →</a>
+          </p>
+        </section>
+
+        <section class="zone" aria-label="Воронка відбору / умова ризику">
+          <p><strong>Exact figures aren't confirmed yet.</strong></p>
+          <div class="chart-rows">
+            <div class="chart-row">
+              <i class="bi bi-envelope-open chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Applications reviewed monthly</span>
+              <span class="chart-value stat-placeholder">[?] N</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+            <div class="chart-row">
+              <i class="bi bi-patch-check chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Accepted into the portfolio</span>
+              <span class="chart-value stat-placeholder">[?] X%</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+            <div class="chart-row">
+              <i class="bi bi-building chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Wineries represented</span>
+              <span class="chart-value stat-placeholder">[?] N</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <p>VH Selection is an international consulting and marketing
+        company for boutique wineries and mid-scale wine
+        producers.</p>
+      </footer>
+
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+<script src="../_nav/tree.js"></script>
+<script src="../_nav/nav.js"></script>
+</body>
+</html>

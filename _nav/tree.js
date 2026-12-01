@@ -66,5 +66,11 @@ window.NAV_TREE = [
         ]
       }
     ]
+  },
+  {
+    branch: "Концепт",
+    pages: [
+      { title: "Головний — концепт (обраний напрям)", path: "concept/home-concept.html" }
+    ]
   }
 ];
