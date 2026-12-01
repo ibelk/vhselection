@@ -57,9 +57,9 @@ body {
   font-family: var(--font-body);
 }
 .page-header strong {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.3em;
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: 1.5em;
   color: var(--color-accent);
 }
 
