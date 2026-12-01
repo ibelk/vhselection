@@ -66,6 +66,37 @@
     text-align: right; white-space: nowrap; padding-left: var(--space-4);
     font-family: var(--font-mono); font-weight: 500; color: var(--color-ink);
   }
+
+  /* Крок 4: реальне фото в хіро — відсутність фото й було головною
+     причиною "грубого" вигляду поряд із референсами користувача
+     (latentelight.com, ledeliziedeltartufo.com, coreatelierpilates.com,
+     franclizer.com — усі full-bleed фото + заголовок прямо на фото).
+     Виноградник (той самий,ліцензований у concept/references.md,
+     "Раунд 4"), не студійна пляшка — ближче до franclizer.com. */
+  .hero-photo {
+    position: relative;
+    margin: calc(-1 * var(--space-7)) -24px var(--space-7);
+    min-height: 560px;
+    display: flex;
+    align-items: flex-end;
+    background-image:
+      linear-gradient(180deg, rgba(20,15,8,.05) 35%, rgba(20,15,8,.88) 100%),
+      url('https://images.unsplash.com/photo-1761489179799-c8ecad6ec719?w=1600&q=70&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    padding: var(--space-6);
+  }
+  .hero-photo h1, .hero-photo p { color: #fdfbf7; }
+  .hero-photo .photo-credit { font-size: 12px; color: rgba(253,251,247,.65); margin-top: var(--space-3); }
+
+  /* Блок довіри трохи "спливає" на фото знизу, як картка-факт у
+     ledeliziedeltartufo.com, замість плаского розділу під фото. */
+  section[aria-label="Воронка відбору / умова ризику"] {
+    position: relative;
+    margin-top: -56px;
+    max-width: 420px;
+    box-shadow: 0 12px 32px rgba(36,28,22,.18);
+  }
 </style>
 </head>
 <body>
@@ -92,17 +123,20 @@
 
       <main>
 
-        <section aria-label="Main job primary-персони">
-          <h1>Reach a real export deal through a vetted
-          partner</h1>
-          <p>For wineries without an in-house international sales
-          team. We open access to promising wine markets and connect
-          you directly with vetted importers. We guide your export
-          growth from start to finish.</p>
-          <p>
-            <a class="action-btn" href="#">Start the
-            conversation →</a>
-          </p>
+        <section class="hero-photo" aria-label="Main job primary-персони">
+          <div>
+            <h1>Reach a real export deal through a vetted
+            partner</h1>
+            <p>For wineries without an in-house international sales
+            team. We open access to promising wine markets and connect
+            you directly with vetted importers. We guide your export
+            growth from start to finish.</p>
+            <p>
+              <a class="action-btn" href="#">Start the
+              conversation →</a>
+            </p>
+            <p class="photo-credit">Photo: sunlit vineyard rows, free Unsplash License — unsplash.com/photos/DPNmKutv5D4</p>
+          </div>
         </section>
 
         <section class="zone" aria-label="Воронка відбору / умова ризику">
