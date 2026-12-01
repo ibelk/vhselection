@@ -26,21 +26,37 @@
 <link rel="stylesheet" href="../wireframes/screens.css">
 <style>
   /* Експеримент лише для цієї сторінки — не в screens.css, поки не
-     підтверджено. Тонший заголовок (Cormorant Light замість
-     SemiBold) і таблиця-леджер із крапковим лідером замість
-     рядків-віджетів з іконками й смугою. */
-  main h1 { font-weight: 400; }
+     підтверджено. Крок 2: заголовок більший, але лишається легким
+     (Light, не Regular) — великий і тонкий, не грубий; більше
+     повітря в розмітці; кнопка й шапка менш "важкі". */
+  main h1 { font-weight: 300; font-size: 64px; line-height: 1.05; letter-spacing: -0.01em; }
+  main p { line-height: 1.6; }
 
-  table.ledger { width: 100%; border-collapse: collapse; margin-top: var(--space-3); }
-  table.ledger td {
-    padding: 12px 0; font-family: var(--font-body); font-size: var(--text-body);
-    color: var(--color-ink); vertical-align: baseline;
+  main { padding-top: var(--space-7); padding-bottom: var(--space-7); }
+  main section { margin-bottom: var(--space-7); }
+  main section:last-child { margin-bottom: 0; }
+
+  .page-header { border-bottom: none; }
+
+  .action-btn { font-weight: 500; letter-spacing: 0.01em; padding: 14px 22px; }
+
+  table.ledger, table.criteria { width: 100%; border-collapse: collapse; margin-top: var(--space-4); }
+  table.ledger td, table.criteria td {
+    padding: 16px 0; font-family: var(--font-body); font-size: var(--text-body);
+    color: var(--color-ink); vertical-align: baseline; text-align: left;
     border: none; /* override _frame.css's generic solid table-cell border */
   }
   table.ledger td:first-child { font-weight: 300; border-bottom: 1px dotted var(--color-border); }
   table.ledger td.num {
     text-align: right; white-space: nowrap; padding-left: var(--space-4);
     font-family: var(--font-mono); font-weight: 500; color: var(--color-accent);
+  }
+
+  table.criteria td { border-bottom: 1px dotted var(--color-border); font-weight: 300; }
+  table.criteria tr:last-child td { border-bottom: none; }
+  table.criteria td:last-child {
+    text-align: right; white-space: nowrap; padding-left: var(--space-4);
+    font-family: var(--font-mono); font-weight: 500; color: var(--color-ink);
   }
 </style>
 </head>
@@ -88,6 +104,18 @@
               <tr><td>Applications reviewed monthly</td><td class="num stat-placeholder">[?] N</td></tr>
               <tr><td>Accepted into the portfolio</td><td class="num stat-placeholder">[?] X%</td></tr>
               <tr><td>Wineries represented</td><td class="num stat-placeholder">[?] N</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section aria-label="Чекліст критеріїв відбору">
+          <h2>How we select partners</h2>
+          <table class="criteria">
+            <tbody>
+              <tr><td>Active export experience</td><td>3+ years</td></tr>
+              <tr><td>Annual production volume</td><td>50,000–500,000 bottles</td></tr>
+              <tr><td>Certification of origin (DOC/DOCG/AOC or equivalent)</td><td>required</td></tr>
+              <tr><td>Personal winery inspection by a VH Selection curator</td><td>before catalog listing</td></tr>
             </tbody>
           </table>
         </section>
