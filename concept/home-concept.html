@@ -24,6 +24,25 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="../design-system/tokens.css">
 <link rel="stylesheet" href="../wireframes/screens.css">
+<style>
+  /* Експеримент лише для цієї сторінки — не в screens.css, поки не
+     підтверджено. Тонший заголовок (Cormorant Light замість
+     SemiBold) і таблиця-леджер із крапковим лідером замість
+     рядків-віджетів з іконками й смугою. */
+  main h1 { font-weight: 400; }
+
+  table.ledger { width: 100%; border-collapse: collapse; margin-top: var(--space-3); }
+  table.ledger td {
+    padding: 12px 0; font-family: var(--font-body); font-size: var(--text-body);
+    color: var(--color-ink); vertical-align: baseline;
+    border: none; /* override _frame.css's generic solid table-cell border */
+  }
+  table.ledger td:first-child { font-weight: 300; border-bottom: 1px dotted var(--color-border); }
+  table.ledger td.num {
+    text-align: right; white-space: nowrap; padding-left: var(--space-4);
+    font-family: var(--font-mono); font-weight: 500; color: var(--color-accent);
+  }
+</style>
 </head>
 <body>
 <div class="page-layout">
@@ -64,26 +83,13 @@
 
         <section class="zone" aria-label="Воронка відбору / умова ризику">
           <p><strong>Exact figures aren't confirmed yet.</strong></p>
-          <div class="chart-rows">
-            <div class="chart-row">
-              <i class="bi bi-envelope-open chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Applications reviewed monthly</span>
-              <span class="chart-value stat-placeholder">[?] N</span>
-            </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
-            <div class="chart-row">
-              <i class="bi bi-patch-check chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Accepted into the portfolio</span>
-              <span class="chart-value stat-placeholder">[?] X%</span>
-            </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
-            <div class="chart-row">
-              <i class="bi bi-building chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Wineries represented</span>
-              <span class="chart-value stat-placeholder">[?] N</span>
-            </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
-          </div>
+          <table class="ledger">
+            <tbody>
+              <tr><td>Applications reviewed monthly</td><td class="num stat-placeholder">[?] N</td></tr>
+              <tr><td>Accepted into the portfolio</td><td class="num stat-placeholder">[?] X%</td></tr>
+              <tr><td>Wineries represented</td><td class="num stat-placeholder">[?] N</td></tr>
+            </tbody>
+          </table>
         </section>
 
       </main>
