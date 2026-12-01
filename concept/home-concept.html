@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../wireframes/_frame.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant:wght@500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&family=Cormorant:wght@500;600;700&family=Italiana&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="../design-system/tokens.css">
 <link rel="stylesheet" href="../wireframes/screens.css">
@@ -28,7 +28,15 @@
   /* Експеримент лише для цієї сторінки — не в screens.css, поки не
      підтверджено. Крок 2: заголовок більший, але лишається легким
      (Light, не Regular) — великий і тонкий, не грубий; більше
-     повітря в розмітці; кнопка й шапка менш "важкі". */
+     повітря в розмітці; кнопка й шапка менш "важкі".
+     Крок 3: --font-mono перевизначено на DM Mono — IBM Plex Mono
+     коректно завантажувався (перевірено computed style/document.fonts
+     у браузері), просто виглядав "чужим" поруч із Cormorant/DM Sans:
+     інженерний моно проти витонченого серифа. DM Mono — той самий
+     шрифтовий рід, що й DM Sans, тому узгоджується. Перевизначення
+     локальне (тільки ця сторінка), не в tokens.css, поки не
+     підтверджено. */
+  :root { --font-mono: "DM Mono", ui-monospace, monospace; }
   main h1 { font-weight: 300; font-size: 64px; line-height: 1.05; letter-spacing: -0.01em; }
   main p { line-height: 1.6; }
 
