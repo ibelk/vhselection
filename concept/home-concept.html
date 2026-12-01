@@ -39,9 +39,6 @@
   :root { --font-mono: "DM Mono", ui-monospace, monospace; }
   main h1 { font-weight: 300; font-size: 64px; line-height: 1.05; letter-spacing: -0.01em; }
   main p { line-height: 1.6; }
-  /* Вужча текстова колонка хіро (split-grid, крок 5) — 64px тут
-     переносився б по 1-2 слова на рядок і переповнював блок. */
-  .hero-split h1 { font-size: 38px; line-height: 1.15; }
 
   main { padding-top: var(--space-7); padding-bottom: var(--space-7); }
   main section { margin-bottom: 72px; }
@@ -91,74 +88,29 @@
     font-family: var(--font-body); font-weight: 500; color: var(--color-ink);
   }
 
-  /* Крок 4: реальне фото в хіро — відсутність фото й було головною
-     причиною "грубого" вигляду поряд із референсами користувача
-     (latentelight.com, ledeliziedeltartufo.com, coreatelierpilates.com,
-     franclizer.com — усі full-bleed фото).
-     Крок 5 (ця правка): "візуальні штуки" з того самого списку
-     референсів — latentelight.com розбиває хіро на дві колонки
-     (текст | фото), а не кладе текст поверх фото; тонка лінія-
-     розділювач між колонками — структурний елемент (межа двох
-     реальних зон), не декоративна рамка на боксі (це заборонено
-     craft-floor.md). "Підсвітка" — не fake-glow на кнопці/картці
-     (теж заборонено як zero-offset colored halo), а тепле світло
-     фото, що m'яко "перетікає" на текстову колонку градієнтом
-     muted-gold токена --chart-series-2. */
-  .hero-split {
-    display: grid;
-    grid-template-columns: minmax(340px, 1fr) 1.35fr;
+  /* Крок 7: назад до full-bleed фото на весь екран — split-grid (крок
+     5) і лозові вусики (крок 6) користувач прямо відхилив ("якась
+     дич", "картинку хочеться на весь екран розтягнути"). Фото вкрите
+     на всю ширину content-area (негативні margin) і майже на всю
+     видиму висоту (92vh, .device має min-height:100vh — реальні vh,
+     не масштабований фрейм). Заголовок/текст/кнопка — прямо на фото
+     (franclizer.com, coreatelierpilates.com), не поряд у колонці. */
+  .hero-photo {
+    position: relative;
     margin: calc(-1 * var(--space-7)) -24px 72px;
-    min-height: 620px;
-  }
-  .hero-split .hero-text {
-    position: relative;
+    min-height: 92vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--space-4);
-    padding: var(--space-7) var(--space-6);
-    background: var(--color-bg);
-  }
-  .hero-split .hero-text::before {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(185,138,61,.07) 100%);
-    pointer-events: none;
-  }
-  .hero-split .hero-text::after {
-    content: "";
-    position: absolute; top: 14%; bottom: 14%; right: 0;
-    width: 1px;
-    background: linear-gradient(180deg, transparent, var(--color-border) 25%, var(--color-border) 75%, transparent);
-  }
-  /* Крок 6: "складна сітка плавних ліній" з referencу (latentelight.com)
-     була текстурою фону, не прямою лінією-розділювачем. Замість
-     абстрактного візерунка — лозові вусики (vine tendrils): мотив із
-     домену продукту (виноград), не довільна декорація. Тонкі лінії,
-     малопомітні (opacity .14), прибрані з вертикальної смуги, де
-     читається h1/p, щоб не падав контраст тексту. */
-  .hero-split .hero-text .vine-lines {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    opacity: .16;
-    pointer-events: none;
-  }
-  .hero-split .hero-text h1,
-  .hero-split .hero-text p {
-    position: relative;
-    z-index: 1;
-  }
-  .hero-split .hero-photo-col {
-    position: relative;
-    background-image: url('https://images.unsplash.com/photo-1761489179799-c8ecad6ec719?w=1600&q=70&auto=format&fit=crop');
+    align-items: flex-end;
+    background-image:
+      linear-gradient(180deg, rgba(20,15,8,.05) 35%, rgba(20,15,8,.88) 100%),
+      url('https://images.unsplash.com/photo-1761489179799-c8ecad6ec719?w=1920&q=70&auto=format&fit=crop');
     background-size: cover;
     background-position: center;
+    padding: var(--space-7) var(--space-6);
   }
-  .hero-split .photo-credit {
-    position: absolute; left: var(--space-4); bottom: var(--space-4);
-    max-width: 70%;
-    font-size: 12px; color: rgba(253,251,247,.85);
-    text-shadow: 0 1px 3px rgba(20,15,8,.7);
+  .hero-photo h1, .hero-photo p { color: #fdfbf7; }
+  .hero-photo .photo-credit {
+    font-size: 12px; color: rgba(253,251,247,.65); margin-top: var(--space-3);
   }
 
   /* "Картка, що спливає на фото" (ledeliziedeltartufo.com) знята за
@@ -194,20 +146,8 @@
 
       <main>
 
-        <section class="hero-split" aria-label="Main job primary-персони">
-          <div class="hero-text">
-            <svg class="vine-lines" viewBox="0 0 400 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-              <g fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round">
-                <path d="M -10 130 C 35 95 20 55 60 35 C 85 23 82 8 68 4 C 57 1 52 12 62 17 C 70 21 76 14 72 8" />
-                <path d="M 18 150 C 48 128 42 100 70 86" />
-                <path d="M 410 150 C 362 112 378 68 338 42 C 314 27 316 10 332 5 C 344 1 350 13 339 18 C 331 22 326 14 331 9" />
-                <path d="M 392 170 C 356 145 362 112 334 96" />
-                <path d="M -10 495 C 32 532 20 568 56 592 C 80 608 76 620 62 624 C 51 627 48 617 58 613 C 66 610 70 617 64 621" />
-                <path d="M 20 478 C 46 504 40 528 68 544" />
-                <path d="M 404 490 C 360 522 370 558 332 580 C 309 593 312 607 326 611 C 338 614 343 603 332 599 C 324 596 319 603 324 607" />
-                <path d="M 388 470 C 352 498 358 526 328 544" />
-              </g>
-            </svg>
+        <section class="hero-photo" aria-label="Main job primary-персони">
+          <div>
             <h1>Reach a real export deal through a vetted
             partner</h1>
             <p>For wineries without an in-house international sales
@@ -218,8 +158,6 @@
               <a class="action-btn" href="#">Start the
               conversation →</a>
             </p>
-          </div>
-          <div class="hero-photo-col">
             <p class="photo-credit">Photo: sunlit vineyard rows, free Unsplash License — unsplash.com/photos/DPNmKutv5D4</p>
           </div>
         </section>
