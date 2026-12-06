@@ -99,6 +99,13 @@ main p { font-size: var(--text-body); line-height: 1.5; }
   font-family: var(--font-body);
   font-weight: 600;
   box-shadow: var(--shadow-sm);
+  transition: filter .1s ease, box-shadow .1s ease;
+}
+.action-btn:hover { filter: brightness(0.9); }
+.action-btn:active { filter: brightness(0.8); box-shadow: none; }
+.action-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* посилання відновлення в порожніх зонах — той самий колір скрізь,
@@ -134,17 +141,21 @@ table a, table a:visited {
   color: var(--color-accent);
   font-weight: 600;
 }
-/* "цифри в таблиці" — окрема моноширинна шкала (tokens.css), не той
-   самий шрифт, що прозовий текст заголовка рядка. Прив'язано саме до
-   зони критеріїв (її колонка «Threshold» — єдина таблиця з числами:
-   "3+ years", "50,000–500,000 bottles"). Не узагальнено на
-   table td:last-child — на Списку виноробень останній стовпець
-   («Certification»: DOCG/DOC/AOC) це текст, не число, моно там
-   нічого б не додав, окрім вигаданого вигляду. */
+/* "цифри в таблиці" — вирівняні в колонку через tabular-nums, не
+   через окремий моноширинний шрифт (той прибрано з tokens.css за
+   проханням користувача скоротити кількість шрифтів напряму до
+   трьох — DESIGN.md → «Шрифти — третя ітерація»): той самий
+   --font-body, що й прозовий текст, лише з font-variant-numeric.
+   Прив'язано саме до зони критеріїв (її колонка «Threshold» — єдина
+   таблиця з числами: "3+ years", "50,000–500,000 bottles"). Не
+   узагальнено на table td:last-child — на Списку виноробень
+   останній стовпець («Certification»: DOCG/DOC/AOC) це текст, не
+   число. */
 .zone[aria-label="Чекліст критеріїв відбору"] table td:last-child {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: var(--text-number-table);
   font-variant-numeric: tabular-nums;
+  font-weight: 500;
   color: var(--color-ink);
 }
 
@@ -158,7 +169,8 @@ table a, table a:visited {
 .chart-row .chart-icon { color: var(--color-accent); font-size: 18px; flex: 0 0 auto; }
 .chart-row .chart-label { flex: 1 1 auto; font-size: var(--text-body); }
 .chart-row .chart-value {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-weight: var(--font-weight-number);
   font-size: var(--text-display-md);
   color: var(--color-accent);
@@ -213,6 +225,7 @@ table a, table a:visited {
 .zone form fieldset {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4) var(--space-4);
 }
 .zone form legend {
   font-family: var(--font-display);
@@ -220,6 +233,135 @@ table a, table a:visited {
   color: var(--color-ink);
   padding: 0 var(--space-2);
 }
+
+/* Чекбокс (.checkbox) і радіокнопка (.radio) — design-system/
+   inventory.md. На відміну від .select, нативний <input> лишається
+   (перемикання, клавіатура, доступність — усе його), прихований лише
+   візуально (sr-only, не display:none, щоб фокус не губився); видимий
+   квадрат/коло — сусідній <span>, тож колір і форма повністю наші,
+   без обмеження нативного select-попапу (DESIGN.md → «Кастомний
+   dropdown»). */
+.checkbox, .radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  margin: 0 var(--space-4) var(--space-2) 0;
+}
+.zone form .checkbox input, .zone form .radio input,
+.checkbox input, .radio input {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+
+.checkbox-box {
+  width: 18px; height: 18px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: #fff;
+}
+.checkbox-box i { font-size: 13px; opacity: 0; transition: opacity .1s ease; }
+.checkbox input:checked + .checkbox-box { background: var(--color-accent); border-color: var(--color-accent); }
+.checkbox input:checked + .checkbox-box i { opacity: 1; }
+.checkbox input:focus-visible + .checkbox-box { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+.radio-dot {
+  width: 18px; height: 18px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.radio-dot::after {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .1s ease, transform .1s ease;
+}
+.radio input:checked + .radio-dot { border-color: var(--color-accent); }
+.radio input:checked + .radio-dot::after { opacity: 1; transform: scale(1); }
+.radio input:focus-visible + .radio-dot { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+.checkbox-label, .radio-label {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+
+/* Кастомний випадаючий список (.select) — design-system/inventory.md,
+   «Випадаючий список». Заміняє <select>, бо відкритий список
+   нативного select рендериться рівнем OS/браузера й не стилізується
+   жодним CSS (DESIGN.md → «Кастомний dropdown»). Поведінка —
+   design-system/select.js. */
+.select { position: relative; margin-bottom: 14px; }
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  padding: 8px var(--space-3);
+  cursor: pointer;
+}
+.select-trigger:focus-visible,
+.select-trigger[aria-expanded="true"] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.select-trigger .select-caret {
+  flex: 0 0 auto;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  transition: transform .15s ease;
+}
+.select-trigger[aria-expanded="true"] .select-caret { transform: rotate(180deg); }
+
+.select-list {
+  position: absolute;
+  left: 0; right: 0; top: calc(100% + 4px);
+  z-index: 20;
+  margin: 0; padding: var(--space-1) 0;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  max-height: 240px;
+  overflow-y: auto;
+}
+.select-list [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.select-list [role="option"].is-active { background: var(--color-accent-soft); }
+.select-list [role="option"][aria-selected="true"] { color: var(--color-accent); font-weight: 600; }
+.select-list [role="option"] .select-check { opacity: 0; color: var(--color-accent); font-size: 14px; flex: 0 0 auto; }
+.select-list [role="option"][aria-selected="true"] .select-check { opacity: 1; }
 
 footer.site-footer {
   background: var(--color-surface);

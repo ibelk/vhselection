@@ -185,5 +185,17 @@
 `design-system/tokens.css`. Текст і розмітка (розділи 4–7 вище)
 лишаються без змін — перенесено тільки вигляд.
 
+Виняток із «лише вигляд»: поля фільтрів «Region» і «Variety» на
+`catalog.html`/`catalog-empty.html` — нативний `<select>` замінено на
+кастомний dropdown (`.select`, `design-system/select.js`,
+`design-system/inventory.md`), бо відкритий список нативного select
+не стилізується жодним CSS (DESIGN.md → «Кастомний dropdown»).
+Розмітку полів змінено, текст і значення опцій — ті самі.
+
+Чекбокси `fieldset` «Certifications» на тих самих двох файлах —
+розмітку доповнено (`.checkbox`, `design-system/inventory.md`), сам
+`<input type="checkbox">` лишився нативним (перемикання, клавіатура —
+без змін), стилізовано лише видимий квадрат.
+
 Картка виноробні (`winery.html`) і Контактна форма (`contact.html`) —
 усе ще в сірому, за розділами 1 і 8.

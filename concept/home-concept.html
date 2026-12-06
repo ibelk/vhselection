@@ -9,6 +9,17 @@
   Не вайрфрейм (без .zone-label/.zone-action/перемикача станів) —
   це єдиний поточний концепт, не порівняння варіантів
   (concept/directions.html лишається окремо, як історичний запис).
+
+  Нижче, після хіро/воронки/чекліста ("Стиль у дії"), сторінка також
+  несе повний style-guide напряму — Колір/Шрифти і розміри/Форма/
+  Фото/Іконки/Компоненти/Контраст/Дефекти — за форматом зовнішнього
+  прикладу (denysosadchyi.github.io/pokaz/concept.html), без його
+  розділу "Екрани в стилі": на цей момент напрям перенесено лише на
+  Головний і Каталог (wireframes/), окремої вкладки "Екрани" в
+  навігаторі ще нема, тож зіставляти "екран → фото/графіка" поки
+  нема з чого. Значення в кожному розділі — лише var(--...) з
+  design-system/tokens.css й лише вже зареєстровані класи/компоненти
+  з design-system/inventory.md, нічого не вигадано заново.
 -->
 <!doctype html>
 <html lang="en">
@@ -20,7 +31,7 @@
 <link rel="stylesheet" href="../wireframes/_frame.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&family=Cormorant:wght@500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="../design-system/tokens.css">
 <link rel="stylesheet" href="../wireframes/screens.css">
@@ -29,14 +40,18 @@
      підтверджено. Крок 2: заголовок більший, але лишається легким
      (Light, не Regular) — великий і тонкий, не грубий; більше
      повітря в розмітці; кнопка й шапка менш "важкі".
-     Крок 3: --font-mono перевизначено на DM Mono — IBM Plex Mono
-     коректно завантажувався (перевірено computed style/document.fonts
-     у браузері), просто виглядав "чужим" поруч із Cormorant/DM Sans:
-     інженерний моно проти витонченого серифа. DM Mono — той самий
-     шрифтовий рід, що й DM Sans, тому узгоджується. Перевизначення
-     локальне (тільки ця сторінка), не в tokens.css, поки не
-     підтверджено. */
-  :root { --font-mono: "DM Mono", ui-monospace, monospace; }
+     Крок 3 (скасовано кроком нижче): --font-mono перевизначено на
+     DM Mono — IBM Plex Mono виглядав "чужим" поруч із Cormorant/
+     DM Sans. Крок 4 — користувач прямо попросив скоротити кількість
+     шрифтів у напрямі до трьох: заголовки (Cormorant) і акцент
+     (Italiana) лишились, а окремий моно-шрифт для чисел прибрано
+     зовсім — числа тепер набираються тим самим DM Sans
+     (`--font-body`), вирівнювання цифр у колонку — через CSS
+     `font-variant-numeric: tabular-nums`, не через окремий
+     моноширинний шрифт. `--font-mono` видалено з
+     `design-system/tokens.css` (DESIGN.md → «Шрифти — третя
+     ітерація»), тож і локальне перевизначення тут більше не
+     потрібне. */
   main h1 { font-weight: 300; font-size: 64px; line-height: 1.05; letter-spacing: -0.01em; }
   main p { line-height: 1.6; }
 
@@ -82,15 +97,17 @@
     padding: 16px 0; font-family: var(--font-body); font-size: var(--text-body);
     color: var(--color-ink); vertical-align: baseline; text-align: left;
     border: none; /* override _frame.css's generic solid table-cell border */
+    border-bottom: 1px dotted var(--color-border); /* на всю ширину рядка, той самий розділювач в обох таблицях — виправлено після зауваження, що в .ledger лінія зупинялась перед колонкою числа */
   }
-  table.ledger td:first-child { font-weight: 300; border-bottom: 1px dotted var(--color-border); }
+  table.ledger tr:last-child td, table.criteria tr:last-child td { border-bottom: none; }
+  table.ledger td:first-child { font-weight: 300; }
   table.ledger td.num {
     text-align: right; white-space: nowrap; padding-left: var(--space-4);
-    font-family: var(--font-mono); font-weight: 500; color: var(--color-accent);
+    font-family: var(--font-body); font-variant-numeric: tabular-nums;
+    font-weight: 600; color: var(--color-accent);
   }
 
-  table.criteria td { border-bottom: 1px dotted var(--color-border); font-weight: 300; }
-  table.criteria tr:last-child td { border-bottom: none; }
+  table.criteria td { font-weight: 300; }
   /* Моно знято (було DM Mono): права колонка мішає реальні числа
      ("3+ years") зі словами ("required", "before catalog listing") —
      моно на нечислових значеннях саме той "костюм технічності"
@@ -150,6 +167,66 @@
      його немає й на wireframes/home.html) — накладена на фото без
      підпису, вона читалась як щось "нізвідки". Звичайний потік —
      чесніше за контент, який сам цього не пояснює. */
+
+  /* ---- Style-guide розділи нижче (Колір…Дефекти) ---- */
+  .sg-section { margin-bottom: 72px; }
+  .sg-section:last-child { margin-bottom: 0; }
+  .sg-section .sg-intro { color: var(--color-ink-soft); max-width: 64ch; }
+  .sg-section h3 { margin-top: var(--space-5); }
+
+  .color-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4); margin-top: var(--space-4);
+  }
+  .color-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+  .color-card .swatch { height: 56px; border-bottom: 1px solid var(--color-border); }
+  .color-card .meta { padding: var(--space-3); }
+  .color-card .meta strong { display: block; font-size: var(--text-body); color: var(--color-ink); }
+  .color-card .meta code { font-family: var(--font-body); font-size: var(--text-small); color: var(--color-accent); }
+  .color-card .meta p { font-size: var(--text-small); color: var(--color-ink-soft); margin: var(--space-1) 0 0; }
+
+  .type-specimen {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4);
+    padding: var(--space-3) 0; border-bottom: 1px dotted var(--color-border);
+  }
+  .type-specimen:last-child { border-bottom: none; }
+  .type-specimen .token { flex: 0 0 auto; font-family: var(--font-body); font-size: var(--text-small); color: var(--color-ink-soft); white-space: nowrap; }
+
+  .shape-grid { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-4); align-items: flex-end; }
+  .shape-sample { text-align: center; }
+  .shape-sample .box { width: 64px; height: 64px; background: var(--color-accent-soft); border: 1px solid var(--color-accent); margin: 0 auto var(--space-2); }
+  .shape-sample .bar { height: 10px; background: var(--color-accent); margin-bottom: var(--space-2); }
+  .shape-sample .label { font-family: var(--font-body); font-size: var(--text-small); color: var(--color-ink-soft); }
+
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+  .photo-grid figure { margin: 0; }
+  .photo-grid img { width: 100%; height: auto; display: block; border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+  .photo-grid figcaption { font-size: var(--text-small); color: var(--color-ink-soft); margin-top: var(--space-2); }
+
+  .icon-groups { display: flex; flex-wrap: wrap; gap: var(--space-6); margin-top: var(--space-4); }
+  .icon-group h3 { margin: 0 0 var(--space-2); }
+  .icon-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .icon-group li { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-small); color: var(--color-ink-soft); }
+  .icon-group i { color: var(--color-accent); font-size: 18px; }
+
+  .component-demo { border: 1px dashed var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-top: var(--space-4); background: var(--color-surface); }
+  .component-demo .demo-label { display: block; font-family: var(--font-body); font-size: var(--text-small); color: var(--color-ink-soft); margin-bottom: var(--space-3); }
+  /* Поле фільтра-демо нижче лежить у .component-demo, не в .zone —
+     структуру форми дає спільний wireframes/_frame.css; .select/
+     .select-trigger/.select-list — той самий кастомний dropdown, що
+     й на wireframes/catalog.html (design-system/select.js,
+     design-system/inventory.md → «Випадаючий список»), не копія. */
+  .component-demo form { border: none; background: transparent; padding: 0; }
+  .component-demo form label { font-size: var(--text-small); color: var(--color-ink-soft); font-weight: 600; }
+
+  table.wcag, table.defects { width: 100%; border-collapse: collapse; margin-top: var(--space-4); font-size: var(--text-small); }
+  table.wcag th, table.wcag td, table.defects th, table.defects td {
+    padding: var(--space-2) var(--space-3); border-bottom: 1px dotted var(--color-border);
+    text-align: left; vertical-align: top;
+  }
+  table.wcag th, table.defects th { font-family: var(--font-display); font-variant: small-caps; color: var(--color-ink); background: var(--color-neutral-bg); }
+  table.wcag td.ratio { font-family: var(--font-body); font-variant-numeric: tabular-nums; font-weight: 500; color: var(--color-ink); }
+  table.wcag td.pass { color: var(--color-accent); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -216,6 +293,250 @@
           </table>
         </section>
 
+        <section class="sg-section" aria-label="Колір">
+          <h2>Колір</h2>
+          <p class="sg-intro">Напрям F «Vintner's Mark» (<code>DESIGN.md</code> → «Напрями і вибір»). Значення — лише з <code>design-system/tokens.css</code>, жодне не вписане прямо в екрани.</p>
+          <div class="color-grid">
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-bg)"></div>
+              <div class="meta"><strong>Paper</strong><code>--color-bg</code><p>#F4EDE1 — фон сторінки.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-surface)"></div>
+              <div class="meta"><strong>Surface</strong><code>--color-surface</code><p>#FAF5EC — картки, панелі.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-ink)"></div>
+              <div class="meta"><strong>Ink</strong><code>--color-ink</code><p>#241C16 — основний текст.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-ink-soft)"></div>
+              <div class="meta"><strong>Ink soft</strong><code>--color-ink-soft</code><p>#5C5345 — другорядний текст.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-border)"></div>
+              <div class="meta"><strong>Border</strong><code>--color-border</code><p>#E3D6CE — межі, роздільники.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-neutral-bg)"></div>
+              <div class="meta"><strong>Neutral bg</strong><code>--color-neutral-bg</code><p>#ECE2D4 — pill «на розгляді / нова».</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-accent)"></div>
+              <div class="meta"><strong>Accent — wine</strong><code>--color-accent</code><p>#8A1F2E — головна дія, ключові числа, лінійна графіка на фото.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-accent-soft)"></div>
+              <div class="meta"><strong>Accent soft</strong><code>--color-accent-soft</code><p>#F1DCDD — м'який фон під акцентний текст.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--color-error-bg)"></div>
+              <div class="meta"><strong>Error</strong><code>--color-error-bg</code><p>#4A1017 — глибший крок того самого винного рампу, не окрема червона сім'я.</p></div>
+            </div>
+            <div class="color-card">
+              <div class="swatch" style="background: var(--chart-series-2)"></div>
+              <div class="meta"><strong>Gold — друга серія графіка</strong><code>--chart-series-2</code><p>#B98A3D — друга серія, навмисно не червоно-зелена пара.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-label="Шрифти і розміри">
+          <h2>Шрифти і розміри</h2>
+          <p class="sg-intro">Три шрифти, не чотири (<code>DESIGN.md</code> → «Шрифти — третя ітерація»): Cormorant для заголовків і Italiana для акценту лишились без змін; окремий моноширинний шрифт для чисел прибрано — числа тепер набираються тим самим DM Sans, що й текст, а вирівнювання цифр у колонку дає CSS <code>font-variant-numeric: tabular-nums</code>, не окрема гарнітура.</p>
+          <div class="type-specimen">
+            <span style="font-family: var(--font-display); font-variant: small-caps; font-size: var(--text-display-xl); font-weight: 600;">Vintner's Mark</span>
+            <span class="token">--font-display · Cormorant · --text-display-xl 42px</span>
+          </div>
+          <div class="type-specimen">
+            <span style="font-family: var(--font-body); font-size: var(--text-body);">We open access to promising wine markets.</span>
+            <span class="token">--font-body · DM Sans · --text-body 16px</span>
+          </div>
+          <div class="type-specimen">
+            <span style="font-family: var(--font-decorative); font-size: var(--text-display-md); color: var(--color-accent);">VH Selection</span>
+            <span class="token">--font-decorative · Italiana · лише вордмарк у шапці</span>
+          </div>
+          <div class="type-specimen">
+            <span style="font-family: var(--font-body); font-variant-numeric: tabular-nums; font-size: var(--text-number-key); font-weight: var(--font-weight-number); color: var(--color-accent);">128</span>
+            <span class="token">--font-body · DM Sans 700, tabular-nums · --text-number-key 48px</span>
+          </div>
+          <div class="type-specimen">
+            <span style="font-family: var(--font-body); font-size: var(--text-number-table); font-variant-numeric: tabular-nums;">50,000–500,000 bottles</span>
+            <span class="token">--text-number-table 14px, tabular-nums</span>
+          </div>
+          <div class="type-specimen">
+            <span style="font-size: var(--text-small); color: var(--color-ink-soft);">Другорядний текст, підписи форм</span>
+            <span class="token">--text-small 13px</span>
+          </div>
+          <div class="type-specimen">
+            <span style="font-size: var(--text-micro); letter-spacing: .04em; text-transform: uppercase; color: var(--color-ink-soft);">Підпис статусу</span>
+            <span class="token">--text-micro 11px</span>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-label="Форма">
+          <h2>Форма</h2>
+          <p class="sg-intro">Мінімальний радіус навмисно, без заокруглень-кліше, і одна шкала відступів кроком 4/8 (<code>design-system/tokens.css</code>).</p>
+          <div class="shape-grid">
+            <div class="shape-sample"><div class="box" style="border-radius: var(--radius-sm);"></div><span class="label">--radius-sm 2px</span></div>
+            <div class="shape-sample"><div class="box" style="border-radius: var(--radius-md); box-shadow: var(--shadow-sm);"></div><span class="label">--radius-md + --shadow-sm</span></div>
+          </div>
+          <div class="shape-grid">
+            <div class="shape-sample"><div class="bar" style="width: var(--space-1);"></div><span class="label">--space-1 4px</span></div>
+            <div class="shape-sample"><div class="bar" style="width: var(--space-2);"></div><span class="label">--space-2 8px</span></div>
+            <div class="shape-sample"><div class="bar" style="width: var(--space-3);"></div><span class="label">--space-3 12px</span></div>
+            <div class="shape-sample"><div class="bar" style="width: var(--space-4);"></div><span class="label">--space-4 16px</span></div>
+            <div class="shape-sample"><div class="bar" style="width: var(--space-5);"></div><span class="label">--space-5 24px</span></div>
+            <div class="shape-sample"><div class="bar" style="width: var(--space-6);"></div><span class="label">--space-6 32px</span></div>
+            <div class="shape-sample"><div class="bar" style="width: var(--space-7);"></div><span class="label">--space-7 48px</span></div>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-label="Фото">
+          <h2>Фото</h2>
+          <p class="sg-intro">Реальний виноградник (хіро вище) лишається головним доказом Атрибута 5 — «показує реальний об'єкт чи дані, а не ілюстрацію-метафору» (<code>DESIGN.md</code> → «Атрибути»). Нижче — окремий бренд-акцентний шар, задуманий ще в «Синхронізація з Figma» (<code>DESIGN.md</code>: «дark brand section... узгоджено як наступний крок» [sic — рядок у джерелі], відкладено, тепер реалізовано тут): справжня пляшка на передньому плані, а за нею — лінійна ботанічна ілюстрація. Це не заміна продуктового скріншота чи фото виноградника, а окремий бренд-шар для маркетингових секцій.</p>
+
+          <h3>Бренд-акцент: пляшка + лінійна ілюстрація</h3>
+          <p class="sg-intro">Правила, зафіксовані під час добору: лінійна графіка — завжди одним кольором, <code>--color-accent</code> (бордо), без інших відтінків і без заливки; графіка лежить строго за пляшкою, пляшка завжди на передньому плані; фон — <code>--color-bg</code> (папір); без діагональних ліній чи інших геометричних акцентів — варіант із тонкою золотою діагоналлю відхилено. Етикетка — вигадана назва «Domaine Antique», не справжній бренд (перша версія згенерувала реальну назву «Château Margaux» — замінено, щойно помічено; подробиці нижче в «Дефекти»).</p>
+          <p class="sg-intro">Заплановано п'ять варіантів (різні квіти й по одній дрібній істоті — не птах у чотирьох із п'яти). Готово поки два — безкоштовний денний ліміт генерацій Magnific вичерпано під час перегенерації решти трьох після виправлення етикетки; скидання о 00:00 UTC. Жоржини+бабка, маки+равлик, анемони+нічний метелик — додаються наступним кроком.</p>
+          <div class="photo-grid">
+            <figure>
+              <img src="img/bottle-bird-hibiscus.jpg" width="896" height="1152" alt="Пляшка вина з вигаданою етикеткою «Domaine Antique» на паперовому фоні, за нею лінійна ілюстрація птаха й квітів гібіскуса бордовим кольором">
+              <figcaption>Птах і гібіскус</figcaption>
+            </figure>
+            <figure>
+              <img src="img/bottle-peony-butterfly.jpg" width="896" height="1152" alt="Пляшка вина з вигаданою етикеткою «Domaine Antique» на паперовому фоні, за нею лінійна ілюстрація півоній і метелика бордовим кольором">
+              <figcaption>Півонії і метелик</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-label="Іконки">
+          <h2>Іконки</h2>
+          <p class="sg-intro">Один набір, лінійний стиль — Bootstrap Icons, без заливки (<code>DESIGN.md</code> → «Напрями і вибір»). Позначають категорії дій і станів, не замінюють дані.</p>
+          <div class="icon-groups">
+            <div class="icon-group">
+              <h3>Воронка відбору</h3>
+              <ul>
+                <li><i class="bi bi-envelope-open" aria-hidden="true"></i> bi-envelope-open</li>
+                <li><i class="bi bi-patch-check" aria-hidden="true"></i> bi-patch-check</li>
+                <li><i class="bi bi-building" aria-hidden="true"></i> bi-building</li>
+              </ul>
+            </div>
+            <div class="icon-group">
+              <h3>Порожні стани</h3>
+              <ul>
+                <li><i class="bi bi-chat-square-quote" aria-hidden="true"></i> bi-chat-square-quote</li>
+                <li><i class="bi bi-clipboard-x" aria-hidden="true"></i> bi-clipboard-x</li>
+                <li><i class="bi bi-shop" aria-hidden="true"></i> bi-shop</li>
+                <li><i class="bi bi-funnel" aria-hidden="true"></i> bi-funnel</li>
+              </ul>
+            </div>
+            <div class="icon-group">
+              <h3>Помилка</h3>
+              <ul>
+                <li><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> bi-exclamation-triangle</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-label="Компоненти">
+          <h2>Компоненти</h2>
+          <p class="sg-intro">Реєстр — <code>design-system/inventory.md</code>. Імена й класи звідти, нічого не вигадано тут.</p>
+
+          <div class="component-demo">
+            <span class="demo-label">Кнопка — .action-btn</span>
+            <a class="action-btn" href="#">Start the conversation →</a>
+          </div>
+
+          <div class="component-demo">
+            <span class="demo-label">Рядок даних — .chart-row (design-system/inventory.md)</span>
+            <div class="chart-rows">
+              <div class="chart-row">
+                <i class="bi bi-envelope-open chart-icon" aria-hidden="true"></i>
+                <span class="chart-label">Applications reviewed monthly</span>
+                <span class="chart-value stat-placeholder">[?] N</span>
+              </div>
+              <div class="chart-track"><div class="chart-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="component-demo">
+            <span class="demo-label">Іконка стану — .state-icon (design-system/inventory.md)</span>
+            <p class="state-icon"><i class="bi bi-chat-square-quote" aria-hidden="true"></i></p>
+            <p class="state-icon state-icon--error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></p>
+          </div>
+
+          <div class="component-demo">
+            <span class="demo-label">Випадаючий список — .select (design-system/select.js, design-system/inventory.md)</span>
+            <form onsubmit="return false">
+              <label id="sg-region-label" for="sg-region-trigger">Region / country of origin</label>
+              <div class="select" data-select>
+                <button type="button" class="select-trigger" id="sg-region-trigger"
+                  aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sg-region-label sg-region-trigger">
+                  <span class="select-value">Any region</span>
+                  <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+                </button>
+                <ul class="select-list" role="listbox" id="sg-region-list" aria-labelledby="sg-region-label" tabindex="-1" hidden>
+                  <li role="option" id="sg-region-opt-0" aria-selected="true" data-value=""><span>Any region</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                  <li role="option" id="sg-region-opt-1" aria-selected="false" data-value="toscana"><span>Toscana, Italia</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                  <li role="option" id="sg-region-opt-2" aria-selected="false" data-value="bordeaux"><span>Bordeaux, France</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                </ul>
+                <input type="hidden" name="region" value="">
+              </div>
+            </form>
+          </div>
+
+          <div class="component-demo">
+            <span class="demo-label">Чекбокс — .checkbox (wireframes/catalog.html → «Certifications»)</span>
+            <form onsubmit="return false">
+              <label class="checkbox"><input type="checkbox" name="sg-cert" value="docg" checked><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOCG</span></label>
+              <label class="checkbox"><input type="checkbox" name="sg-cert" value="doc"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOC</span></label>
+              <label class="checkbox"><input type="checkbox" name="sg-cert" value="aoc"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">AOC</span></label>
+            </form>
+          </div>
+
+          <div class="component-demo">
+            <span class="demo-label">Радіокнопка — .radio (компонент є, на жодному екрані поки не використано — чесно, без вигаданого поля)</span>
+            <form onsubmit="return false">
+              <label class="radio"><input type="radio" name="sg-demo-radio" value="a" checked><span class="radio-dot"></span><span class="radio-label">Option A</span></label>
+              <label class="radio"><input type="radio" name="sg-demo-radio" value="b"><span class="radio-dot"></span><span class="radio-label">Option B</span></label>
+            </form>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-label="Контраст">
+          <h2>Контраст</h2>
+          <p class="sg-intro">WCAG 2.1, пораховано скриптом, не на око (<code>DESIGN.md</code> → «Напрями і вибір», «Контраст»). Усі пари, що реально зустрічаються в напрямі, проходять AA.</p>
+          <table class="wcag">
+            <thead><tr><th>Текст</th><th>Фон</th><th>Коефіцієнт</th><th>Поріг</th><th>AA</th></tr></thead>
+            <tbody>
+              <tr><td>Ink #241C16</td><td>Паперовий фон #F4EDE1</td><td class="ratio">14.41:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Ink #241C16</td><td>Поверхня картки #FAF5EC</td><td class="ratio">15.44:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Ink-soft #5C5345</td><td>Паперовий фон #F4EDE1</td><td class="ratio">6.50:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Ink-soft #5C5345</td><td>Нейтральний pill #ECE2D4</td><td class="ratio">5.90:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Ink-soft #5C5345</td><td>Поверхня картки #FAF5EC</td><td class="ratio">6.96:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Білий (кнопка/факт-блок)</td><td>Акцентний #8A1F2E</td><td class="ratio">9.07:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Акцентний текст (статус «активно»)</td><td>М'який акцентний фон #F1DCDD</td><td class="ratio">6.92:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Білий (статус «готово»)</td><td>Ink-фон статусу #241C16</td><td class="ratio">16.76:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Білий (текст помилки)</td><td>Колір помилки #4A1017</td><td class="ratio">15.24:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Акцентний (посилання/числа)</td><td>Паперовий фон #F4EDE1</td><td class="ratio">7.79:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Підпис графіка (ink-soft)</td><td>Паперовий фон #F4EDE1</td><td class="ratio">4.56:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Іконка/текст помилки #4A1017</td><td>Поверхня картки #FAF5EC</td><td class="ratio">14.04:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+              <tr><td>Акцентний текст/число #8A1F2E</td><td>Поверхня картки #FAF5EC</td><td class="ratio">8.35:1</td><td>4.5:1</td><td class="pass">так</td></tr>
+            </tbody>
+          </table>
+          <p class="sg-intro">Повна таблиця й методика — <code>DESIGN.md</code> → «Напрями і вибір», «Контраст».</p>
+        </section>
+
+        <section class="sg-section" aria-label="Дефекти">
+          <h2>Дефекти</h2>
+          <p class="sg-intro"><strong>Виправлено цим кроком:</strong> перша генерація бренд-фото поклала на етикетку справжню, захищену торговою маркою назву реального виноробного дому («Château Margaux») — модель домалювала її сама, у промпті такої назви не було. Пляшку перегенеровано з явною вимогою вигаданої назви («Domaine Antique»), і всі сцени, де вона фігурувала, перероблено з новим вирізаним кадром пляшки. Три сцени (жоржини+бабка, маки+равлик, анемони+нічний метелик) з реальною назвою видалено з репозиторію до перегенерації з безпечною етикеткою.</p>
+          <p class="sg-intro"><strong>Відкрито:</strong> три з п'яти запланованих фото бренд-акценту ще не перегенеровано — денний безкоштовний ліміт генерацій Magnific вичерпано під час цього виправлення (скидання о 00:00 UTC). До завершення в розділі «Фото» лишається лише два перевірені варіанти.</p>
+          <p class="sg-intro">Також перевірено для цього додавання: контраст нових підписів — ink-soft на surface/paper, ті самі пари, що й у таблиці вище, проходять AA; <code>width</code>/<code>height</code> на нових <code>&lt;img&gt;</code> виставлено за реальними пікселями (896×1152), щоб не повторити дефект "неправильні width/height" із зовнішнього прикладу; кожне фото має описовий <code>alt</code>.</p>
+          <p class="sg-intro">Історія вже виправлених дефектів напряму — <code>DESIGN.md</code> → «Виправлення дефектів з аудиту».</p>
+        </section>
+
       </main>
 
       <footer class="site-footer">
@@ -231,5 +552,6 @@
 </div>
 <script src="../_nav/tree.js"></script>
 <script src="../_nav/nav.js"></script>
+<script src="../design-system/select.js"></script>
 </body>
 </html>

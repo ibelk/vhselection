@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "concept/home-concept.html"
+        ],
+        "createdAt": "2026-12-05T21:04:37.755Z",
+        "reason": "DESIGN.md: паперовий фон #F4EDE1 обраний явно користувачем (винна гамма напряму F Vintner's Mark), не AI-дефолт; те саме обґрунтування вже зафіксовано для wireframes/home*.html"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "wireframes/*.html"
+        ],
+        "createdAt": "2026-12-05T21:13:42.892Z",
+        "reason": "DESIGN.md: паперовий фон #F4EDE1 обраний явно користувачем (винна гамма напряму F Vintner's Mark), не AI-дефолт — те саме обґрунтування, вже зафіксоване для concept/home-concept.html"
+      }
+    ]
+  }
+}

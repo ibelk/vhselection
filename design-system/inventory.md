@@ -14,7 +14,9 @@
 - **Класи:** `.chart-rows` (контейнер), `.chart-row`, `.chart-icon`,
   `.chart-label`, `.chart-value`, `.chart-track`, `.chart-fill`.
 - **Токени:** `--color-accent` (іконка, число, смуга), `--chart-grid`
-  (трек), `--font-mono`/`--text-display-md` (число).
+  (трек), `--font-body` з `font-variant-numeric: tabular-nums`/
+  `--text-display-md` (число — окремого моно-шрифту більше нема,
+  DESIGN.md → «Шрифти — третя ітерація»).
 - **Де стоїть:** `wireframes/home.html`, `wireframes/home-empty.html`
   (зона «Воронка відбору»).
 - **Правило ширини смуги:** усі `.chart-fill` — однакової ширини
@@ -41,3 +43,55 @@
 - **Правило:** та сама іконка помилки (`bi-exclamation-triangle`) на
   обох екранах — Головний і Каталог виглядають як один продукт
   (DESIGN.md → «Порівняння»).
+
+## Випадаючий список (`.select`)
+
+Кастомна заміна нативного `<select>` — відкритий список нативного
+select рендериться рівнем OS/браузера й не стилізується жодним CSS
+(DESIGN.md → «Кастомний dropdown»). Патерн — APG "Collapsible
+Dropdown Listbox" (select-only combobox): фокус лишається на кнопці,
+підсвічування в списку веде `aria-activedescendant`.
+
+- **Класи:** `.select` (контейнер, `data-select`), `.select-trigger`
+  (кнопка — видиме значення + `.select-caret`), `.select-list`
+  (`role="listbox"`, `[role="option"]`, `.select-check` — іконка
+  позначки обраного, прихована opacity, крім обраної опції).
+- **Токени:** `--color-border`/`--color-surface`/`--color-ink`
+  (тригер), `--color-accent-soft` (підсвічена опція),
+  `--color-accent` (обрана опція, текст і `.select-check`),
+  `--radius-sm`, `--shadow-sm` (панель списку), `--font-body`.
+- **Поведінка:** `design-system/select.js` — без фреймворків, один
+  скрипт ініціалізує всі `[data-select]` на сторінці. Прогресивного
+  фолбеку на справжній `<select>` нема навмисно: вайрфрейми без
+  бекенду, значення ніде насправді не надсилаються.
+- **Де стоїть:** `wireframes/catalog.html`, `wireframes/catalog-
+  empty.html` (поля «Region / country of origin» і «Variety /
+  specialty»), демо на `concept/home-concept.html` → «Компоненти».
+- **Чого НЕ зачепило (на момент додавання):** чекбокси `fieldset`
+  «Certifications» на Списку виноробень лишались нативними — заміну
+  на `.checkbox` зроблено окремим кроком нижче, за прямим проханням.
+
+## Чекбокс (`.checkbox`) і радіокнопка (`.radio`)
+
+Кастомний візуальний шар над нативним `<input type="checkbox">`/
+`<input type="radio">` — сам `<input>` лишається (перемикання,
+клавіатура, доступність — повністю нативні), прихований лише
+візуально (`sr-only`, фокусованість і скрінрідер не втрачають);
+видимий квадрат/коло — сусідній `<span>`, перемикається через CSS
+`:checked + span`. На відміну від `.select`, повної заміни нативного
+контролу тут не знадобилось — відкритий стан `<select>` рендериться
+рівнем OS (DESIGN.md → «Кастомний dropdown»), а в чекбокса/радіо
+такої панелі нема, усе лежить у звичайному потоці сторінки.
+
+- **Класи:** `.checkbox`/`.radio` (обгортка-`<label>`),
+  `.checkbox-box` (квадрат, `--radius-sm`, іконка `bi-check`,
+  непрозорість 0→1), `.radio-dot` (коло, внутрішня крапка
+  `::after`), `.checkbox-label`/`.radio-label`.
+- **Токени:** `--color-border`/`--color-surface` (стан off),
+  `--color-accent` (стан on — фон чекбокса, бордер і крапка радіо),
+  `--radius-sm`, `--font-body`, `--text-small`.
+- **Де стоїть:** `wireframes/catalog.html`, `wireframes/catalog-
+  empty.html` (`fieldset` «Certifications» — `.checkbox`); демо
+  `.checkbox` і `.radio` на `concept/home-concept.html` →
+  «Компоненти». `.radio` поки не використано на жодному реальному
+  екрані — у реєстрі зафіксовано чесно, не вигадуючи під нього поле.

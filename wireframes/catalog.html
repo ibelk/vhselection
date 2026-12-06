@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="_frame.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant:wght@500;600;700&display=swapfamily=IBM+Plex+Mono:wght@400;500;600;700family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant:wght@500;600;700&display=swapfamily=Cormorant:wght@500;600;700family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant:wght@500;600;700&display=swapfamily=Italianafamily=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Cormorant:wght@500;600;700&display=swapdisplay=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="../design-system/tokens.css">
 <link rel="stylesheet" href="screens.css">
@@ -78,28 +78,44 @@
           region, variety, and certifications.</p>
 
           <form>
-            <label for="f-region">Region / country of origin</label>
-            <select id="f-region" name="region">
-              <option value="" selected>Any region</option>
-              <option value="toscana">Toscana, Italia</option>
-              <option value="bordeaux">Bordeaux, France</option>
-              <option value="puglia">Puglia, Italia</option>
-              <option value="languedoc">Languedoc, France</option>
-            </select>
+            <label id="f-region-label" for="f-region-trigger">Region / country of origin</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-region-trigger"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-region-label f-region-trigger">
+                <span class="select-value">Any region</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-region-list" aria-labelledby="f-region-label" tabindex="-1" hidden>
+                <li role="option" id="f-region-opt-0" aria-selected="true" data-value=""><span>Any region</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-1" aria-selected="false" data-value="toscana"><span>Toscana, Italia</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-2" aria-selected="false" data-value="bordeaux"><span>Bordeaux, France</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-3" aria-selected="false" data-value="puglia"><span>Puglia, Italia</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-4" aria-selected="false" data-value="languedoc"><span>Languedoc, France</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="region" value="">
+            </div>
 
-            <label for="f-variety">Variety / specialty</label>
-            <select id="f-variety" name="variety">
-              <option value="" selected>Any specialty</option>
-              <option value="still-red">Still, red</option>
-              <option value="still-white-rose">Still, rosé/white</option>
-              <option value="sparkling">Sparkling</option>
-            </select>
+            <label id="f-variety-label" for="f-variety-trigger">Variety / specialty</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-variety-trigger"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-variety-label f-variety-trigger">
+                <span class="select-value">Any specialty</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-variety-list" aria-labelledby="f-variety-label" tabindex="-1" hidden>
+                <li role="option" id="f-variety-opt-0" aria-selected="true" data-value=""><span>Any specialty</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-variety-opt-1" aria-selected="false" data-value="still-red"><span>Still, red</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-variety-opt-2" aria-selected="false" data-value="still-white-rose"><span>Still, rosé/white</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-variety-opt-3" aria-selected="false" data-value="sparkling"><span>Sparkling</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="variety" value="">
+            </div>
 
             <fieldset>
               <legend>Certifications</legend>
-              <label><input type="checkbox" name="cert" value="docg"> DOCG</label>
-              <label><input type="checkbox" name="cert" value="doc"> DOC</label>
-              <label><input type="checkbox" name="cert" value="aoc"> AOC</label>
+              <label class="checkbox"><input type="checkbox" name="cert" value="docg"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOCG</span></label>
+              <label class="checkbox"><input type="checkbox" name="cert" value="doc"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOC</span></label>
+              <label class="checkbox"><input type="checkbox" name="cert" value="aoc"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">AOC</span></label>
             </fieldset>
           </form>
 
@@ -173,5 +189,6 @@
 </div>
 <script src="../_nav/tree.js"></script>
 <script src="../_nav/nav.js"></script>
+<script src="../design-system/select.js"></script>
 </body>
 </html>
