@@ -1,0 +1,380 @@
+/*
+  design-system/kit.css — плаский кіт компонентів VH Selection
+  (урок 7: один файл, без поділу на рівні токенів — два рівні
+  токенів-компонент/токенів-примітив це урок 8).
+
+  Джерело складу — design-system/inventory.md, розділ «Інвентар
+  усього продукту»: кожен клас тут відповідає рядку з таблиці, що
+  повторюється на 2+ екранах (не одноразовий поріг extract у 3
+  вживання — за прямою вказівкою кроку). «Разове» з inventory.md
+  (профіль ВИНОРОБНІ, банер валідації полів, вимкнена форма на
+  завантаженні, блок аудиторії) сюди свідомо не ввійшло — це не
+  компоненти кіта.
+
+  Усі значення — лише var(--...) з tokens.css, нічого хардкоднене.
+  Каркас вайрфреймів і рамка .device (.device-holder/.device/.shell/
+  .content-area/main/aside) сюди НЕ перенесені — вони лишаються
+  в wireframes/_frame.css, кіт їх не замінює й не дублює.
+
+  Сірі компоненти (нативні поля форми, textarea, форма-контейнер на
+  Контакті) тут уже пофарбовані мовою токенів — структуру взято з їхніх
+  реальних вайрфреймів (wireframes/contact*.html), вигляд не
+  вигаданий, а той самий, що на Головному/Контрастному.
+
+  Два різні dropdown з inventory.md (кастомний `.select` на Контрастному
+  і нативний `<select>` на Контакті) зведено в один API — лишається
+  тільки `.select`; нативний `<select>` для поля «роль» в кіті більше
+  не самостійний компонент (DESIGN.md → «Кастомний dropdown»: той самий
+  аргумент, чому `<select>` не можна стилізувати у відкритому стані,
+  стосується й цього поля).
+
+  Станів взаємодії (hover, focus-visible, disabled) тут немає — урок 9.
+  Функціональні стани компонента (:checked, [aria-selected],
+  [aria-expanded], [aria-current]) лишаються — це не взаємодія
+  вказівником/клавіатурою, а сам вигляд варіанта компонента.
+*/
+
+/* impeccable detect: .zone-label/.zone-action успадковують сірий
+   #777 з _frame.css, розрахований під старий сірий фон .zone
+   (#f7f7f7) — на пофарбованій поверхні (--color-surface) це падає
+   нижче AA. Той самий фікс, що вже в wireframes/screens.css для
+   Головного/Контрастного: колір навмисно лишається нейтрально-сірим
+   (не токеном продукту) — це як і раніше робочий матеріал курсу, не
+   продуктовий текст (CLAUDE.md → «Навігатор», microcopy.md). */
+.zone-label, .zone-action { color: #666666; }
+
+/* ===== Базова типографіка =====
+   Не окремий рядок inventory.md — підтримка для заголовків/тексту
+   всередині інших компонентів у вітрині (точна копія з screens.css). */
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-bg);
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-variant: small-caps;
+  letter-spacing: .02em;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+h1 { font-size: var(--text-display-xl); }
+h2 { font-size: var(--text-display-lg); }
+h3 { font-size: var(--text-display-md); }
+p { font-size: var(--text-body); line-height: 1.5; }
+
+/* ===== Навігація ===== */
+
+.page-header {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+.page-header strong {
+  font-family: var(--font-decorative);
+  font-weight: 400;
+  font-size: 1.5em;
+  color: var(--color-accent);
+}
+
+.global-nav {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+.global-nav ul { list-style: none; margin: 0; padding: 0; }
+.global-nav li { margin-bottom: var(--space-1); }
+.global-nav a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  font-family: var(--font-body);
+}
+.global-nav a[aria-current="page"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+footer.site-footer {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+}
+.site-footer nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+.site-footer nav a { color: var(--color-ink-soft); text-decoration: none; }
+
+/* ===== Картки й таблиці ===== */
+
+.zone {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+table th, table td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}
+table th {
+  background: var(--color-neutral-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-variant: small-caps;
+}
+table a, table a:visited {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+/* узагальнення Threshold-колонки з Головного (screens.css) —
+   там прив'язано точковим селектором лише до однієї таблиці;
+   тут це перевикористовний модифікатор для будь-якої числової
+   колонки (Threshold на Головному й Картці виноробні). */
+table td.table-num {
+  font-family: var(--font-body);
+  font-size: var(--text-number-table);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-md);
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-4);
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink);
+}
+
+/* ===== Форми ===== */
+
+.kit-form, form {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.kit-form label, form label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+/* сіра на Контакті, пофарбована на Контрастному — та сама розмітка,
+   один і той самий вигляд через кіт; textarea тут нова (на
+   Контрастному її не було, бо каталог textarea не використовує). */
+.kit-form input,
+.kit-form select,
+.kit-form textarea,
+form input,
+form select,
+form textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+legend {
+  font-family: var(--font-display);
+  font-variant: small-caps;
+  color: var(--color-ink);
+  padding: 0 var(--space-2);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  margin: 0 var(--space-4) var(--space-2) 0;
+}
+.checkbox input {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+}
+.checkbox-box {
+  width: 18px; height: 18px; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: #fff;
+}
+.checkbox-box i { font-size: 13px; opacity: 0; }
+.checkbox input:checked + .checkbox-box {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.checkbox input:checked + .checkbox-box i { opacity: 1; }
+.checkbox-label {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+
+.action-btn {
+  display: inline-block;
+  padding: var(--space-3) var(--space-4);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Випадаючий список — єдиний API для обох колишніх реалізацій
+   (Region/Variety на Контрастному, роль на Контакті). Відкритий стан
+   показано розміткою (без атрибута hidden), не JS-поведінкою —
+   select.js лишається окремо, кіт тут суто візуальний. */
+.select { position: relative; margin-bottom: var(--space-4); }
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  padding: var(--space-2) var(--space-3);
+}
+.select-trigger .select-caret {
+  flex: 0 0 auto;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+}
+.select-trigger[aria-expanded="true"] .select-caret { transform: rotate(180deg); }
+
+.select-list {
+  position: relative;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+.select-list [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+.select-list [role="option"][aria-selected="true"] {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.select-list [role="option"] .select-check {
+  opacity: 0;
+  color: var(--color-accent);
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+.select-list [role="option"][aria-selected="true"] .select-check { opacity: 1; }
+
+/* ===== Зворотний зв'язок ===== */
+
+.state-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink-soft);
+  font-size: 22px;
+  margin-bottom: var(--space-2);
+}
+.state-icon.state-icon--error { color: var(--color-error-bg); font-size: 40px; }
+
+.skeleton-line {
+  height: 14px;
+  margin: 0 0 var(--space-2);
+  background: var(--color-border);
+}
+.skeleton-line.short { width: 60%; }
+
+/* другорядне посилання-вихід — у вайрфреймах був голий <a> без
+   класу (стилізувався контекстним селектором `main .zone p
+   a:not(.action-btn)` у screens.css); тут уперше отримує власне ім'я,
+   бо кіт саме для цього й існує — формалізувати повторюваний патерн.
+   Зафіксовано й у design-system/inventory.md, рядок «Другорядне
+   посилання-вихід», у тому самому кроці. */
+.link-secondary {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ===== Дані: графіки, шкали, числові показники ===== */
+
+.chart-rows { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-3) 0; }
+.chart-row { display: flex; align-items: center; gap: var(--space-3); }
+.chart-row .chart-icon { color: var(--color-accent); font-size: 18px; flex: 0 0 auto; }
+.chart-row .chart-label { flex: 1 1 auto; font-size: var(--text-body); }
+.chart-row .chart-value {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-number);
+  font-size: var(--text-display-md);
+  color: var(--color-accent);
+  flex: 0 0 auto;
+  min-width: 4.5ch;
+  text-align: right;
+}
+.chart-track { height: 6px; background: var(--chart-grid); border-radius: var(--radius-sm); overflow: hidden; margin-top: 4px; }
+.chart-fill { height: 100%; width: 65%; background: var(--chart-series-1); }

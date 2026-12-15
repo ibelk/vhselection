@@ -5,8 +5,9 @@
   завантаження) — реальне посилання на winery-loading.html; Ні →
   M4/I4 — задокументований тупик («не побачила деталей, іде з
   сайту»), сторінки немає, чесно позначено прозою.
-  Контекстний екран — глобальна навігація без aria-current (як і на
-  winery.html).
+  Контекстний екран — хедер і nav стандартні для сайту, як і на
+  winery.html: «Catalog» позначено `aria-current="page"`, бо картка
+  належить до розділу Каталогу.
   Базова сторінка — winery.html. Інший стан — winery-loading.html.
   Порожній і успіх — «—» (sitemap.md → «Стани»).
   Крок 08: текст інтерфейсу переписано англійською (research.md,
@@ -22,6 +23,12 @@
 <title>Winery profile — error — VH Selection (wireframe)</title>
 <link rel="stylesheet" href="../_nav/nav.css">
 <link rel="stylesheet" href="_frame.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/kit.css">
 </head>
 <body>
 <div class="page-layout">
@@ -33,7 +40,7 @@
     <nav class="global-nav" aria-label="Глобальна навігація">
       <ul>
         <li><a href="home.html">Home</a></li>
-        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="catalog.html" aria-current="page">Catalog</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -52,8 +59,9 @@
 
       <p class="zone-action">Ви тут: Картка виноробні — контекстний
       екран (sitemap.md → «Типи екранів»); немає власного пункту в
-      глобальній навігації, тож жоден пункт зліва не позначено
-      `aria-current`.</p>
+      глобальній навігації, але хедер і nav стандартні для всього
+      сайту — пункт «Catalog» зліва лишається позначеним
+      `aria-current`, бо ця картка належить до розділу Каталогу.</p>
 
       <header class="page-header">
         <strong>VH Selection</strong> — export consulting and
@@ -78,7 +86,7 @@
           документує це як тупик (Flow 2: `M3` → `Ні` → `M4`; Flow 3:
           `I3` → `Ні` → `I4` — «не побачила деталей, іде з сайту») —
           сторінки для цього немає, чесно позначено тут.</p>
-          <p>Or <a href="catalog.html">back to the winery
+          <p>Or <a href="catalog.html" class="link-secondary">back to the winery
           list</a>.</p>
         </section>
 

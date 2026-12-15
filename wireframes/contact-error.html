@@ -28,6 +28,12 @@
 <title>Contact form — error — VH Selection (wireframe)</title>
 <link rel="stylesheet" href="../_nav/nav.css">
 <link rel="stylesheet" href="_frame.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/kit.css">
 </head>
 <body>
 <div class="page-layout">
@@ -70,12 +76,20 @@
           <h1>Start the conversation</h1>
 
           <form>
-            <label for="f-role">I am a</label>
-            <select id="f-role" name="role" required>
-              <option value="winery" selected>Winery</option>
-              <option value="importer">Importer / distributor</option>
-              <option value="other">Other</option>
-            </select>
+            <label id="f-role-label" for="f-role-trigger">I am a</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-role-trigger"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-role-label f-role-trigger">
+                <span class="select-value">Winery</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-role-list" aria-labelledby="f-role-label" tabindex="-1" hidden>
+                <li role="option" id="f-role-opt-0" aria-selected="true" data-value="winery"><span>Winery</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-role-opt-1" aria-selected="false" data-value="importer"><span>Importer / distributor</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-role-opt-2" aria-selected="false" data-value="other"><span>Other</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="role" value="winery">
+            </div>
 
             <label for="f-name">Name</label>
             <input id="f-name" name="name" type="text" required value="Giulia Conti">
@@ -102,6 +116,7 @@
         <section class="zone" aria-label="Контактна форма — помилка: сервіс недоступний">
           <span class="zone-label">Зона: контактна форма, помилка —
           сервіс недоступний (flows.md, Flow 1, вузол J → K)</span>
+          <p class="state-icon state-icon--error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></p>
           <p><strong>Error: service unavailable.</strong> The
           application from Giulia Conti (Winery) was filled in
           correctly, but it didn't go through.</p>
@@ -131,5 +146,6 @@
 </div>
 <script src="../_nav/tree.js"></script>
 <script src="../_nav/nav.js"></script>
+<script src="../design-system/select.js"></script>
 </body>
 </html>

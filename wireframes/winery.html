@@ -2,8 +2,12 @@
   Картка виноробні (sitemap.md → «Екрани», група «Каталог», сутності
   ВИНОРОБНЯ, ВИНО, КРИТЕРІЙ ВІДБОРУ, ВІДГУК). Базова (робочий вигляд)
   сторінка. Контекстний екран (sitemap.md → «Типи екранів») — немає
-  пункту глобальної навігації, досягається лише кліком із картки
-  списку, тож жоден пункт global-nav тут не aria-current.
+  власного пункту глобальної навігації, досягається лише кліком із
+  картки списку (sitemap.md: «з'являється лише у flow перегляду
+  каталогу»). Хедер і nav мають бути стандартними для всього сайту:
+  пункт «Catalog» позначено `aria-current="page"` і тут — Картка
+  виноробні належить до розділу Каталогу, тож той самий пункт
+  лишається підсвіченим, а не гасне на контекстному екрані.
   Job E1/S1 — jtbd.md: «мене бачать як конкретну компанію» /
   «виглядати перевіреним гравцем» (Primary, Виноробня); R2 — «зрозуміти,
   що партнера вже перевірили» (Secondary). Контент підтримує й R3/E3/S2
@@ -35,6 +39,12 @@
 <title>Winery profile — VH Selection (wireframe)</title>
 <link rel="stylesheet" href="../_nav/nav.css">
 <link rel="stylesheet" href="_frame.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/kit.css">
 </head>
 <body>
 <div class="page-layout">
@@ -46,7 +56,7 @@
     <nav class="global-nav" aria-label="Глобальна навігація">
       <ul>
         <li><a href="home.html">Home</a></li>
-        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="catalog.html" aria-current="page">Catalog</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -65,8 +75,9 @@
 
       <p class="zone-action">Ви тут: Картка виноробні — контекстний
       екран (sitemap.md → «Типи екранів»); немає власного пункту в
-      глобальній навігації, тож жоден пункт зліва не позначено
-      `aria-current`.</p>
+      глобальній навігації, але хедер і nav стандартні для всього
+      сайту — пункт «Catalog» зліва лишається позначеним
+      `aria-current`, бо ця картка належить до розділу Каталогу.</p>
 
       <header class="page-header">
         <strong>VH Selection</strong> — export consulting and
@@ -111,10 +122,10 @@
               <tr><th>Criterion</th><th>Threshold</th></tr>
             </thead>
             <tbody>
-              <tr><td>Active export experience</td><td>3+ years</td></tr>
-              <tr><td>Annual production volume</td><td>50,000–500,000 bottles</td></tr>
-              <tr><td>Certification of origin (DOC/DOCG/AOC or equivalent)</td><td>required</td></tr>
-              <tr><td>Personal winery inspection by a VH Selection curator</td><td>before catalog listing</td></tr>
+              <tr><td>Active export experience</td><td class="table-num">3+ years</td></tr>
+              <tr><td>Annual production volume</td><td class="table-num">50,000–500,000 bottles</td></tr>
+              <tr><td>Certification of origin (DOC/DOCG/AOC or equivalent)</td><td class="table-num">required</td></tr>
+              <tr><td>Personal winery inspection by a VH Selection curator</td><td class="table-num">before catalog listing</td></tr>
             </tbody>
           </table>
           <p class="zone-action">Головна дія зони: підтвердити R2
@@ -154,7 +165,7 @@
           зони: перехід на Контактну форму (flows.md, Flow 2, вузол
           `N` → `Q`; Flow 3, вузол `J` → `M`).</p>
 
-          <p>Not convinced yet? <a href="catalog.html">Back to the
+          <p>Not convinced yet? <a href="catalog.html" class="link-secondary">Back to the
           winery list</a>.</p>
           <p class="zone-action">Вихід «назад до списку» — flows.md,
           Flow 2, вузол `O` (`Так` → `L`) / Flow 3, вузол `K` (`Так`

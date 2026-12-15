@@ -1,0 +1,431 @@
+<!--
+  Вітрина кіта VH Selection (урок 7, /impeccable extract).
+  Підключає лише design-system/tokens.css і design-system/kit.css —
+  жодної рамки вайрфрейму (wireframes/_frame.css): .device/.shell/
+  .content-area сюди не перенесено, це не вайрфрейм, а показ
+  компонентів самих по собі.
+
+  Склад — design-system/inventory.md, розділ «Інвентар усього
+  продукту»: кожен компонент із таблиці (повторюється на 2+ екранах),
+  в усіх його варіантах і станах екрана. «Разове» з inventory.md сюди
+  не входить — це не компоненти кіта.
+
+  Розмітка шапки й глобальної навігації — та сама, що у вайрфреймах
+  (wireframes/home.html), за прямою вказівкою кроку; решта компонентів
+  використовує класи кіта так, як вони формалізовані в
+  design-system/kit.css (включно з уже уніфікованим `.select` —
+  один API замість кастомної й нативної версії).
+
+  Тексти — лише ключі з microcopy.md, нічого не вигадано заново.
+
+  Станів взаємодії (hover, focus-visible, disabled) тут немає —
+  урок 9. Відкритий стан `.select` показано розміткою (другий,
+  окремий приклад), не інтерактивно — design-system/select.js сюди
+  не підключено, вітрина суто візуальна.
+-->
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кіт компонентів — VH Selection</title>
+<link rel="stylesheet" href="../../_nav/nav.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* Риштування самої вітрини (як .zone-label/.zone-action у
+     вайрфреймах) — не продуктові класи, не в kit.css. */
+  .page-layout > main.kit-docs { background: var(--color-bg); }
+  .kit-docs > p.kit-intro {
+    max-width: 68ch;
+    color: var(--color-ink-soft);
+    font-size: var(--text-small);
+    margin-bottom: var(--space-6);
+  }
+  .kit-group { margin-bottom: var(--space-7); }
+  .kit-group > h2 {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .kit-component { margin-bottom: var(--space-6); }
+  .kit-component > h3 { margin-bottom: var(--space-1); }
+  .kit-meta {
+    font-size: var(--text-small);
+    color: var(--color-ink-soft);
+    margin: 0 0 var(--space-3);
+  }
+  .kit-variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+  .kit-variant { flex: 1 1 280px; min-width: 240px; }
+  .kit-variant > .kit-variant-label {
+    display: block;
+    font-size: var(--text-micro);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-2);
+  }
+</style>
+</head>
+<body>
+<div class="page-layout">
+  <div id="repo-nav" data-root="../../"></div>
+  <main class="kit-docs">
+
+    <h1>Кіт компонентів VH Selection</h1>
+    <p class="kit-intro">Побудовано `/impeccable extract` із двох
+    пофарбованих екранів (Головний, Контрастний) і їхніх станів,
+    DESIGN.md, design-system/inventory.md і microcopy.md. Склад — лише
+    компоненти з inventory.md, що повторюються на 2 і більше екранах;
+    значення — лише змінні design-system/tokens.css. Сірі компоненти
+    (нативні поля форми, форма-контейнер на Контакті) тут уже
+    пофарбовані мовою токенів; розмітку взято з їхнього реального
+    вайрфрейму. Два колишні dropdown зведено в один `.select`.</p>
+
+    <!-- ===== Навігація ===== -->
+    <section class="kit-group" aria-label="Група: навігація">
+      <h2>Навігація</h2>
+
+      <div class="kit-component">
+        <h3>Шапка</h3>
+        <p class="kit-meta">Головний, Контрастний, Картка виноробні,
+        Контакт — один варіант, усі стани. Розмітка — та сама, що у
+        вайрфреймах.</p>
+        <header class="page-header">
+          <strong>VH Selection</strong> — export consulting and marketing for wine
+        </header>
+      </div>
+
+      <div class="kit-component">
+        <h3>Глобальна навігація</h3>
+        <p class="kit-meta">Варіанти: з активним пунктом (Головний,
+        Контрастний, Контакт) і без активного пункту (Картка
+        виноробні — контекстний екран). Розмітка — та сама, що у
+        вайрфреймах.</p>
+        <div class="kit-variants">
+          <div class="kit-variant">
+            <span class="kit-variant-label">З активним пунктом</span>
+            <nav class="global-nav" aria-label="Глобальна навігація">
+              <ul>
+                <li><a href="#" aria-current="page">Home</a></li>
+                <li><a href="#">Catalog</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="kit-variant">
+            <span class="kit-variant-label">Без активного пункту (контекстний екран)</span>
+            <nav class="global-nav" aria-label="Глобальна навігація">
+              <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Catalog</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Футер</h3>
+        <p class="kit-meta">Варіанти: із соцмережами (Головний,
+        Контрастний) і мінімальний (Картка виноробні, Контакт).</p>
+        <div class="kit-variants">
+          <div class="kit-variant">
+            <span class="kit-variant-label">Із соцмережами</span>
+            <footer class="site-footer">
+              <p>VH Selection is an international consulting and marketing company for boutique wineries and mid-scale wine producers.</p>
+              <nav aria-label="Соцмережі">
+                <ul>
+                  <li><a href="#">Facebook</a></li>
+                  <li><a href="#">Instagram</a></li>
+                  <li><a href="#">LinkedIn</a></li>
+                </ul>
+              </nav>
+            </footer>
+          </div>
+          <div class="kit-variant">
+            <span class="kit-variant-label">Мінімальний</span>
+            <footer class="site-footer">
+              <p>VH Selection is an international consulting and marketing company for boutique wineries and mid-scale wine producers.</p>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Картки й таблиці ===== -->
+    <section class="kit-group" aria-label="Група: картки й таблиці">
+      <h2>Картки й таблиці</h2>
+
+      <div class="kit-component">
+        <h3>Картка/панель (.zone)</h3>
+        <p class="kit-meta">Усі 4 екрани, усі стани. Кожен компонент
+        на цій вітрині вже показаний усередині неї.</p>
+        <div class="zone">
+          <p>Вміст картки — довільний (текст, таблиця, форма,
+          графік).</p>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Таблиця даних</h3>
+        <p class="kit-meta">Лише робочий вигляд — у порожньому,
+        помилці й завантаженні таблицю заміняє повідомлення або
+        скелетон.</p>
+        <div class="kit-variants">
+          <div class="kit-variant" style="flex-basis: 100%;">
+            <span class="kit-variant-label">2 колонки — чекліст критеріїв (Головний, Картка виноробні)</span>
+            <table>
+              <thead><tr><th>Criterion</th><th>Threshold</th></tr></thead>
+              <tbody>
+                <tr><td>Active export experience</td><td class="table-num">3+ years</td></tr>
+                <tr><td>Annual production volume</td><td class="table-num">50,000–500,000 bottles</td></tr>
+                <tr><td>Certification of origin (DOC/DOCG/AOC or equivalent)</td><td class="table-num">required</td></tr>
+                <tr><td>Personal winery inspection by a VH Selection curator</td><td class="table-num">before catalog listing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="kit-variant" style="flex-basis: 100%;">
+            <span class="kit-variant-label">2 колонки — список вин (Картка виноробні)</span>
+            <table>
+              <thead><tr><th>Grape variety</th><th>Certification</th></tr></thead>
+              <tbody>
+                <tr><td>Sangiovese</td><td>DOCG</td></tr>
+                <tr><td>Chianti Classico</td><td>DOCG Riserva</td></tr>
+                <tr><td>Vermentino</td><td>DOC</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="kit-variant" style="flex-basis: 100%;">
+            <span class="kit-variant-label">4 колонки, з посиланнями (Контрастний)</span>
+            <table>
+              <thead><tr><th>Name</th><th>Region</th><th>Specialty</th><th>Certification</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#">Tenuta Conti Rosso</a></td><td>Toscana, Italia</td><td>still, red</td><td>DOCG</td></tr>
+                <tr><td><a href="#">Château Vallière</a></td><td>Bordeaux, France</td><td>still, red</td><td>AOC</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Цитата-відгук</h3>
+        <p class="kit-meta">Головний, Картка виноробні — лише
+        робочий вигляд.</p>
+        <blockquote>
+          "VH Selection connected us with three new suppliers before the end of the first quarter — and each one matched the criteria they'd shown us upfront."
+        </blockquote>
+        <p>— Marco Ferretti, Head of Sourcing, Ferretti Import S.r.l. (contact made after ProWein 2025)</p>
+      </div>
+    </section>
+
+    <!-- ===== Форми ===== -->
+    <section class="kit-group" aria-label="Група: форми">
+      <h2>Форми</h2>
+
+      <div class="kit-component">
+        <h3>Форма (контейнер)</h3>
+        <p class="kit-meta">Один вигляд для обох колишніх варіантів
+        (пофарбованого на Контрастному й сірого на Контакті) — кіт
+        знімає різницю.</p>
+        <div class="zone">
+          <form>
+            <label for="kit-demo-name">Name</label>
+            <input id="kit-demo-name" type="text" value="Giulia Conti">
+          </form>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Нативне поле форми</h3>
+        <p class="kit-meta">Контакт — текст, email, textarea.
+        Структура з contact.html, вигляд — мовою токенів (textarea —
+        новий рядок, якого screens.css не мав).</p>
+        <div class="zone">
+          <form>
+            <label for="kit-f-name">Name</label>
+            <input id="kit-f-name" type="text" value="Giulia Conti">
+            <label for="kit-f-email">Email</label>
+            <input id="kit-f-email" type="email" value="giulia@contirosso.it">
+            <label for="kit-f-message">Message</label>
+            <textarea id="kit-f-message" rows="3">Looking for an importer in Scandinavia for our sparkling wine range.</textarea>
+          </form>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Випадаючий список (.select)</h3>
+        <p class="kit-meta">Контрастний (Region, Variety) і Контакт
+        (роль, «I am a») — уніфіковано в один API; відкритий стан
+        показано окремим прикладом, статично.</p>
+        <div class="kit-variants">
+          <div class="kit-variant">
+            <span class="kit-variant-label">Закритий — Region / country of origin</span>
+            <div class="select">
+              <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="select-value">Any region</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="kit-variant">
+            <span class="kit-variant-label">Відкритий, з обраною опцією — I am a</span>
+            <div class="select">
+              <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="true">
+                <span class="select-value">Winery</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox">
+                <li role="option" aria-selected="true"><span>Winery</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" aria-selected="false"><span>Importer / distributor</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" aria-selected="false"><span>Other</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Fieldset-група</h3>
+        <p class="kit-meta">Контрастний — «Certifications».</p>
+        <fieldset>
+          <legend>Certifications</legend>
+          <label class="checkbox"><input type="checkbox" checked><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOCG</span></label>
+          <label class="checkbox"><input type="checkbox"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOC</span></label>
+          <label class="checkbox"><input type="checkbox"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">AOC</span></label>
+        </fieldset>
+      </div>
+
+      <div class="kit-component">
+        <h3>Чекбокс</h3>
+        <p class="kit-meta">Контрастний — варіанти: позначено / не
+        позначено.</p>
+        <div class="kit-variants">
+          <div class="kit-variant">
+            <span class="kit-variant-label">Позначено</span>
+            <label class="checkbox"><input type="checkbox" checked><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOCG</span></label>
+          </div>
+          <div class="kit-variant">
+            <span class="kit-variant-label">Не позначено</span>
+            <label class="checkbox"><input type="checkbox"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOC</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Кнопка дії (.action-btn)</h3>
+        <p class="kit-meta">Усі 4 екрани — головна дія, повторна
+        спроба, вихід із порожнього стану, сабміт форми. Одна й та
+        сама кнопка.</p>
+        <p><a class="action-btn" href="#">Start the conversation →</a></p>
+      </div>
+    </section>
+
+    <!-- ===== Зворотний зв'язок ===== -->
+    <section class="kit-group" aria-label="Група: зворотний зв'язок">
+      <h2>Зворотний зв'язок</h2>
+
+      <div class="kit-component">
+        <h3>Банер помилки сторінки/секції</h3>
+        <p class="kit-meta">Помилка — усі 4 екрани. Контакт у
+        реальному вайрфреймі досі без іконки; тут вирівняно з рештою
+        (та сама `bi-exclamation-triangle`, що на Головному/
+        Контрастному/Картці виноробні — DESIGN.md → «Порівняння»).</p>
+        <div class="zone">
+          <p class="state-icon state-icon--error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></p>
+          <p><strong>Error: service unavailable.</strong> The application from Giulia Conti (Winery) was filled in correctly, but it didn't go through.</p>
+          <p><a class="action-btn" href="#">Try again</a></p>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Банер порожнього стану</h3>
+        <p class="kit-meta">Порожній — лише Головний і Контрастний
+        (Картка виноробні й Контакт порожнього стану не мають,
+        sitemap.md).</p>
+        <div class="kit-variants">
+          <div class="kit-variant">
+            <span class="kit-variant-label">Головний — немає відгуку</span>
+            <div class="zone">
+              <p class="state-icon"><i class="bi bi-chat-square-quote" aria-hidden="true"></i></p>
+              <p>No partner testimonial published yet.</p>
+              <p><a class="link-secondary" href="#">Start the conversation</a></p>
+            </div>
+          </div>
+          <div class="kit-variant">
+            <span class="kit-variant-label">Контрастний — каталог порожній</span>
+            <div class="zone">
+              <p class="state-icon"><i class="bi bi-shop" aria-hidden="true"></i></p>
+              <p>No partners published in the catalog yet.</p>
+              <p><a class="action-btn" href="#">Start the conversation</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Скелетон завантаження</h3>
+        <p class="kit-meta">Головний, Контрастний, Картка виноробні
+        (Контакт на завантаженні показує саму форму — «Разове», поза
+        кітом).</p>
+        <div class="zone">
+          <p>Loading…</p>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+
+      <div class="kit-component">
+        <h3>Другорядне посилання-вихід (.link-secondary)</h3>
+        <p class="kit-meta">Головний (порожній стан), Картка
+        виноробні (робочий вигляд і помилка — «назад до списку»).</p>
+        <p>Not convinced yet? <a class="link-secondary" href="#">Back to the winery list</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== Дані ===== -->
+    <section class="kit-group" aria-label="Група: дані, графіки, шкали, числові показники">
+      <h2>Дані: графіки, шкали, числові показники</h2>
+
+      <div class="kit-component">
+        <h3>Рядок даних / графік (.chart-row)</h3>
+        <p class="kit-meta">Лише Головний — sitemap.md: жоден інший
+        екран графіків не має. Три рядки навмисно однакової ширини
+        (цифри не підтверджені, research.md ВИСНОВОК 2).</p>
+        <div class="zone">
+          <div class="chart-rows">
+            <div class="chart-row">
+              <i class="bi bi-envelope-open chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Applications reviewed monthly</span>
+              <span class="chart-value">[?] N</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+            <div class="chart-row">
+              <i class="bi bi-patch-check chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Accepted into the portfolio</span>
+              <span class="chart-value">[?] X%</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="../../_nav/tree.js"></script>
+<script src="../../_nav/nav.js"></script>
+</body>
+</html>

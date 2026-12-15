@@ -72,5 +72,11 @@ window.NAV_TREE = [
     pages: [
       { title: "Головний — концепт (обраний напрям)", path: "concept/home-concept.html" }
     ]
+  },
+  {
+    branch: "Дизайн-система",
+    pages: [
+      { title: "Кіт компонентів", path: "design-system/docs/index.html" }
+    ]
   }
 ];

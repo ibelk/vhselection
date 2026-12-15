@@ -49,8 +49,11 @@
 Модель — зі `sitemap.md`, розділ «Навігація»:
 - 3 пункти глобальної навігації: **Головний** (`home.html`),
   **Каталог** (`catalog.html`), **Контакт** (`contact.html`) —
-  `winery.html` у глобальній навігації немає (контекстний екран,
-  `sitemap.md` → «Типи екранів»).
+  `winery.html` власного пункту немає (контекстний екран, `sitemap.md`
+  → «Типи екранів»). Хедер і nav — стандартний компонент для всього
+  сайту: на `winery.html` та його станах підсвічено (`aria-current`)
+  пункт «Каталог», бо картка виноробні належить до цього розділу —
+  жоден екран не лишає глобальну навігацію без активного пункту.
 - На десктопі (рамка цього кроку) — бічна панель (сайдбар), не
   горизонтальне меню.
 - Перемикача немає — `sitemap.md`, розділ «Перемикач»: рішення
@@ -177,25 +180,42 @@
 на ці екрани — розділи 1 і 8 для них більше не діють:
 
 - **Головний** — `wireframes/home.html` + 3 стани (`-empty`, `-error`,
-  `-loading`).
+  `-loading`). Стилі — `wireframes/screens.css`.
 - **Список виноробень / контрастний екран** — `wireframes/catalog.html`
-  + 3 стани.
+  + 3 стани. Стилі — `wireframes/screens.css`.
+- **Картка виноробні** — `wireframes/winery.html` + 2 стани (`-error`,
+  `-loading`). Стилі — `design-system/kit.css` (`/impeccable extract`,
+  не `screens.css`).
+- **Контактна форма** — `wireframes/contact.html` + 3 стани (`-error`,
+  `-loading`, `-success`). Стилі — `design-system/kit.css`.
 
-Спільний файл стилів — `wireframes/screens.css`, значення — лише з
-`design-system/tokens.css`. Текст і розмітка (розділи 4–7 вище)
-лишаються без змін — перенесено тільки вигляд.
+Значення в обох стильових шарах — лише з `design-system/tokens.css`.
+Текст і розмітка (розділи 4–7 вище) лишаються без змін — перенесено
+тільки вигляд, крім винятків нижче.
 
-Виняток із «лише вигляд»: поля фільтрів «Region» і «Variety» на
-`catalog.html`/`catalog-empty.html` — нативний `<select>` замінено на
-кастомний dropdown (`.select`, `design-system/select.js`,
-`design-system/inventory.md`), бо відкритий список нативного select
-не стилізується жодним CSS (DESIGN.md → «Кастомний dropdown»).
-Розмітку полів змінено, текст і значення опцій — ті самі.
+Головний і Контрастний поки на `screens.css`, не на `kit.css` —
+`kit.css` з нього ж і витягнуто (`/impeccable extract`), але сам
+перенос цих двох екранів на `kit.css` (і вихід `screens.css` з
+використання) ще не зроблено — окреме рішення, не частина цього кроку.
 
-Чекбокси `fieldset` «Certifications» на тих самих двох файлах —
-розмітку доповнено (`.checkbox`, `design-system/inventory.md`), сам
+Виняток із «лише вигляд»: поле «Region»/«Variety» на
+`catalog.html`/`catalog-empty.html` і поле «I am a» (роль) на
+`contact.html`/`contact-error.html` (лише випадок підсвічених полів) —
+нативний `<select>` замінено на кастомний dropdown (`.select`,
+`design-system/select.js`, `design-system/inventory.md`), бо відкритий
+список нативного select не стилізується жодним CSS (DESIGN.md →
+«Кастомний dropdown»). Розмітку полів змінено, текст і значення опцій
+— ті самі. Поле ролі на `contact-loading.html` (знімок під час
+відправки, `disabled`) лишилося нативним `<select disabled>` — у кіті
+немає стану vimkнено/disabled (окремий крок), вигадувати його тут не
+стали.
+
+Чекбокси `fieldset` «Certifications» на `catalog.html`/`catalog-empty.html`
+— розмітку доповнено (`.checkbox`, `design-system/inventory.md`), сам
 `<input type="checkbox">` лишився нативним (перемикання, клавіатура —
 без змін), стилізовано лише видимий квадрат.
 
-Картка виноробні (`winery.html`) і Контактна форма (`contact.html`) —
-усе ще в сірому, за розділами 1 і 8.
+Банер помилки на `contact-error.html`, випадок «сервіс недоступний» —
+додано ту саму іконку `.state-icon.state-icon--error`, що й у решти
+банерів помилок продукту (вирівняно відому розбіжність із
+`design-system/inventory.md`); сам текст помилки не змінено.
