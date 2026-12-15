@@ -23,6 +23,10 @@
   font-family: var(--font-body);
   font-size: var(--text-small);
   color: var(--color-ink);
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
 }
 
 .page-layout > main {
