@@ -352,10 +352,13 @@ legend {
    відірваною від свого тексту (impeccable audit, 2026-12-15). */
 .state-icon + p { margin-top: 0; }
 
+/* background навмисно не токенізується — лишається нейтрально-сірим
+   з wireframes/_frame.css (#ddd), не брендовим бежем: це прототипний
+   плейсхолдер стану завантаження, не продуктовий контент (користувач,
+   2026-12-15: мав виглядати «як прототип»). */
 .skeleton-line {
   height: 14px;
   margin: 0 0 var(--space-2);
-  background: var(--color-border);
 }
 .skeleton-line.short { width: 60%; }
 
