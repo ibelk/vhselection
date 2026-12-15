@@ -6,6 +6,15 @@
   словник, що й у wireframes/screens.css та design-system/kit.css.
 */
 
+/* body { margin: 0 } тут, не лише в wireframes/_frame.css — на
+   чотирьох сторінках документації (index.html, personas.html,
+   ia.html, research/research.html) _frame.css не підключений, тож
+   лишався дефолтний margin браузера (8px), і сайдбар стояв на 8px від
+   краю вікна замість впритул (impeccable audit, 2026-12-15). */
+body {
+  margin: 0;
+}
+
 .page-layout {
   display: flex;
   align-items: flex-start;
