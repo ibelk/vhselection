@@ -13,13 +13,31 @@
         "reason": "DESIGN.md: паперовий фон #F4EDE1 обраний явно користувачем (винна гамма напряму F Vintner's Mark), не AI-дефолт; те саме обґрунтування вже зафіксовано для wireframes/home*.html"
       },
       {
-        "rule": "cream-palette",
+        "rule": "cramped-padding",
         "value": "*",
         "files": [
           "wireframes/*.html"
         ],
-        "createdAt": "2026-12-05T21:13:42.892Z",
-        "reason": "DESIGN.md: паперовий фон #F4EDE1 обраний явно користувачем (винна гамма напряму F Vintner's Mark), не AI-дефолт — те саме обґрунтування, вже зафіксоване для concept/home-concept.html"
+        "createdAt": "2026-12-07T21:08:09.000Z",
+        "reason": "Pre-existing: .device wrapper in wireframes/_frame.css has no inset padding, identical on already-painted wireframes/home.html; shared scaffolding fix out of scope for kit migration"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "wireframes/*.html"
+        ],
+        "createdAt": "2026-12-07T21:08:09.084Z",
+        "reason": "Pre-existing: .zone-label/.zone-action text-transform:uppercase in wireframes/_frame.css applies to long course-material labels, not product text (CLAUDE.md -> Навігатор, microcopy.md excludes them); identical on already-painted wireframes/home.html"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "personas.html"
+        ],
+        "createdAt": "2026-12-15T17:54:55.686Z",
+        "reason": "quote-attr — навмисно дрібний підпис цитати (fine print), той самий розмір, що й .source-note на цій сторінці, не основний текст"
       }
     ]
   }
