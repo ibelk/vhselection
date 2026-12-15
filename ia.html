@@ -5,60 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VH Selection — IA</title>
 <link rel="stylesheet" href="_nav/nav.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/kit.css">
+<link rel="stylesheet" href="_nav/docs.css">
 <style>
-  :root { color-scheme: dark; }
-  body { background: #15120f; margin: 0; }
-  .page-layout > main {
-    background: #15120f;
-    color: #e9e2d6;
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.55;
-    max-width: 1080px;
-  }
-  main h1 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-    color: #f3ead8;
-    margin-bottom: 4px;
-  }
-  main .lede {
-    color: #b9ac96;
-    font-size: 14px;
-    max-width: 74ch;
-    margin-bottom: 20px;
-  }
+  /*
+    Один стиль на весь сайт (користувач, 2026-12-15) — базову
+    типографію дають design-system/kit.css і _nav/docs.css. Тут
+    лишаються лише бесопкі класи цієї сторінки (дерево sitemap,
+    картки екранів, Mermaid-flow, матриця трасування), перевідкладені
+    на var(--...) з design-system/tokens.css.
+  */
+  .page-layout > main { max-width: 1080px; }
   main h2 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-    color: #cda876;
-    letter-spacing: 0.02em;
-    border-bottom: 1px solid #3a322a;
+    border-bottom: 1px solid var(--color-border);
     padding-bottom: 8px;
     margin-top: 48px;
   }
-  main h3 {
-    font-size: 15px;
-    color: #f3ead8;
-    margin-top: 24px;
-    margin-bottom: 6px;
-  }
-  main p, main li { font-size: 14px; color: #cfc5b4; }
-  main a { color: #cda876; }
-  main code {
-    background: #221c16;
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 13px;
-    color: #e9c99a;
-  }
-  .source-note {
-    font-size: 12px;
-    color: #8d8370;
-    border-left: 2px solid #3a322a;
-    padding-left: 12px;
-    margin: 16px 0 28px;
-  }
-
+  main h3 { margin-top: 24px; margin-bottom: 6px; }
   /* --- sitemap tree --- */
   .ia-tree, .ia-tree ul {
     list-style: none;
@@ -73,45 +40,45 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #cda876;
-    border-bottom: 1px solid #3a322a;
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-border);
     padding-bottom: 4px;
     margin-bottom: 8px;
   }
   .ia-tree ul {
     padding-left: 22px;
-    border-left: 1px solid #3a322a;
+    border-left: 1px solid var(--color-border);
   }
   .screen-card {
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     padding: 12px 16px;
     margin-bottom: 10px;
   }
   .screen-card.primary-only {
-    border-color: #cda876;
+    border-color: var(--color-accent);
   }
   .screen-card .title {
     font-size: 14.5px;
-    color: #f3ead8;
     font-weight: 600;
   }
   .screen-card .file {
     font-family: ui-monospace, Consolas, monospace;
     font-size: 11.5px;
-    color: #e9c99a;
-    background: #221c16;
+    color: var(--color-ink);
+    background: var(--color-neutral-bg);
+    border: 1px solid var(--color-border);
     padding: 1px 6px;
     border-radius: 3px;
     margin-left: 8px;
   }
   .screen-card .meta {
     font-size: 12px;
-    color: #b9ac96;
+    color: var(--color-ink-soft);
     margin-top: 6px;
   }
-  .screen-card .meta b { color: #e9c99a; }
+  .screen-card .meta b { color: var(--color-ink); }
   .pill {
     display: inline-block;
     font-size: 10px;
@@ -120,13 +87,13 @@
     border-radius: 3px;
     margin-right: 6px;
   }
-  .pill-global { background: #0ca30c; color: #fff; }
-  .pill-contextual { background: #fab219; color: #15120f; }
+  .pill-global { background: var(--color-status-done-bg); color: var(--color-status-done-text); }
+  .pill-contextual { background: var(--color-tag-hypothesis-bg); color: var(--color-tag-hypothesis-text); }
 
   /* --- flows --- */
   .flow-block {
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 18px 20px;
     margin: 16px 0 28px;
@@ -144,33 +111,35 @@
   /* Надійний перезапис кольору тексту всередині Mermaid-діаграм —
      тема Mermaid по-різному трактує змінні для різних форм вузлів
      (ромби vs прямокутники), тому форсуємо колір напряму, а не
-     покладаємось лише на themeVariables у скрипті нижче. */
+     покладаємось лише на themeVariables у скрипті нижче. Значення —
+     ті самі токени, що й у themeVariables (Mermaid там вимагає
+     буквальний hex, не var()). */
   .flow-block svg .nodeLabel,
   .flow-block svg .nodeLabel p,
   .flow-block svg .edgeLabel,
   .flow-block svg .edgeLabel p,
   .flow-block svg tspan,
   .flow-block svg text {
-    color: #f3ead8 !important;
-    fill: #f3ead8 !important;
+    color: var(--color-ink) !important;
+    fill: var(--color-ink) !important;
     font-size: 16px !important;
   }
   .flow-block svg .edgeLabel,
   .flow-block svg .edgeLabel rect {
-    background-color: #15120f !important;
-    fill: #15120f !important;
+    background-color: var(--color-bg) !important;
+    fill: var(--color-bg) !important;
   }
   .flow-block svg .node rect,
   .flow-block svg .node polygon {
-    fill: #221c16 !important;
-    stroke: #cda876 !important;
+    fill: var(--color-surface) !important;
+    stroke: var(--color-accent) !important;
   }
   .flow-block svg .edgePath .path {
-    stroke: #cda876 !important;
+    stroke: var(--color-accent) !important;
   }
   .flow-block svg marker path {
-    fill: #cda876 !important;
-    stroke: #cda876 !important;
+    fill: var(--color-accent) !important;
+    stroke: var(--color-accent) !important;
   }
   .flow-notes {
     display: grid;
@@ -183,7 +152,7 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #8d8370;
+    color: var(--color-ink-soft);
     margin: 0 0 6px;
   }
   .flow-notes ul { margin: 0; padding-left: 16px; }
@@ -193,26 +162,20 @@
   .table-wrap {
     overflow-x: auto;
     margin: 16px 0 20px;
-    border: 1px solid #3a322a;
+    border: 1px solid var(--color-border);
     border-radius: 6px;
   }
-  table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  th, td {
-    border: 1px solid #3a322a;
-    padding: 8px 10px;
-    text-align: center;
-    vertical-align: middle;
-  }
-  th { background: #221c16; color: #e9c99a; }
-  td.job-name { text-align: left; font-weight: 600; color: #e9e2d6; }
-  td.mark { color: #0ca30c; font-weight: 700; font-size: 15px; }
-  tr:nth-child(even) td { background: #1a1611; }
-  th.orphan, td.orphan { background: #3a1414; color: #ff9b8a; }
-  .legend-row { display: flex; gap: 20px; font-size: 12px; color: #b9ac96; margin: 10px 0 24px; }
+  table { font-size: 13px; }
+  th, td { text-align: center; vertical-align: middle; }
+  td.job-name { text-align: left; font-weight: 600; }
+  td.mark { color: var(--color-accent); font-weight: 700; font-size: 15px; }
+  tr:nth-child(even) td { background: var(--color-surface); }
+  th.orphan, td.orphan { background: var(--color-tag-critical-bg); color: var(--color-tag-critical-text); }
+  .legend-row { display: flex; gap: 20px; font-size: 12px; color: var(--color-ink-soft); margin: 10px 0 24px; }
   .legend-row span { display: inline-flex; align-items: center; gap: 6px; }
   .swatch { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
-  .swatch-ok { background: #0ca30c33; border: 1px solid #0ca30c; }
-  .swatch-orphan { background: #3a1414; border: 1px solid #ff9b8a; }
+  .swatch-ok { background: var(--color-accent-soft); border: 1px solid var(--color-accent); }
+  .swatch-orphan { background: var(--color-tag-critical-bg); border: 1px solid var(--color-tag-critical-bg); }
 </style>
 </head>
 <body>
@@ -475,23 +438,29 @@ flowchart TD
 <script src="_nav/nav.js"></script>
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+  // Значення нижче — буквальний hex, Mermaid не читає CSS var().
+  // Дзеркалять design-system/tokens.css: background/edgeLabelBackground
+  // = --color-bg, mainBkg/primaryColor/tertiaryColor = --color-surface,
+  // primaryTextColor/textColor/nodeTextColor = --color-ink,
+  // primaryBorderColor/lineColor = --color-accent,
+  // secondaryColor = --color-border.
   mermaid.initialize({
     startOnLoad: false,
-    theme: "dark",
+    theme: "base",
     themeVariables: {
       fontSize: "16px",
-      darkMode: true,
-      background: "#15120f",
-      mainBkg: "#221c16",
-      primaryColor: "#221c16",
-      primaryTextColor: "#e9e2d6",
-      primaryBorderColor: "#cda876",
-      lineColor: "#cda876",
-      secondaryColor: "#3a322a",
-      tertiaryColor: "#1a1611",
-      textColor: "#cfc5b4",
-      nodeTextColor: "#e9e2d6",
-      edgeLabelBackground: "#15120f"
+      darkMode: false,
+      background: "#ffffff",
+      mainBkg: "#faf5ec",
+      primaryColor: "#faf5ec",
+      primaryTextColor: "#241c16",
+      primaryBorderColor: "#8a1f2e",
+      lineColor: "#8a1f2e",
+      secondaryColor: "#e3d6ce",
+      tertiaryColor: "#faf5ec",
+      textColor: "#241c16",
+      nodeTextColor: "#241c16",
+      edgeLabelBackground: "#ffffff"
     }
   });
   await mermaid.run();

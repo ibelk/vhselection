@@ -5,78 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VH Selection — Персони та Jobs to be Done</title>
 <link rel="stylesheet" href="_nav/nav.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/kit.css">
+<link rel="stylesheet" href="_nav/docs.css">
 <style>
-  :root { color-scheme: dark; }
-  body { background: #15120f; margin: 0; }
-  .page-layout > main {
-    background: #15120f;
-    color: #e9e2d6;
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.55;
-    max-width: 1040px;
-  }
-  main h1 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-    color: #f3ead8;
-    margin-bottom: 4px;
-  }
-  main .lede {
-    color: #b9ac96;
-    font-size: 14px;
-    max-width: 72ch;
-    margin-bottom: 20px;
-  }
+  /*
+    Один стиль на весь сайт (користувач, 2026-12-15) — базову
+    типографію (body/h1-h3/p/a/ul/code) дають design-system/kit.css
+    і _nav/docs.css. Тут лишаються лише бесопкі класи цієї сторінки
+    (легенда, теги епістемічного статусу, картки персон, jobs-блоки),
+    перевідкладені на var(--...) з design-system/tokens.css.
+  */
+  .page-layout > main { max-width: 1040px; }
   main h2 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-    color: #cda876;
-    letter-spacing: 0.02em;
-    border-bottom: 1px solid #3a322a;
+    border-bottom: 1px solid var(--color-border);
     padding-bottom: 8px;
     margin-top: 48px;
   }
-  main h3 {
-    font-size: 16px;
-    color: #f3ead8;
-    margin-top: 0;
-    margin-bottom: 4px;
-  }
+  main h3 { margin-top: 0; margin-bottom: 4px; }
   main h4 {
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #8d8370;
+    color: var(--color-ink-soft);
     margin: 16px 0 6px;
-  }
-  main p, main li { font-size: 14px; color: #cfc5b4; }
-  main a { color: #cda876; }
-  main code {
-    background: #221c16;
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 13px;
-    color: #e9c99a;
-  }
-  .source-note {
-    font-size: 12px;
-    color: #8d8370;
-    border-left: 2px solid #3a322a;
-    padding-left: 12px;
-    margin: 16px 0 28px;
   }
   .legend {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
     align-items: center;
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     padding: 12px 16px;
     margin: 0 0 28px;
     font-size: 12.5px;
-    color: #b9ac96;
+    color: var(--color-ink-soft);
   }
 
   /* --- tags --- */
@@ -92,9 +60,9 @@
     white-space: nowrap;
     vertical-align: middle;
   }
-  .tag-hypothesis { background: #fab219; color: #15120f; }
-  .tag-unknown { background: transparent; color: #8d8370; border: 1px dashed #5c5445; }
-  .tag-confirmed { background: #0ca30c; color: #ffffff; }
+  .tag-hypothesis { background: var(--color-tag-hypothesis-bg); color: var(--color-tag-hypothesis-text); }
+  .tag-unknown { background: transparent; color: var(--color-tag-unknown-text); border: 1px dashed var(--color-border); }
+  .tag-confirmed { background: var(--color-tag-confirmed-bg); color: var(--color-tag-confirmed-text); }
 
   /* --- persona cards --- */
   .persona-grid {
@@ -104,14 +72,14 @@
     margin: 16px 0 28px;
   }
   .persona-card {
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 18px 20px;
   }
   .persona-card.primary {
-    border: 1px solid #cda876;
-    box-shadow: 0 0 0 1px rgba(205,168,118,0.25);
+    border: 1px solid var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent-soft);
   }
   .role-badge {
     display: inline-block;
@@ -123,24 +91,24 @@
     border-radius: 3px;
     margin-bottom: 8px;
   }
-  .role-badge.primary { background: #cda876; color: #15120f; }
-  .role-badge.secondary { background: #3a322a; color: #cfc5b4; }
+  .role-badge.primary { background: var(--color-accent); color: #ffffff; }
+  .role-badge.secondary { background: var(--color-neutral-bg); color: var(--color-ink-soft); }
   .persona-card ul { margin: 4px 0 0; padding-left: 18px; }
   .persona-card li { margin-bottom: 6px; }
   .quote-block {
-    border-left: 2px solid #cda876;
+    border-left: 2px solid var(--color-accent);
     padding-left: 12px;
     margin: 4px 0 0;
     font-size: 13px;
     font-style: italic;
-    color: #e9c99a;
+    color: var(--color-ink);
   }
-  .quote-attr { font-size: 11px; color: #8d8370; font-style: normal; margin-top: 4px; }
+  .quote-attr { font-size: 12px; color: var(--color-ink-soft); font-style: normal; margin-top: 4px; }
 
   /* --- jobs --- */
   .job-main {
-    background: #1a1611;
-    border: 1px solid #cda876;
+    background: var(--color-surface);
+    border: 1px solid var(--color-accent);
     border-radius: 8px;
     padding: 20px 22px;
     margin: 16px 0 24px;
@@ -149,21 +117,21 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #cda876;
+    color: var(--color-accent);
     margin-bottom: 8px;
     display: block;
   }
   .job-main blockquote {
     margin: 0 0 10px;
     font-size: 16px;
-    color: #f3ead8;
-    font-family: Georgia, serif;
+    color: var(--color-ink);
+    font-family: var(--font-display);
     line-height: 1.5;
   }
   .job-group { margin: 10px 0 24px; }
   .job-item {
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     padding: 12px 16px;
     margin-bottom: 10px;
@@ -171,23 +139,21 @@
   .job-item blockquote {
     margin: 0 0 6px;
     font-size: 13.5px;
-    color: #e9e2d6;
+    color: var(--color-ink);
   }
-  .job-meta { font-size: 11.5px; color: #8d8370; }
-  .job-meta b { color: #b9ac96; }
+  .job-meta { font-size: 11.5px; color: var(--color-ink-soft); }
+  .job-meta b { color: var(--color-ink); }
 
   .table-wrap {
     overflow-x: auto;
     margin: 16px 0 28px;
-    border: 1px solid #3a322a;
+    border: 1px solid var(--color-border);
     border-radius: 6px;
   }
-  table { border-collapse: collapse; width: 100%; font-size: 12px; }
-  th, td { border: 1px solid #3a322a; padding: 7px 9px; vertical-align: top; text-align: left; }
-  th { background: #221c16; color: #e9c99a; white-space: nowrap; }
-  tr:nth-child(even) td { background: #1a1611; }
-  .cell-score { font-weight: 700; color: #f3ead8; }
-  .cell-note { display: block; font-size: 10.5px; color: #8d8370; margin-top: 2px; }
+  table { font-size: 12px; }
+  tr:nth-child(even) td { background: var(--color-surface); }
+  .cell-score { font-weight: 700; color: var(--color-ink); }
+  .cell-note { display: block; font-size: 10.5px; color: var(--color-ink-soft); margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -240,7 +206,7 @@
         </ul>
 
         <h4>Цитата <span class="tag-unknown">?</span></h4>
-        <p style="font-size:12.5px;color:#8d8370;">Жодного відгуку чи цитати з боку виноробні в ресерчі немає.</p>
+        <p style="font-size:12.5px;color:var(--color-ink-soft);">Жодного відгуку чи цитати з боку виноробні в ресерчі немає.</p>
       </div>
 
       <div class="persona-card">
@@ -268,7 +234,7 @@
         </ul>
 
         <h4>Цитата <span class="tag-unknown">?</span></h4>
-        <p style="font-size:12.5px;color:#8d8370;">Жодного відгуку про досвід пошуку в каталозі немає.</p>
+        <p style="font-size:12.5px;color:var(--color-ink-soft);">Жодного відгуку про досвід пошуку в каталозі немає.</p>
       </div>
 
       <div class="persona-card">
@@ -318,7 +284,7 @@
       <div class="job-meta"><b>Персона:</b> Primary — Виноробня без власного sales-ресурсу · <b>Джерело:</b> research.md, розділ ПАТЕРНИ</div>
     </div>
 
-    <h3 style="font-size:14px;color:#cda876;margin-top:24px;">Related jobs (на шляху до main job)</h3>
+    <h3 style="font-size:14px;color:var(--color-ink);margin-top:24px;">Related jobs (на шляху до main job)</h3>
     <div class="job-group">
       <div class="job-item">
         <blockquote><span class="tag-hypothesis">гіпотеза</span> «Коли я шукаю нового постачальника під свій асортимент, я хочу швидко звузити список виноробень до реально підходящих, щоб не витрачати час на перегляд усіх вручну.»</blockquote>
@@ -338,14 +304,14 @@
       </div>
     </div>
 
-    <h3 style="font-size:14px;color:#cda876;">Emotional jobs</h3>
+    <h3 style="font-size:14px;color:var(--color-ink);">Emotional jobs</h3>
     <div class="job-group">
       <div class="job-item"><blockquote><span class="tag-hypothesis">гіпотеза</span> «...я хочу відчувати, що мене бачать як конкретну компанію, а не розчиняють у списку, щоб не боятися втратити власне обличчя.»</blockquote><div class="job-meta"><b>Персона:</b> Primary — Виноробня</div></div>
       <div class="job-item"><blockquote><span class="tag-hypothesis">гіпотеза</span> «...я хочу відчувати впевненість у виборі ще до контакту, щоб не боятися змарнувати час.»</blockquote><div class="job-meta"><b>Персона:</b> Імпортер-дослідник каталогу</div></div>
       <div class="job-item"><blockquote><span class="tag-hypothesis">гіпотеза</span> «...я хочу відчувати, що моє особисте враження підтверджується, щоб не почуватися ошуканим.»</blockquote><div class="job-meta"><b>Персона:</b> Імпортер із виставки</div></div>
     </div>
 
-    <h3 style="font-size:14px;color:#cda876;">Social jobs</h3>
+    <h3 style="font-size:14px;color:var(--color-ink);">Social jobs</h3>
     <div class="job-group">
       <div class="job-item"><blockquote><span class="tag-hypothesis">гіпотеза</span> «...я хочу, щоб мене бачили як серйозного, перевіреного гравця, щоб моя репутація починалася з довіри.»</blockquote><div class="job-meta"><b>Персона:</b> Primary — Виноробня</div></div>
       <div class="job-item"><blockquote><span class="tag-hypothesis">гіпотеза</span> «...я хочу мати конкретний, перевірюваний доказ, щоб виглядати обачним перед колегами чи клієнтами.»</blockquote><div class="job-meta"><b>Персона:</b> Імпортер із виставки</div></div>

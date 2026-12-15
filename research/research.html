@@ -5,87 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VH Selection — Дослідження</title>
 <link rel="stylesheet" href="../_nav/nav.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="../design-system/kit.css">
+<link rel="stylesheet" href="../_nav/docs.css">
 <style>
-  :root {
-    color-scheme: dark;
-  }
-  body {
-    background: #15120f;
-    margin: 0;
-  }
-  .page-layout > main {
-    background: #15120f;
-    color: #e9e2d6;
-    font-family: system-ui, -apple-system, sans-serif;
-    line-height: 1.55;
-    max-width: 980px;
-  }
-  main h1 {
-    font-family: Georgia, serif;
-    font-size: 32px;
-    color: #f3ead8;
-    margin-bottom: 4px;
-  }
-  main .lede {
-    color: #b9ac96;
-    font-size: 14px;
-    max-width: 70ch;
-    margin-bottom: 36px;
-  }
+  /*
+    Один стиль на весь сайт (користувач, 2026-12-15) — базову
+    типографію дають design-system/kit.css і _nav/docs.css. Тут
+    лишаються лише бесопкі класи цієї сторінки (скріни конкурентів,
+    gap-картки висновків, візуалізації — таймлайн блогу, матриця
+    фільтрів), перевідкладені на var(--...) з design-system/tokens.css.
+  */
+  .page-layout > main { max-width: 980px; }
   main h2 {
-    font-family: Georgia, serif;
-    font-size: 21px;
-    color: #cda876;
-    letter-spacing: 0.02em;
-    border-bottom: 1px solid #3a322a;
+    border-bottom: 1px solid var(--color-border);
     padding-bottom: 8px;
     margin-top: 48px;
   }
-  main h3 {
-    font-size: 15px;
-    color: #e9e2d6;
-    margin-top: 24px;
-    margin-bottom: 6px;
-  }
-  main p, main li {
-    font-size: 14px;
-    color: #cfc5b4;
-  }
-  main a {
-    color: #cda876;
-  }
-  main code {
-    background: #221c16;
-    padding: 1px 5px;
-    border-radius: 3px;
-    font-size: 13px;
-    color: #e9c99a;
-  }
+  main h3 { margin-top: 24px; margin-bottom: 6px; }
+
   .table-wrap {
     overflow-x: auto;
     margin: 16px 0 28px;
-    border: 1px solid #3a322a;
+    border: 1px solid var(--color-border);
     border-radius: 6px;
   }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-    font-size: 12.5px;
-  }
-  th, td {
-    border: 1px solid #3a322a;
-    padding: 8px 10px;
-    vertical-align: top;
-    text-align: left;
-  }
-  th {
-    background: #221c16;
-    color: #e9c99a;
-    white-space: nowrap;
-  }
-  tr:nth-child(even) td {
-    background: #1a1611;
-  }
+  table { font-size: 12.5px; }
+  th { white-space: nowrap; }
+  tr:nth-child(even) td { background: var(--color-surface); }
+
   .screens {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -94,8 +45,8 @@
   }
   .screens figure {
     margin: 0;
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     overflow: hidden;
   }
@@ -105,7 +56,7 @@
   .screens img {
     width: 100%;
     display: block;
-    border-bottom: 1px solid #3a322a;
+    border-bottom: 1px solid var(--color-border);
     cursor: zoom-in;
     transition: opacity 0.15s;
   }
@@ -115,11 +66,11 @@
   .screens figcaption {
     padding: 8px 10px;
     font-size: 11px;
-    color: #b9ac96;
+    color: var(--color-ink-soft);
   }
   .gap-item {
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     padding: 14px 16px;
     margin-bottom: 14px;
@@ -129,25 +80,18 @@
     font-size: 10px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #15120f;
-    background: #cda876;
+    background: var(--color-tag-hypothesis-bg);
+    color: var(--color-tag-hypothesis-text);
     border-radius: 3px;
     padding: 2px 7px;
     margin-bottom: 6px;
-  }
-  .source-note {
-    font-size: 12px;
-    color: #8d8370;
-    border-left: 2px solid #3a322a;
-    padding-left: 12px;
-    margin: 16px 0 28px;
   }
 
   /* --- viz: shared card --- */
   .viz {
     margin: 18px 0 26px;
-    background: #1a1611;
-    border: 1px solid #3a322a;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     padding: 20px 22px 18px;
   }
@@ -155,7 +99,7 @@
     font-size: 11px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #8d8370;
+    color: var(--color-ink-soft);
     margin: 0 0 16px;
   }
   .viz-legend {
@@ -164,7 +108,7 @@
     gap: 18px;
     margin-bottom: 20px;
     font-size: 12px;
-    color: #cfc5b4;
+    color: var(--color-ink-soft);
   }
   .viz-legend span {
     display: inline-flex;
@@ -178,8 +122,8 @@
     display: inline-block;
     flex: none;
   }
-  .sw-good { background: #0ca30c; }
-  .sw-critical { background: #d03b3b; }
+  .sw-good { background: var(--color-accent); }
+  .sw-critical { background: var(--color-tag-critical-bg); }
 
   /* --- viz: blog timeline --- */
   .timeline-row {
@@ -191,12 +135,11 @@
   }
   .timeline-label {
     font-size: 12.5px;
-    color: #e9e2d6;
   }
   .timeline-label small {
     display: block;
     font-size: 11px;
-    color: #8d8370;
+    color: var(--color-ink-soft);
     margin-top: 2px;
   }
   .timeline-track {
@@ -210,16 +153,16 @@
     border-radius: 4px;
     cursor: default;
   }
-  .timeline-seg.good { background: #0ca30c; }
+  .timeline-seg.good { background: var(--color-accent); }
   .timeline-seg.critical {
-    background: #d03b3b;
+    background: var(--color-tag-critical-bg);
     display: flex;
     align-items: center;
   }
   .timeline-seg.critical span {
     font-size: 10.5px;
     font-weight: 600;
-    color: #fff5f2;
+    color: var(--color-tag-critical-text);
     padding-left: 8px;
     white-space: nowrap;
   }
@@ -228,7 +171,7 @@
     top: -2px;
     bottom: -2px;
     width: 1px;
-    background: #8d8370;
+    background: var(--color-ink-soft);
   }
   .timeline-axis-row {
     display: grid;
@@ -238,18 +181,18 @@
   .timeline-axis {
     position: relative;
     height: 18px;
-    border-top: 1px solid #3a322a;
+    border-top: 1px solid var(--color-border);
   }
   .timeline-axis span {
     position: absolute;
     top: 5px;
     font-size: 10px;
-    color: #8d8370;
+    color: var(--color-ink-soft);
     transform: translateX(-50%);
   }
   .timeline-axis .timeline-today-label {
     top: -14px;
-    color: #b9ac96;
+    color: var(--color-ink-soft);
     font-size: 10px;
     white-space: nowrap;
   }
@@ -257,11 +200,10 @@
   /* --- viz: filter matrix --- */
   .filter-matrix td.yes {
     text-align: center;
-    color: #cfc5b4;
   }
   .filter-matrix td.no {
     text-align: center;
-    color: #574e40;
+    color: var(--color-ink-soft);
   }
   .filter-matrix td.rec {
     text-align: center;
@@ -276,9 +218,9 @@
     border-radius: 4px;
     white-space: nowrap;
   }
-  .badge-good { background: #0ca30c; color: #ffffff; }
-  .badge-warning { background: #fab219; color: #15120f; }
-  .badge-critical { background: #d03b3b; color: #ffffff; }
+  .badge-good { background: var(--color-accent); color: #ffffff; }
+  .badge-warning { background: var(--color-tag-hypothesis-bg); color: var(--color-tag-hypothesis-text); }
+  .badge-critical { background: var(--color-tag-critical-bg); color: var(--color-tag-critical-text); }
 </style>
 </head>
 <body>

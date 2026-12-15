@@ -1,0 +1,72 @@
+/*
+  _nav/docs.css — базова прозова типографіка для сторінок
+  РЕПОЗИТОРІЮ (index.html, personas.html, ia.html,
+  research/research.html): курсова документація, не продуктовий UI.
+
+  design-system/kit.css уже дає body/h1-h3/p/table/blockquote —
+  спільну основу з продуктовими екранами (один стиль на весь сайт,
+  користувач, 2026-12-15). Цей файл додає лише те, чого в kit.css
+  немає, бо жоден вайрфрейм цього не використовує: звичайне
+  посилання в прозі, списки, код. Значення — лише var(--...) з
+  design-system/tokens.css.
+
+  Підключається РАЗОМ із design-system/kit.css (після нього), не
+  замість. Бесопкі класи кожної сторінки (теги гіпотези/підтверджено,
+  персона-картки, легенда, свотчі) лишаються в inline <style> самої
+  сторінки — вони не повторюються на інших сторінках, не компоненти
+  кіта.
+*/
+
+.page-layout > main {
+  max-width: 860px;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+.lede {
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+  max-width: 72ch;
+  margin-bottom: var(--space-5);
+}
+
+.source-note {
+  font-size: 12px;
+  color: var(--color-ink-soft);
+  border-left: 2px solid var(--color-border);
+  padding-left: var(--space-3);
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+ul, ol {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  padding-left: var(--space-5);
+}
+li { margin-bottom: var(--space-1); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-small);
+  background: var(--color-neutral-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1px 5px;
+}
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--text-small);
+  background: var(--color-neutral-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}

@@ -48,6 +48,22 @@
   --color-error-bg: #4a1017;
   --color-error-text: #ffffff;
 
+  /* ---- Колір: позначки епістемічного статусу/важливості в
+     документації репозиторію (research.md/personas.md: гіпотеза/
+     невідомо/підтверджено; research.md/ia.html: добре/критично) —
+     той самий принцип, що й --color-status-*: колір ніколи не
+     єдиний носій значення, завжди з текстом поряд. «Гіпотеза»
+     свідомо бере другу барву напряму (--chart-series-2, золото),
+     не нову третю барву — палітра і так має лише дві кольорові
+     сім'ї (DESIGN.md → «Напрями і вибір»). */
+  --color-tag-confirmed-bg: var(--color-ink);
+  --color-tag-confirmed-text: #ffffff;
+  --color-tag-hypothesis-bg: var(--chart-series-2);
+  --color-tag-hypothesis-text: var(--color-ink);  /* білий на золоті лише 3.10:1, нижче AA для дрібного тексту бейджа — ink дає 5.40:1 */
+  --color-tag-unknown-text: var(--color-ink-soft);
+  --color-tag-critical-bg: var(--color-error-bg);
+  --color-tag-critical-text: var(--color-error-text);
+
   /* ---- Шрифти ----
      Дисплей — від напряму A (Cormorant, «витонченіший» — слова
      користувача), лишається без змін. Текст інтерфейсу — DM Sans,
