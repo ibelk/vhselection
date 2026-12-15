@@ -98,39 +98,38 @@
       <div class="kit-component">
         <h3>Шапка</h3>
         <p class="kit-meta">Головний, Контрастний, Картка виноробні,
-        Контакт — один варіант, усі стани. Розмітка — та сама, що у
-        вайрфреймах.</p>
-        <header class="page-header">
-          <strong>VH Selection</strong> — export consulting and marketing for wine
-        </header>
-      </div>
-
-      <div class="kit-component">
-        <h3>Глобальна навігація</h3>
-        <p class="kit-meta">Варіанти: з активним пунктом (Головний,
-        Контрастний, Контакт) і без активного пункту (Картка
-        виноробні — контекстний екран). Розмітка — та сама, що у
-        вайрфреймах.</p>
+        Контакт — звичайний горизонтальний хедер сайту: вордмарк зліва,
+        глобальна навігація (`.global-nav`) справа, не сайдбар
+        (2026-12-15, на пряме прохання користувача). Варіанти: з
+        активним пунктом (Головний, Контрастний, Контакт) і без
+        активного пункту (Картка виноробні — контекстний екран, завжди
+        підсвічує «Catalog»). Розмітка — та сама, що у вайрфреймах.</p>
         <div class="kit-variants">
-          <div class="kit-variant">
+          <div class="kit-variant" style="flex-basis: 100%;">
             <span class="kit-variant-label">З активним пунктом</span>
-            <nav class="global-nav" aria-label="Глобальна навігація">
-              <ul>
-                <li><a href="#" aria-current="page">Home</a></li>
-                <li><a href="#">Catalog</a></li>
-                <li><a href="#">Contact</a></li>
-              </ul>
-            </nav>
+            <header class="page-header">
+              <span class="page-header-brand"><strong>VH Selection</strong> — export consulting and marketing for wine</span>
+              <nav class="global-nav" aria-label="Глобальна навігація">
+                <ul>
+                  <li><a href="#" aria-current="page">Home</a></li>
+                  <li><a href="#">Catalog</a></li>
+                  <li><a href="#">Contact</a></li>
+                </ul>
+              </nav>
+            </header>
           </div>
-          <div class="kit-variant">
+          <div class="kit-variant" style="flex-basis: 100%;">
             <span class="kit-variant-label">Без активного пункту (контекстний екран)</span>
-            <nav class="global-nav" aria-label="Глобальна навігація">
-              <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Catalog</a></li>
-                <li><a href="#">Contact</a></li>
-              </ul>
-            </nav>
+            <header class="page-header">
+              <span class="page-header-brand"><strong>VH Selection</strong> — export consulting and marketing for wine</span>
+              <nav class="global-nav" aria-label="Глобальна навігація">
+                <ul>
+                  <li><a href="#">Home</a></li>
+                  <li><a href="#">Catalog</a></li>
+                  <li><a href="#">Contact</a></li>
+                </ul>
+              </nav>
+            </header>
           </div>
         </div>
       </div>

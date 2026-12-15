@@ -37,14 +37,6 @@
   <div class="device">
   <div class="shell">
 
-    <nav class="global-nav" aria-label="Глобальна навігація">
-      <ul>
-        <li><a href="home.html">Home</a></li>
-        <li><a href="catalog.html" aria-current="page">Catalog</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-
     <div class="content-area">
 
       <nav class="zone state-switch" aria-label="Стани екрана «Картка виноробні»">
@@ -60,12 +52,19 @@
       <p class="zone-action">Ви тут: Картка виноробні — контекстний
       екран (sitemap.md → «Типи екранів»); немає власного пункту в
       глобальній навігації, але хедер і nav стандартні для всього
-      сайту — пункт «Catalog» зліва лишається позначеним
+      сайту — пункт «Catalog» у хедері лишається позначеним
       `aria-current`, бо ця картка належить до розділу Каталогу.</p>
 
       <header class="page-header">
-        <strong>VH Selection</strong> — export consulting and
-        marketing for wine
+        <span class="page-header-brand"><strong>VH Selection</strong> — export consulting and
+        marketing for wine</span>
+        <nav class="global-nav" aria-label="Глобальна навігація">
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="catalog.html" aria-current="page">Catalog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
       </header>
 
       <main>
