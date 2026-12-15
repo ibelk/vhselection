@@ -193,6 +193,11 @@ table a, table a:visited {
   margin-bottom: var(--space-2);
 }
 .state-icon.state-icon--error { color: var(--color-error-bg); font-size: 40px; }
+/* .state-icon — inline-flex, тож його margin-bottom не схлопується з
+   margin-top наступного абзацу (margin collapse працює лише між
+   block-боксами) — без цього виходить 8+16=24px і іконка виглядає
+   відірваною від свого тексту (impeccable audit, 2026-12-15). */
+.state-icon + p { margin-top: 0; }
 
 .skeleton-line { background: var(--color-border); }
 
