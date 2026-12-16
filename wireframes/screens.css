@@ -33,16 +33,32 @@ body {
 
 .device { background: var(--color-bg); }
 
+/* Пункти — текст, не кнопки-бокси: той самий прийом, що й
+   design-system/kit.css (тримати в синхроні, DESIGN.md → «Напрями і
+   вибір», «Головний і Контрастний поки на screens.css»), підтверджений
+   живими референсами (concept/references.md, «Раунд 5»), на пряме
+   прохання користувача «зроби хедер елегантнішим» (2026-12-16). */
+.global-nav ul {
+  gap: var(--space-6);
+}
 .global-nav a {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  display: block;
+  padding: var(--space-2) 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
   color: var(--color-ink);
-  border-radius: var(--radius-sm);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.global-nav a:hover {
+  border-bottom-color: var(--color-ink-soft); /* не --color-border (#e3d6ce) — лише 1.31:1 на --color-surface, непомітно; ink-soft дає 6.96:1 */
 }
 .global-nav a[aria-current="page"] {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #fff;
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
