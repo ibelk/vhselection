@@ -44,8 +44,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winery profile — VH Selection (wireframe)</title>
 <link rel="stylesheet" href="../_nav/nav.css">
-<link rel="stylesheet" href="_frame.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="_frame.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
@@ -93,8 +96,13 @@
         <article class="zone" aria-label="Профіль ВИНОРОБНІ">
           <span class="zone-label">Зона: профіль ВИНОРОБНІ
           (sitemap.md, сутність ВИНОРОБНЯ; job E1/S1 — jtbd.md)</span>
-          <h1>Tenuta Conti Rosso</h1>
-          <p>Toscana, Italia — still, red</p>
+          <div class="hero-grid">
+            <div>
+              <h1>Tenuta Conti Rosso</h1>
+              <p>Toscana, Italia — still, red</p>
+            </div>
+            <div class="photo-placeholder" role="img" aria-label="Фото: Tenuta Conti Rosso (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
+          </div>
 
           <section aria-label="Список ВИНО">
             <h2>Wines</h2>
@@ -121,20 +129,33 @@
           самий чекліст, що на Головному (home.html) — текст не
           переписано.</span>
           <h2>How we select partners</h2>
-          <table>
-            <thead>
-              <tr><th>Criterion</th><th>Threshold</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Active export experience</td><td class="table-num">3+ years</td></tr>
-              <tr><td>Annual production volume</td><td class="table-num">50,000–500,000 bottles</td></tr>
-              <tr><td>Certification of origin (DOC/DOCG/AOC or equivalent)</td><td class="table-num">required</td></tr>
-              <tr><td>Personal winery inspection by a VH Selection curator</td><td class="table-num">before catalog listing</td></tr>
-            </tbody>
-          </table>
+          <div class="criteria-grid">
+            <div class="criteria-card">
+              <span class="criteria-card-num">01</span>
+              <p class="criteria-card-title">Active export experience</p>
+              <p class="criteria-card-value">3+ years</p>
+            </div>
+            <div class="criteria-card">
+              <span class="criteria-card-num">02</span>
+              <p class="criteria-card-title">Annual production volume</p>
+              <p class="criteria-card-value">50,000–500,000 bottles</p>
+            </div>
+            <div class="criteria-card">
+              <span class="criteria-card-num">03</span>
+              <p class="criteria-card-title">Certification of origin (DOC/DOCG/AOC or equivalent)</p>
+              <p class="criteria-card-value">required</p>
+            </div>
+            <div class="criteria-card">
+              <span class="criteria-card-num">04</span>
+              <p class="criteria-card-title">Personal winery inspection by a VH Selection curator</p>
+              <p class="criteria-card-value">before catalog listing</p>
+            </div>
+          </div>
           <p class="zone-action">Головна дія зони: підтвердити R2
           («партнера вже перевірили») — чекліст показано саме для
-          Tenuta Conti Rosso, не абстрактно.</p>
+          Tenuta Conti Rosso, не абстрактно. Розмітка — ті самі
+          картки-бейджі 01-04, що на Головному (DESIGN.md
+          2026-12-21).</p>
           </section>
 
           <section aria-label="Named-відгук для цієї виноробні">

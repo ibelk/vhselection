@@ -35,8 +35,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Winery list — VH Selection (wireframe)</title>
 <link rel="stylesheet" href="../_nav/nav.css">
-<link rel="stylesheet" href="_frame.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="_frame.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
@@ -138,46 +141,35 @@
           L; job R1 — «не гортати вручну», порівняння кількох
           карток одразу)</span>
 
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Region</th>
-                <th>Specialty</th>
-                <th>Certification</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><a href="winery.html#loading">Tenuta Conti Rosso</a></td>
-                <td>Toscana, Italia</td>
-                <td>still, red</td>
-                <td>DOCG</td>
-              </tr>
-              <tr>
-                <td><a href="winery.html#loading">Château Vallière</a></td>
-                <td>Bordeaux, France</td>
-                <td>still, red</td>
-                <td>AOC</td>
-              </tr>
-              <tr>
-                <td><a href="winery.html#loading">Masseria delle Rose</a></td>
-                <td>Puglia, Italia</td>
-                <td>still, rosé/white</td>
-                <td>DOC</td>
-              </tr>
-              <tr>
-                <td><a href="winery.html#loading">Domaine Hauterive</a></td>
-                <td>Languedoc, France</td>
-                <td>sparkling</td>
-                <td>AOC</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="winery-grid">
+            <div class="winery-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Tenuta Conti Rosso (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
+              <p class="winery-card-title"><a href="winery.html#loading">Tenuta Conti Rosso</a></p>
+              <p class="winery-card-meta">Toscana, Italia — still, red — DOCG</p>
+            </div>
+            <div class="winery-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Château Vallière (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
+              <p class="winery-card-title"><a href="winery.html#loading">Château Vallière</a></p>
+              <p class="winery-card-meta">Bordeaux, France — still, red — AOC</p>
+            </div>
+            <div class="winery-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Masseria delle Rose (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
+              <p class="winery-card-title"><a href="winery.html#loading">Masseria delle Rose</a></p>
+              <p class="winery-card-meta">Puglia, Italia — still, rosé/white — DOC</p>
+            </div>
+            <div class="winery-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Domaine Hauterive (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
+              <p class="winery-card-title"><a href="winery.html#loading">Domaine Hauterive</a></p>
+              <p class="winery-card-meta">Languedoc, France — sparkling — AOC</p>
+            </div>
+          </div>
 
           <p class="zone-action">Головна дія зони: обрати назву
           виноробні — веде на завантаження картки (flows.md, Flow 2,
-          вузол `L` → `M0`), не одразу на готову картку.</p>
+          вузол `L` → `M0`), не одразу на готову картку. Розмітка —
+          сітка карток із фото-плейсхолдером (референс CIRC REGEN,
+          DESIGN.md 2026-12-21) замість таблиці — той самий зміст,
+          читається як «Our developments».</p>
         </section>
 
         </div>

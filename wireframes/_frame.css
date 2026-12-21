@@ -369,7 +369,7 @@ form {
   border-radius: var(--radius-md);
   padding: var(--space-5);
 }
-form label {
+form label:not(.checkbox):not(.radio) {
   display: block;
   margin-bottom: var(--space-1);
   font-size: var(--text-small);
@@ -380,8 +380,12 @@ form label {
 }
 /* Референс: боксові поля з рамкою й заокругленням — лишаємо саме цей
    вигляд тут (на відміну від підкреслення в design-system/kit.css,
-   Раунд 6 — та зміна стосується кіта/концепту, не цих 4 сторінок). */
-form input, form select, form textarea {
+   Раунд 6 — та зміна стосується кіта/концепту, не цих 4 сторінок).
+   Виключено чекбокс/радіо/приховані поля — свій inline-рядок
+   (checkbox + підпис), не поле вводу на весь рядок. */
+form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+form select,
+form textarea {
   display: block;
   width: 100%;
   margin-bottom: var(--space-4);
@@ -398,6 +402,30 @@ form select:focus-visible,
 form textarea:focus-visible {
   border-color: var(--color-ink);
 }
+form fieldset {
+  border: 1px solid var(--wf-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+form legend {
+  padding: 0 var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+form .checkbox, form .radio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-body);
+  text-transform: none;
+  font-weight: 400;
+  color: var(--color-ink);
+}
 form button {
   padding: var(--space-3) var(--space-5);
   border: none;
@@ -410,13 +438,17 @@ form [disabled] {
   background: var(--color-neutral-bg);
   color: var(--color-ink-soft);
 }
+/* Помилка поля — через семантичний --color-error-bg design-system/
+   tokens.css (уже підключений), не --wf-accent: помилка — єдиний
+   стан, що лишається червоним навіть на блакитних сторінках, інакше
+   невалідне поле не відрізнити від звичайного фокусу/акценту. */
 form input[aria-invalid="true"],
 form textarea[aria-invalid="true"] {
-  border-color: var(--wf-accent);
+  border-color: var(--color-error-bg);
   border-width: 2px;
 }
 .field-error {
   font-size: var(--text-small);
-  color: var(--wf-accent);
+  color: var(--color-error-bg);
   margin: calc(-1 * var(--space-4) + 2px) 0 var(--space-4);
 }
