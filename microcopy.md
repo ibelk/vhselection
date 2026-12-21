@@ -105,6 +105,12 @@
 | `catalog.filters.option-variety-still-red` | catalog | фільтри каталогу | Still, red | текст | продукт | |
 | `catalog.filters.option-variety-still-white-rose` | catalog | фільтри каталогу | Still, rosé/white | текст | продукт | |
 | `catalog.filters.option-variety-sparkling` | catalog | фільтри каталогу | Sparkling | текст | продукт | |
+| `catalog.filters.label-grape-variety` | catalog | фільтри каталогу | Grape variety | підпис поля | продукт | Новий фільтр (2026-12-21) — `research.md`, КАТАЛОГ: «Обов'язково на старті, рівень вина: сорт винограду»; рядок узгоджено з `winery.wines.col-variety` («Grape variety») — та сама концепція, два екрани |
+| `catalog.filters.option-grape-any` | catalog | фільтри каталогу | Any variety | текст | продукт | |
+| `catalog.filters.option-grape-sangiovese` | catalog | фільтри каталогу | Sangiovese | текст | зовнішні дані | Назва сорту винограду, не продуктовий текст; збігається з `winery.html` (Tenuta Conti Rosso) |
+| `catalog.filters.option-grape-cabernet-sauvignon` | catalog | фільтри каталогу | Cabernet Sauvignon | текст | зовнішні дані | |
+| `catalog.filters.option-grape-vermentino` | catalog | фільтри каталогу | Vermentino | текст | зовнішні дані | Збігається з `winery.html` (Tenuta Conti Rosso, третє вино) |
+| `catalog.filters.option-grape-chardonnay` | catalog | фільтри каталогу | Chardonnay | текст | зовнішні дані | |
 | `catalog.filters.label-certificates` | catalog | фільтри каталогу | Certifications | підпис поля | продукт | |
 | `catalog.filters.cert-docg` | catalog | фільтри каталогу | DOCG | текст | зовнішні дані | Офіційна категорія сертифікації походження, не продуктовий текст |
 | `catalog.filters.cert-doc` | catalog | фільтри каталогу | DOC | текст | зовнішні дані | |

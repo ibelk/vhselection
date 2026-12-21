@@ -120,6 +120,23 @@
               <input type="hidden" name="variety" value="">
             </div>
 
+            <label id="f-grape-label" for="f-grape-trigger">Grape variety</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-grape-trigger"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-grape-label f-grape-trigger">
+                <span class="select-value">Any variety</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-grape-list" aria-labelledby="f-grape-label" tabindex="-1" hidden>
+                <li role="option" id="f-grape-opt-0" aria-selected="true" data-value=""><span>Any variety</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-1" aria-selected="false" data-value="sangiovese"><span>Sangiovese</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-2" aria-selected="false" data-value="cabernet-sauvignon"><span>Cabernet Sauvignon</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-3" aria-selected="false" data-value="vermentino"><span>Vermentino</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-4" aria-selected="false" data-value="chardonnay"><span>Chardonnay</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="grape" value="">
+            </div>
+
             <fieldset>
               <legend>Certifications</legend>
               <label class="checkbox"><input type="checkbox" name="cert" value="docg"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOCG</span></label>
@@ -128,7 +145,11 @@
             </fieldset>
           </form>
 
-          <p class="zone-action">Симуляція: <a
+          <p class="zone-action">Новий фільтр «Grape variety» —
+          рівень ВИНО (sitemap.md, сутність ВИНО: «сорт винограду...
+          обов'язкові на старті»; research.md, КАТАЛОГ:
+          «Обов'язково на старті, рівень вина: сорт винограду»;
+          DESIGN.md 2026-12-21). Симуляція: <a
           href="#" data-state-target="empty">фільтри не дали результату
           (`H` → `I`)</a> — рішення автоматичне, сторінка не має
           власної кнопки «Застосувати» (вайрфрейм фільтрів без
@@ -249,6 +270,23 @@
                 <li role="option" id="f-variety-opt-2-3" aria-selected="true" data-value="sparkling"><span>Sparkling</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
               </ul>
               <input type="hidden" name="variety" value="sparkling">
+            </div>
+
+            <label id="f-grape-label-2" for="f-grape-trigger-2">Grape variety</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-grape-trigger-2"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-grape-label-2 f-grape-trigger-2">
+                <span class="select-value">Chardonnay</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-grape-list-2" aria-labelledby="f-grape-label-2" tabindex="-1" hidden>
+                <li role="option" id="f-grape-opt-2-0" aria-selected="false" data-value=""><span>Any variety</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-2-1" aria-selected="false" data-value="sangiovese"><span>Sangiovese</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-2-2" aria-selected="false" data-value="cabernet-sauvignon"><span>Cabernet Sauvignon</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-2-3" aria-selected="false" data-value="vermentino"><span>Vermentino</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-grape-opt-2-4" aria-selected="true" data-value="chardonnay"><span>Chardonnay</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="grape" value="chardonnay">
             </div>
 
             <fieldset>
