@@ -92,8 +92,8 @@
 | `contact.success.title` | contact-success | контактна форма, успіх | Thank you — application received | заголовок | продукт | |
 | `contact.success.confirmation` | contact-success | контактна форма, успіх | We've received your application as a Winery from Giulia Conti (giulia@contirosso.it). | повідомлення стану | продукт + дані користувача (ім'я, email) | |
 | `contact.success.next-steps` | contact-success | контактна форма, успіх | Next: a VH Selection curator will contact you personally — outside the site. | текст | продукт | Виправлено на кроці 03 (прибрано зайву примітку-джерело); перекладено на кроці 08 |
-| `catalog.title` | catalog | список виноробень | Winery list | заголовок | продукт | |
-| `catalog.intro` | catalog | фільтри каталогу | Narrow your search to the partners that truly fit. By region, variety, and certifications. | текст | продукт | Виправлено на кроці 03 (примітка-джерело) і кроці 07 (коротші речення); перекладено на кроці 08 |
+| `catalog.title` | catalog | список вин | Wine list | заголовок | продукт | Перейменовано 2026-12-21 з «Winery list» — картка результату тепер ВИНО, не ВИНОРОБНЯ (`research.md`, КАТАЛОГ → «Рішення переглянуто») |
+| `catalog.intro` | catalog | фільтри каталогу | Narrow your search to the wines that truly fit. By region, variety, and certifications. | текст | продукт | Виправлено на кроці 03 (примітка-джерело) і кроці 07 (коротші речення); перекладено на кроці 08; «partners» → «wines» 2026-12-21, та сама причина, що й `catalog.title` |
 | `catalog.filters.label-name` | catalog | фільтри каталогу | Winery name | підпис поля | продукт | Новий фільтр (2026-12-21) — `research.md`, ВИСНОВОК 11а: персона «Імпортер із виставки» приходить, уже знаючи назву компанії, а не через атрибути; `jtbd.md`, job R3 |
 | `catalog.filters.placeholder-name` | catalog | фільтри каталогу | e.g. Tenuta Conti Rosso | текст (placeholder) | продукт | Приклад назви — та сама виноробня, що й у `winery.html` |
 | `catalog.filters.label-region` | catalog | фільтри каталогу | Region / country of origin | підпис поля | продукт | |
@@ -117,17 +117,13 @@
 | `catalog.filters.cert-docg` | catalog | фільтри каталогу | DOCG | текст | зовнішні дані | Офіційна категорія сертифікації походження, не продуктовий текст |
 | `catalog.filters.cert-doc` | catalog | фільтри каталогу | DOC | текст | зовнішні дані | |
 | `catalog.filters.cert-aoc` | catalog | фільтри каталогу | AOC | текст | зовнішні дані | |
-| `catalog.list.col-name` | catalog | список карток виноробень | Name | підпис поля | продукт | |
-| `catalog.list.col-region` | catalog | список карток виноробень | Region | підпис поля | продукт | |
-| `catalog.list.col-specialty` | catalog | список карток виноробень | Specialty | підпис поля | продукт | |
-| `catalog.list.col-cert` | catalog | список карток виноробень | Certification | підпис поля | продукт | |
-| `catalog.list.row-conti-rosso` | catalog | список карток виноробень | Tenuta Conti Rosso — Toscana, Italia — still, red — DOCG | текст | зовнішні дані | Запис ВИНОРОБНІ — дані каталогу, не продуктовий текст |
-| `catalog.list.row-valliere` | catalog | список карток виноробень | Château Vallière — Bordeaux, France — still, red — AOC | текст | зовнішні дані | |
-| `catalog.list.row-masseria` | catalog | список карток виноробень | Masseria delle Rose — Puglia, Italia — still, rosé/white — DOC | текст | зовнішні дані | |
-| `catalog.list.row-hauterive` | catalog | список карток виноробень | Domaine Hauterive — Languedoc, France — sparkling — AOC | текст | зовнішні дані | |
+| `catalog.list.card-sangiovese` | catalog | список карток вина | Sangiovese — Tenuta Conti Rosso — Toscana, Italia — still, red — DOCG | текст | зовнішні дані | Запис ВИНО (+ виноробня-виробник) — дані каталогу, не продуктовий текст. Замінив `catalog.list.col-*`/`row-conti-rosso` (2026-12-21, картка вина замість таблиці виноробень — `research.md`, КАТАЛОГ → «Рішення переглянуто»); сам рядок-текст той самий, що й був, лише назва вина тепер попереду |
+| `catalog.list.card-cabernet-sauvignon` | catalog | список карток вина | Cabernet Sauvignon — Château Vallière — Bordeaux, France — still, red — AOC | текст | зовнішні дані | Замінив `catalog.list.row-valliere` |
+| `catalog.list.card-vermentino` | catalog | список карток вина | Vermentino — Masseria delle Rose — Puglia, Italia — still, rosé/white — DOC | текст | зовнішні дані | Замінив `catalog.list.row-masseria` |
+| `catalog.list.card-chardonnay` | catalog | список карток вина | Chardonnay — Domaine Hauterive — Languedoc, France — sparkling — AOC | текст | зовнішні дані | Замінив `catalog.list.row-hauterive` |
 | `catalog.empty.cold-start` | catalog-empty | порожній стан: каталог ще порожній | No partners published in the catalog yet. | повідомлення стану | продукт | Виправлено на кроці 03 (прибрано «Порожній стан:» і гібрид); перекладено на кроці 08 |
 | `catalog.empty.cold-start-recovery` | catalog-empty | порожній стан: каталог ще порожній | Start the conversation | кнопка | продукт | Новий ключ, крок 04 — порожній стан не мав жодної дії в реальному тексті (лише глобальна навігація), порушувало правило voice.md, Мікрокопі → «Порожній стан» |
-| `catalog.empty.no-results` | catalog-empty | порожній стан: фільтри без результату | No wineries match these filters. None in the catalog fit this combination. | повідомлення стану | продукт | Виправлено на кроці 03 (прибрано ярлик); перекладено на кроці 08 |
+| `catalog.empty.no-results` | catalog-empty | порожній стан: фільтри без результату | No wines match these filters. None in the catalog fit this combination. | повідомлення стану | продукт | Виправлено на кроці 03 (прибрано ярлик); перекладено на кроці 08; «wineries» → «wines» 2026-12-21, та сама причина, що й `catalog.title` |
 | `catalog.empty.broaden-filters` | catalog-empty | порожній стан: фільтри без результату | Try broader filters | кнопка | продукт | Виправлено на кроці 03 — канонічна назва зі «Словника» замінила мову flow-діаграми |
 | `catalog.error.message` | catalog-error | помилка: каталог недоступний | Error: the catalog is unavailable. The winery list failed to load. | повідомлення стану | продукт | |
 | `winery.profile.name` | winery | профіль ВИНОРОБНІ | Tenuta Conti Rosso | заголовок | зовнішні дані | Назва конкретної виноробні — порівняти з узагальненим «партнер» на `home.hero.title` і `catalog.empty.cold-start` |
