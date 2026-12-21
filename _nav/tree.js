@@ -35,13 +35,44 @@ window.NAV_TREE = [
   {
     branch: "Екрани",
     pages: [
-      { title: "Головний", path: "wireframes/home.html" },
-      { title: "Контактна форма", path: "wireframes/contact.html" },
+      {
+        title: "Головний",
+        path: "wireframes/home.html",
+        children: [
+          { title: "— порожній", path: "wireframes/home.html#empty" },
+          { title: "— помилка", path: "wireframes/home.html#error" },
+          { title: "— завантаження", path: "wireframes/home.html#loading" }
+        ]
+      },
+      {
+        title: "Контактна форма",
+        path: "wireframes/contact.html",
+        children: [
+          { title: "— помилка", path: "wireframes/contact.html#error" },
+          { title: "— завантаження", path: "wireframes/contact.html#loading" },
+          { title: "— успіх", path: "wireframes/contact.html#success" }
+        ]
+      },
       {
         title: "Каталог",
         children: [
-          { title: "Список виноробень", path: "wireframes/catalog.html" },
-          { title: "Картка виноробні", path: "wireframes/winery.html" }
+          {
+            title: "Список виноробень",
+            path: "wireframes/catalog.html",
+            children: [
+              { title: "— порожній", path: "wireframes/catalog.html#empty" },
+              { title: "— помилка", path: "wireframes/catalog.html#error" },
+              { title: "— завантаження", path: "wireframes/catalog.html#loading" }
+            ]
+          },
+          {
+            title: "Картка виноробні",
+            path: "wireframes/winery.html",
+            children: [
+              { title: "— помилка", path: "wireframes/winery.html#error" },
+              { title: "— завантаження", path: "wireframes/winery.html#loading" }
+            ]
+          }
         ]
       }
     ]

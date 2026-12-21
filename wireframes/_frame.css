@@ -1,37 +1,38 @@
 /* wireframes/_frame.css — рамка й каркас вайрфреймів VH Selection.
-   Лише структура, ієрархія і зони в сірому (wireframes/_conventions.md,
-   розділ 1-2). Без кольору, шрифтів, іконок, тіней і готового UI. */
+   До 2026-12-21 — сірий, без кольору/шрифтів/бренду (_conventions.md,
+   розділ 1-2, історія в розділі 9). З 2026-12-21, на пряме прохання
+   користувача («хочу краще пропрацювати вайрфрейми», «оформити в
+   такому стилі» + референс CIRC REGEN) — ці 4 сторінки одягнені у
+   справжній вигляд сайту: токени з design-system/tokens.css (уже
+   підключений), без змін у самій дизайн-системі (design-system/*,
+   kit.css, screens.css — за прямим проханням користувача, не
+   чіпаємо). Патерни з референсу (степер, картка-бейдж з номером,
+   фото-плейсхолдер, сітка карток) — так; чужий синій бренд і важке
+   заокруглення — ні: колір через --color-accent (вино-червоний),
+   радіус через --radius-sm/md (2px, «без заокруглень-кліше» — та
+   сама причина, що й в design-system/tokens.css). */
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #e8e8e8;
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  color: var(--color-ink);
 }
 
-/* --- утримувач рамки: місце праворуч від репозиторного навігатора
-   (_nav/nav.css, .page-layout) — сама рамка .device центрується
-   всередині нього. Навігатор продукту лишається _всередині_ .device,
-   його не чіпаємо. --- */
 .device-holder {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-/* --- рамка .device: desktop-first, max-width 1280px
-   (_conventions.md, розділ 2). margin: 0, не "0 auto" — рамка стоїть
-   впритул до репозиторного сайдбара (_nav/nav.css, #repo-nav), не
-   центрується в залишковому просторі: на широких екранах центрування
-   лишало порожній проміжок одразу за сайдбаром, і сторінка виглядала
-   зламаною поруч зі сторінками документації (ia.html тощо), де такого
-   проміжку нема (impeccable audit, 2026-12-15). --- */
 .device {
   max-width: 1280px;
   margin: 0;
   min-height: 100vh;
-  background: #fff;
-  border-left: 1px solid #999;
-  border-right: 1px solid #999;
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
 }
 
 .shell {
@@ -47,18 +48,22 @@ body {
   min-width: 0;
 }
 
-/* --- шапка сайту: звичайний горизонтальний хедер, не сайдбар
-   (_conventions.md, розділ 3; sitemap.md, розділ «Навігація») ---
-   Глобальна навігація — всередині шапки, не окремою колонкою зліва. */
+/* --- шапка сайту: звичайний горизонтальний хедер
+   (_conventions.md, розділ 3; sitemap.md, розділ «Навігація») --- */
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  border-bottom: 1px solid #999;
-  padding: 16px 24px;
-  background: #f5f5f5;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+}
+.page-header-brand {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  color: var(--color-ink);
 }
 .global-nav ul {
   list-style: none;
@@ -66,59 +71,69 @@ body {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-6);
 }
+/* Той самий прийом, що в design-system/kit.css «Шапка — текст
+   замість кнопок-боксів» (Раунд 5) — продубльовано тут напряму,
+   без підключення kit.css, за проханням не чіпати дизайн-систему. */
 .global-nav a {
   display: block;
-  padding: 8px 10px;
-  border: 1px solid #ccc;
-  background: #fff;
-  color: #333;
+  padding: var(--space-2) 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--color-ink);
   text-decoration: none;
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
+.global-nav a:hover { border-bottom-color: var(--color-ink-soft); }
 .global-nav a[aria-current="page"] {
-  background: #ccc;
-  border-color: #999;
-  font-weight: bold;
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 600;
 }
 
 main {
   flex: 1 1 auto;
-  padding: 24px;
+  padding: var(--space-6) var(--space-5);
 }
 
 aside {
-  border: 1px dashed #999;
-  background: #f0f0f0;
-  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
 }
 
 /* --- зони: кожна зона підписана роллю й головною дією
-   (_conventions.md, розділ 1 і завдання «підпиши зони») --- */
+   (_conventions.md, розділ 1 і завдання «підпиши зони») — тепер
+   картка, не сірий dashed-прямокутник. --- */
 .zone {
-  border: 1px dashed #999;
-  background: #f7f7f7;
-  padding: 16px 20px;
-  margin-bottom: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
 }
 .zone-label {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-micro);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #666; /* було #777 — 4.1-4.2:1 на фонах .zone/.site-footer,
-    не проходить AA (4.5:1); #666 дає 5.3-5.7:1 (impeccable audit,
-    2026-12-15) */
-  border-bottom: 1px solid #ccc;
-  padding-bottom: 6px;
-  margin-bottom: 12px;
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-4);
 }
 .zone-action {
-  font-size: 12px;
-  color: #555;
-  border-top: 1px dashed #ccc;
-  margin-top: 12px;
-  padding-top: 8px;
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  border-top: 1px dashed var(--color-border);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
 }
 
 .state-switch ul {
@@ -127,25 +142,55 @@ aside {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: var(--space-2) var(--space-5);
 }
-.state-switch li { font-size: 13px; }
-.state-switch .current { color: #555; }
+.state-switch li { font-size: var(--text-small); }
+.state-switch .current { color: var(--color-ink-soft); }
+.state-switch a { color: var(--color-accent); }
 
 .skeleton-line {
   height: 14px;
-  background: #ddd;
-  margin: 0 0 10px;
+  background: var(--color-neutral-bg);
+  margin: 0 0 var(--space-3);
+  border-radius: var(--radius-sm);
 }
 .skeleton-line.short { width: 60%; }
 
 .action-btn {
   display: inline-block;
-  padding: 10px 18px;
-  border: 1px solid #333;
-  background: #ddd;
-  color: #222;
+  padding: var(--space-3) var(--space-5);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
   text-decoration: none;
+}
+.link-secondary {
+  color: var(--color-ink-soft);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+}
+h1 { font-size: var(--text-display-xl); }
+h2 { font-size: var(--text-display-lg); }
+h3 { font-size: var(--text-display-md); }
+blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-display-md);
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-4);
+  margin: 0 0 var(--space-3);
 }
 
 table {
@@ -153,70 +198,212 @@ table {
   width: 100%;
 }
 table th, table td {
-  border: 1px solid #ccc;
-  padding: 6px 8px;
+  padding: var(--space-2) var(--space-3);
   text-align: left;
+  border: none;
 }
 table th {
-  background: #eee;
+  font-family: var(--font-display);
+  font-variant: small-caps;
+  border-bottom: 2px solid var(--color-ink);
 }
+table td { border-bottom: 1px solid var(--color-border); }
+table tbody tr:last-child td { border-bottom: none; }
 
 footer.site-footer {
-  border-top: 1px solid #999;
-  padding: 16px 24px;
-  background: #f5f5f5;
-  font-size: 12px;
-  color: #666;
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
 }
 .site-footer nav ul {
   list-style: none;
   display: flex;
-  gap: 16px;
-  margin: 8px 0 0;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
   padding: 0;
 }
-.site-footer nav a {
-  color: #555;
+.site-footer nav a { color: var(--color-ink-soft); }
+
+.stat-placeholder { color: var(--color-accent); font-weight: 600; }
+
+/* ===== Степер процесу (нове, Головний — «Воронка відбору»):
+   патерн із референсу CIRC REGEN («лінійний цикл» — кружечки +
+   лінія), кольори й геометрія — наші токени. ===== */
+.process-stepper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin: var(--space-4) 0 var(--space-5);
+}
+.process-step {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  position: relative;
+}
+.process-step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-small);
+  z-index: 1;
+}
+.process-step-line {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
+}
+.process-step:last-child .process-step-line { display: none; }
+.process-step-label {
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+}
+.process-step-value {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  color: var(--color-ink);
 }
 
-.stat-placeholder {
-  color: #666; /* було #888 — 3.54:1 на білому, не проходить AA;
-    #666 дає 5.74:1 (impeccable audit, 2026-12-15) */
+/* ===== Картка-бейдж із номером (нове, чекліст критеріїв): патерн
+   «Our Aim» з референсу — номер + заголовок + опис, сітка. ===== */
+.criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+.criteria-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.criteria-card-num {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: var(--space-2);
+}
+.criteria-card-title {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+.criteria-card-value {
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+}
+
+/* ===== Фото-плейсхолдер (нове): блок кольору замість реальної
+   світлини — так само підписаний роллю, як і .zone (_conventions.md,
+   розділ 1 — «прямокутники з підписом ролі»), не просто колір. ===== */
+.photo-placeholder {
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: var(--color-accent);
+  font-size: var(--text-small);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== Сітка карток ВИНОРОБНЯ (нове, Список виноробень): патерн
+   «Our developments» з референсу — фото-плейсхолдер + підпис. ===== */
+.winery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+.winery-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+.winery-card .photo-placeholder {
+  min-height: 140px;
+  margin-bottom: var(--space-3);
+}
+.winery-card-title { font-weight: 600; }
+.winery-card-title a { color: var(--color-ink); text-decoration: none; }
+.winery-card-meta {
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
 }
 
 form {
-  border: 1px dashed #999;
-  background: #f7f7f7;
-  padding: 16px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
 }
 form label {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
+/* Референс: боксові поля з рамкою й заокругленням — лишаємо саме цей
+   вигляд тут (на відміну від підкреслення в design-system/kit.css,
+   Раунд 6 — та зміна стосується кіта/концепту, не цих 4 сторінок). */
 form input, form select, form textarea {
   display: block;
   width: 100%;
-  margin-bottom: 14px;
-  padding: 8px;
-  border: 1px solid #999;
-  background: #fff;
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+}
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+  border-color: var(--color-ink);
 }
 form button {
-  padding: 10px 18px;
-  border: 1px solid #333;
-  background: #ddd;
+  padding: var(--space-3) var(--space-5);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
 }
 form [disabled] {
-  background: #eee;
-  color: #666; /* було #777 — 3.86:1 на #eee, нижче AA; #666 дає
-    4.95:1 (impeccable audit, 2026-12-15) */
+  background: var(--color-neutral-bg);
+  color: var(--color-ink-soft);
 }
 form input[aria-invalid="true"],
 form textarea[aria-invalid="true"] {
-  border-style: dashed;
+  border-color: var(--color-accent);
   border-width: 2px;
 }
 .field-error {
-  font-size: 12px;
-  margin: -10px 0 14px;
+  font-size: var(--text-small);
+  color: var(--color-accent);
+  margin: calc(-1 * var(--space-4) + 2px) 0 var(--space-4);
 }
