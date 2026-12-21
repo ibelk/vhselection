@@ -339,29 +339,36 @@ footer.site-footer {
   letter-spacing: 0.05em;
 }
 
-/* ===== Сітка карток ВИНОРОБНЯ (нове, Список виноробень): патерн
-   «Our developments» з референсу — фото-плейсхолдер + підпис. ===== */
-.winery-grid {
+/* ===== Сітка карток ВИНО (Список вин, перейменовано 2026-12-21 з
+   карток ВИНОРОБНЯ — research.md, КАТАЛОГ → «Рішення переглянуто»):
+   патерн «Our developments» з референсу — фото-плейсхолдер + підпис,
+   тепер одиниця картки — вино, не виноробня. ===== */
+.wine-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-4);
 }
-.winery-card {
+.wine-card {
   background: var(--color-bg);
   border: 1px solid var(--wf-border);
   border-radius: var(--radius-md);
   padding: var(--space-3);
 }
-.winery-card .photo-placeholder {
+.wine-card .photo-placeholder {
   min-height: 140px;
   margin-bottom: var(--space-3);
 }
-.winery-card-title { font-weight: 600; }
-.winery-card-title a { color: var(--color-ink); text-decoration: none; }
-.winery-card-meta {
+.wine-card-title { font-weight: 600; }
+.wine-card-title a { color: var(--color-ink); text-decoration: none; }
+.wine-card-producer {
   font-size: var(--text-small);
   color: var(--color-ink-soft);
   margin-top: var(--space-1);
+}
+.wine-card-meta {
+  font-size: var(--text-small);
+  color: var(--color-ink-soft);
+  margin-top: 2px;
 }
 
 form {

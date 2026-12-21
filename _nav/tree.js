@@ -57,7 +57,7 @@ window.NAV_TREE = [
         title: "Каталог",
         children: [
           {
-            title: "Список виноробень",
+            title: "Список вин",
             path: "wireframes/catalog.html",
             children: [
               { title: "— порожній", path: "wireframes/catalog.html#empty" },

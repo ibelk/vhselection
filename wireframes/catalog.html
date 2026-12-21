@@ -1,10 +1,19 @@
 <!--
-  Список виноробень (sitemap.md → «Екрани», група «Каталог»,
-  сутності ВИНОРОБНЯ, ВИНО).
+  Список вин (sitemap.md → «Екрани», група «Каталог»,
+  сутності ВИНОРОБНЯ, ВИНО). Перейменовано з «Список виноробень»
+  2026-12-21: користувач вказала на нестиковку («дивний вибір
+  фільтрів з урахуванням того що там має бути каталог вин з фото, а
+  це не зазначено ніде») — фільтри рівня вина (сорт, сертифікат) вже
+  діяли, а картки результату показували ВИНОРОБНЮ без жодного фото чи
+  назви вина. Картка тепер — ВИНО (фото, сорт/назва, виноробня-
+  виробник, регіон, сертифікат); клік веде на профіль виноробні
+  (`winery.html`), окремої картки ВИНО як екрана немає. Дворівнева
+  структура (ВИНОРОБНЯ → багато ВИНО) не скасована, лише одиниця
+  картки у списку (`research.md`, КАТАЛОГ → «Рішення переглянуто»).
   Job R1 — jtbd.md: «звузити вибір до реально підходящих партнерів»
   (Secondary, Імпортер-дослідник каталогу); підтримує й E2.
   Обслуговує flows.md, Flow 2:
-    B["Список виноробень"] → C["Завантаження"] → D{"Завантажився?"}
+    B["Список вин"] → C["Завантаження"] → D{"Завантажився?"}
     → (Так) → D1{"Чи є хоч одна виноробня?"} → (Так) →
     G["Обирає фільтри: регіон, сорт, сертифікати"]
     → H{"Фільтри повертають результати?"} → (Так) →
@@ -33,7 +42,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Winery list — VH Selection (wireframe)</title>
+<title>Wine list — VH Selection (wireframe)</title>
 <link rel="stylesheet" href="../_nav/nav.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +60,7 @@
 
     <div class="content-area">
 
-      <nav class="zone state-switch" aria-label="Стани екрана «Список виноробень»">
+      <nav class="zone state-switch" aria-label="Стани екрана «Список вин»">
         <span class="zone-label">Стани цього екрана
         (wireframes/_conventions.md) — перемикаються на місці, не
         окремими сторінками</span>
@@ -77,13 +86,13 @@
 
       <main>
 
-        <div data-state="default" data-title="Winery list — VH Selection (wireframe)">
+        <div data-state="default" data-title="Wine list — VH Selection (wireframe)">
 
         <aside class="zone" aria-label="Фільтри каталогу">
           <span class="zone-label">Зона: фільтри (sitemap.md →
           «Рекомендований набір фільтрів»; job R1)</span>
-          <h1>Winery list</h1>
-          <p>Narrow your search to the partners that truly fit. By
+          <h1>Wine list</h1>
+          <p>Narrow your search to the wines that truly fit. By
           region, variety, and certifications.</p>
 
           <p class="zone-action">`[?]` Відкрите питання до PM
@@ -181,46 +190,56 @@
           бекенду).</p>
         </aside>
 
-        <section class="zone" aria-label="Список карток виноробень">
-          <span class="zone-label">Зона: список карток ВИНОРОБНЯ
-          (sitemap.md, сутність ВИНОРОБНЯ; flows.md, Flow 2, вузол
+        <section class="zone" aria-label="Список карток вина">
+          <span class="zone-label">Зона: список карток ВИНО
+          (sitemap.md, сутність ВИНО; flows.md, Flow 2, вузол
           L; job R1 — «не гортати вручну», порівняння кількох
-          карток одразу)</span>
+          карток одразу). Перейменовано 2026-12-21 з карток
+          ВИНОРОБНЯ — одиниця картки тепер вино, не виноробня
+          (research.md, КАТАЛОГ → «Рішення переглянуто»); клік і
+          далі веде на профіль виноробні-виробника (`winery.html`),
+          окремої картки ВИНО як екрана немає.</span>
 
-          <div class="winery-grid">
-            <div class="winery-card">
-              <div class="photo-placeholder" role="img" aria-label="Фото: Tenuta Conti Rosso (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
-              <p class="winery-card-title"><a href="winery.html#loading">Tenuta Conti Rosso</a></p>
-              <p class="winery-card-meta">Toscana, Italia — still, red — DOCG</p>
+          <div class="wine-grid">
+            <div class="wine-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Sangiovese, Tenuta Conti Rosso (плейсхолдер, реального фото ще нема)">Фото вина</div>
+              <p class="wine-card-title"><a href="winery.html#loading">Sangiovese</a></p>
+              <p class="wine-card-producer">Tenuta Conti Rosso</p>
+              <p class="wine-card-meta">Toscana, Italia — still, red — DOCG</p>
             </div>
-            <div class="winery-card">
-              <div class="photo-placeholder" role="img" aria-label="Фото: Château Vallière (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
-              <p class="winery-card-title"><a href="winery.html#loading">Château Vallière</a></p>
-              <p class="winery-card-meta">Bordeaux, France — still, red — AOC</p>
+            <div class="wine-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Cabernet Sauvignon, Château Vallière (плейсхолдер, реального фото ще нема)">Фото вина</div>
+              <p class="wine-card-title"><a href="winery.html#loading">Cabernet Sauvignon</a></p>
+              <p class="wine-card-producer">Château Vallière</p>
+              <p class="wine-card-meta">Bordeaux, France — still, red — AOC</p>
             </div>
-            <div class="winery-card">
-              <div class="photo-placeholder" role="img" aria-label="Фото: Masseria delle Rose (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
-              <p class="winery-card-title"><a href="winery.html#loading">Masseria delle Rose</a></p>
-              <p class="winery-card-meta">Puglia, Italia — still, rosé/white — DOC</p>
+            <div class="wine-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Vermentino, Masseria delle Rose (плейсхолдер, реального фото ще нема)">Фото вина</div>
+              <p class="wine-card-title"><a href="winery.html#loading">Vermentino</a></p>
+              <p class="wine-card-producer">Masseria delle Rose</p>
+              <p class="wine-card-meta">Puglia, Italia — still, rosé/white — DOC</p>
             </div>
-            <div class="winery-card">
-              <div class="photo-placeholder" role="img" aria-label="Фото: Domaine Hauterive (плейсхолдер, реального фото ще нема)">Фото виноробні</div>
-              <p class="winery-card-title"><a href="winery.html#loading">Domaine Hauterive</a></p>
-              <p class="winery-card-meta">Languedoc, France — sparkling — AOC</p>
+            <div class="wine-card">
+              <div class="photo-placeholder" role="img" aria-label="Фото: Chardonnay, Domaine Hauterive (плейсхолдер, реального фото ще нема)">Фото вина</div>
+              <p class="wine-card-title"><a href="winery.html#loading">Chardonnay</a></p>
+              <p class="wine-card-producer">Domaine Hauterive</p>
+              <p class="wine-card-meta">Languedoc, France — sparkling — AOC</p>
             </div>
           </div>
 
-          <p class="zone-action">Головна дія зони: обрати назву
-          виноробні — веде на завантаження картки (flows.md, Flow 2,
-          вузол `L` → `M0`), не одразу на готову картку. Розмітка —
+          <p class="zone-action">Головна дія зони: обрати вино — веде
+          на завантаження картки виноробні-виробника (flows.md, Flow
+          2, вузол `L` → `M0`), не одразу на готову картку. Розмітка —
           сітка карток із фото-плейсхолдером (референс CIRC REGEN,
           DESIGN.md 2026-12-21) замість таблиці — той самий зміст,
-          читається як «Our developments».</p>
+          читається як «Our developments». Чотири картки відповідають
+          чотирьом опціям фільтра «Grape variety» вище — не випадковий
+          збіг: тепер видно, що саме фільтр звужує.</p>
         </section>
 
         </div>
 
-        <div data-state="empty" hidden data-title="Winery list — empty — VH Selection (wireframe)">
+        <div data-state="empty" hidden data-title="Wine list — empty — VH Selection (wireframe)">
         <!--
           Порожній стан — sitemap.md → «Стани» реєструє два реальні
           випадки, обидва показано тут:
@@ -241,7 +260,7 @@
         <section id="cold-start" class="zone" aria-label="Порожній стан: каталог ще порожній">
           <span class="zone-label">Зона: каталог ще порожній
           (flows.md, Flow 2, вузол D2; sitemap.md → «Стани»)</span>
-          <h1>Winery list</h1>
+          <h1>Wine list</h1>
           <p class="state-icon"><i class="bi bi-shop" aria-hidden="true"></i></p>
           <p>No partners published in the catalog yet.</p>
           <p>
@@ -329,7 +348,7 @@
           </aside>
 
           <p class="state-icon"><i class="bi bi-funnel" aria-hidden="true"></i></p>
-          <p>No wineries match these filters. None in the catalog fit
+          <p>No wines match these filters. None in the catalog fit
           this combination.</p>
           <p>
             <a class="action-btn" href="#" data-state-target="default">Try broader
@@ -345,7 +364,7 @@
 
         </div>
 
-        <div data-state="error" hidden data-title="Winery list — error — VH Selection (wireframe)">
+        <div data-state="error" hidden data-title="Wine list — error — VH Selection (wireframe)">
         <!--
           Стан «помилка». flows.md, Flow 2, вузол E: "Помилка: каталог
           недоступний". Вихід за flows.md, вузол E1 {"Пробує ще раз?"}:
@@ -356,7 +375,7 @@
         <section class="zone" aria-label="Помилка: каталог недоступний">
           <span class="zone-label">Зона: каталог недоступний
           (flows.md, Flow 2, вузол E)</span>
-          <h1>Winery list</h1>
+          <h1>Wine list</h1>
           <p class="state-icon state-icon--error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></p>
           <p><strong>Error: the catalog is unavailable.</strong> The
           winery list failed to load.</p>
@@ -372,7 +391,7 @@
         </section>
         </div>
 
-        <div data-state="loading" hidden data-title="Winery list — loading — VH Selection (wireframe)">
+        <div data-state="loading" hidden data-title="Wine list — loading — VH Selection (wireframe)">
         <!--
           Стан «завантаження». flows.md, Flow 2, вузол C: "Завантаження:
           список виноробень". Сірі заглушки замінюють зону списку
@@ -383,7 +402,7 @@
         <section class="zone" aria-label="Завантаження: список виноробень">
           <span class="zone-label">Зона: список карток ВИНОРОБНЯ,
           завантаження (flows.md, Flow 2, вузол C)</span>
-          <h1>Winery list</h1>
+          <h1>Wine list</h1>
           <p>Loading…</p>
           <div class="skeleton-line" aria-hidden="true"></div>
           <div class="skeleton-line" aria-hidden="true"></div>
