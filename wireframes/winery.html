@@ -1,13 +1,13 @@
 <!--
   Картка виноробні (sitemap.md → «Екрани», група «Каталог», сутності
-  ВИНОРОБНЯ, ВИНО, КРИТЕРІЙ ВІДБОРУ, ВІДГУК). Базова (робочий вигляд)
-  сторінка. Контекстний екран (sitemap.md → «Типи екранів») — немає
-  власного пункту глобальної навігації, досягається лише кліком із
-  картки списку (sitemap.md: «з'являється лише у flow перегляду
-  каталогу»). Хедер і nav мають бути стандартними для всього сайту:
-  пункт «Catalog» позначено `aria-current="page"` і тут — Картка
-  виноробні належить до розділу Каталогу, тож той самий пункт
-  лишається підсвіченим, а не гасне на контекстному екрані.
+  ВИНОРОБНЯ, ВИНО, КРИТЕРІЙ ВІДБОРУ, ВІДГУК). Контекстний екран
+  (sitemap.md → «Типи екранів») — немає власного пункту глобальної
+  навігації, досягається лише кліком із картки списку (sitemap.md:
+  «з'являється лише у flow перегляду каталогу»). Хедер і nav мають
+  бути стандартними для всього сайту: пункт «Catalog» позначено
+  `aria-current="page"` і тут — Картка виноробні належить до розділу
+  Каталогу, тож той самий пункт лишається підсвіченим, а не гасне на
+  контекстному екрані.
   Job E1/S1 — jtbd.md: «мене бачать як конкретну компанію» /
   «виглядати перевіреним гравцем» (Primary, Виноробня); R2 — «зрозуміти,
   що партнера вже перевірили» (Secondary). Контент підтримує й R3/E3/S2
@@ -16,10 +16,16 @@
   → (Так) → M["Картка виноробні"] → N{"Критерії й відгуки переконують?"}
   і Flow 3: I0["Завантаження"] → I1{"Завантажилась?"} → (Так) →
   I["Картка виноробні"] → J{"Ця виноробня відповідає показаним
-  критеріям?"} — обидва flow ведуть на цю саму базову сторінку.
-  Інші стани — winery-error.html (вузли M2/I2), winery-loading.html
-  (вузли M0/I0). Порожній і успіх — «—» (sitemap.md → «Стани»): картка
-  завжди показує вже обрану виноробню, і це не екран дії.
+  критеріям?"} — обидва flow ведуть на цю саму базову панель.
+  Усі стани — базовий, помилка, завантаження — тепер в одному файлі,
+  не окремих сторінках (на пряме прохання користувача 2026-12-21:
+  «вони мають бути не окремими екранами, а як цільні сторінки»).
+  Перемикач станів і внутрішні переходи між станами цього самого
+  екрана — через `data-state`/`_frame.js`, без перезавантаження.
+  Прихід з catalog.html (`winery.html#loading`) одразу показує панель
+  завантаження — `_frame.js` читає хеш при відкритті.
+  Порожній і успіх — «—» (sitemap.md → «Стани»): картка завжди показує
+  вже обрану виноробню, і це не екран дії.
   Виправлено після суворої критики: чекліст критеріїв і named-відгук
   тепер вкладені в article ВИНОРОБНІ (_conventions.md, розділ 4), не
   сусідні section під main.
@@ -53,11 +59,12 @@
 
       <nav class="zone state-switch" aria-label="Стани екрана «Картка виноробні»">
         <span class="zone-label">Стани цього екрана
-        (wireframes/_conventions.md)</span>
+        (wireframes/_conventions.md) — перемикаються на місці, не
+        окремими сторінками</span>
         <ul>
-          <li class="current">Базова, робочий вигляд (поточна)</li>
-          <li><a href="winery-error.html">Помилка</a></li>
-          <li><a href="winery-loading.html">Завантаження</a></li>
+          <li class="current"><a href="#" data-state-target="default">Базова, робочий вигляд (поточна)</a></li>
+          <li><a href="#" data-state-target="error">Помилка</a></li>
+          <li><a href="#" data-state-target="loading">Завантаження</a></li>
         </ul>
       </nav>
 
@@ -80,6 +87,8 @@
       </header>
 
       <main>
+
+        <div data-state="default" data-title="Winery profile — VH Selection (wireframe)">
 
         <article class="zone" aria-label="Профіль ВИНОРОБНІ">
           <span class="zone-label">Зона: профіль ВИНОРОБНІ
@@ -171,6 +180,66 @@
           тут.</p>
         </section>
 
+        </div>
+
+        <div data-state="error" hidden data-title="Winery profile — error — VH Selection (wireframe)">
+        <!--
+          Стан «помилка». flows.md, Flow 2, вузол M2 / Flow 3, вузол
+          I2: "Помилка: картку не вдалось відкрити". Вихід — flows.md,
+          вузол M3/I3 {"Пробує ще раз?"}: Так → M0/I0 (повторне
+          завантаження, тепер перемикає на панель loading); Ні →
+          M4/I4 — задокументований тупик («не побачила деталей, іде з
+          сайту»), сторінки немає, чесно позначено прозою.
+        -->
+        <section class="zone" aria-label="Помилка: картку не вдалось відкрити">
+          <span class="zone-label">Зона: картку не вдалось відкрити
+          (flows.md, Flow 2, вузол M2; Flow 3, вузол I2)</span>
+          <h1>Winery profile</h1>
+          <p><strong>Error:</strong> the winery details failed to
+          load.</p>
+          <p>
+            <a class="action-btn" href="#" data-state-target="loading">Try
+            again</a>
+          </p>
+          <p class="zone-action">Вихід «спробувати ще» — flows.md,
+          Flow 2, вузол `M3` (`Так` → `M0`) / Flow 3, вузол `I3`
+          (`Так` → `I0`). Якщо не спробувати ще раз, flows.md
+          документує це як тупик (Flow 2: `M3` → `Ні` → `M4`; Flow 3:
+          `I3` → `Ні` → `I4` — «не побачила деталей, іде з сайту») —
+          сторінки для цього немає, чесно позначено тут.</p>
+          <p>Or <a href="catalog.html" class="link-secondary">back to the winery
+          list</a>.</p>
+        </section>
+        </div>
+
+        <div data-state="loading" hidden data-title="Winery profile — loading — VH Selection (wireframe)">
+        <!--
+          Стан «завантаження». flows.md, Flow 2, вузол M0 / Flow 3,
+          вузол I0: "Завантаження: картка виноробні". Сірі заглушки
+          замінюють зону профілю ВИНОРОБНІ; рішення M1/I1 {"Картка
+          завантажилась?"} — автоматичне, сторінка симулює обидва
+          результати.
+        -->
+        <section class="zone" aria-label="Завантаження: картка виноробні">
+          <span class="zone-label">Зона: профіль ВИНОРОБНІ,
+          завантаження (flows.md, Flow 2, вузол M0; Flow 3, вузол
+          I0)</span>
+          <h1>Winery profile</h1>
+          <p>Loading…</p>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line short" aria-hidden="true"></div>
+
+          <p class="zone-action">Симуляція результату завантаження —
+          рішення автоматичне, сторінка не має власної дії (flows.md,
+          Flow 2, вузол `M1` «Картка завантажилась?»; Flow 3, вузол
+          `I1`): <a href="#" data-state-target="default">→ Так,
+          завантажилась (базова сторінка)</a> · <a href="#"
+          data-state-target="error">→ Ні, не вдалося (помилка)</a></p>
+        </section>
+        </div>
+
       </main>
 
       <footer class="site-footer">
@@ -186,5 +255,6 @@
 </div>
 <script src="../_nav/tree.js"></script>
 <script src="../_nav/nav.js"></script>
+<script src="_frame.js"></script>
 </body>
 </html>

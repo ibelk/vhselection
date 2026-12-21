@@ -148,21 +148,34 @@ footer.site-footer {
   margin-bottom: var(--space-5);
 }
 
+/* Без рамки на кожній клітинці — один важкий рядок під заголовком,
+   hairline між рядками даних, без вертикальних ліній узагалі: прийом
+   підтверджений живим референсом (concept/references.md, «Раунд 6» —
+   The Editorial Data Table), на пряме прохання користувача «застосуй
+   форму і таблицю» (2026-12-16). Шрифт/small-caps заголовка лишено
+   без змін — це вже узгоджено з напрямом F, зміна лише в лініях. */
 table {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-body);
 }
 table th, table td {
-  border: 1px solid var(--color-border);
   padding: var(--space-2) var(--space-3);
   text-align: left;
+  border: none;
 }
 table th {
-  background: var(--color-neutral-bg);
+  background: none;
   color: var(--color-ink);
   font-family: var(--font-display);
   font-variant: small-caps;
+  border-bottom: 2px solid var(--color-ink);
+}
+table td {
+  border-bottom: 1px solid var(--color-border);
+}
+table tbody tr:last-child td {
+  border-bottom: none;
 }
 table a, table a:visited {
   color: var(--color-accent);
@@ -204,10 +217,16 @@ blockquote {
   font-size: var(--text-small);
   color: var(--color-ink-soft);
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 /* сіра на Контакті, пофарбована на Контрастному — та сама розмітка,
    один і той самий вигляд через кіт; textarea тут нова (на
-   Контрастному її не було, бо каталог textarea не використовує). */
+   Контрастному її не було, бо каталог textarea не використовує).
+   Без боксу — лише нижня лінія: прийом підтверджений живим
+   референсом (concept/references.md, «Раунд 6» — Essie Wine,
+   «Underline Input Field»), на пряме прохання користувача «застосуй
+   форму і таблицю» (2026-12-16). */
 .kit-form input,
 .kit-form select,
 .kit-form textarea,
@@ -217,13 +236,22 @@ form textarea {
   display: block;
   width: 100%;
   margin-bottom: var(--space-4);
-  padding: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  padding: var(--space-2) 0;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
+}
+.kit-form input:focus-visible,
+.kit-form select:focus-visible,
+.kit-form textarea:focus-visible,
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+  border-bottom-color: var(--color-ink);
 }
 
 fieldset {
@@ -294,19 +322,28 @@ legend {
    показано розміткою (без атрибута hidden), не JS-поведінкою —
    select.js лишається окремо, кіт тут суто візуальний. */
 .select { position: relative; margin-bottom: var(--space-4); }
+/* Кастомний тригер — та сама лінія, що й звичайні поля вище, щоб
+   форма не змішувала два стилі полів (Раунд 6, Essie Wine). Відкрита
+   панель `.select-list` нижче лишається боксом із тінню — це плаваюча
+   панель над контентом, не поле у стані спокою. */
 .select-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
   width: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) 0;
+}
+.select-trigger:focus-visible,
+.select-trigger[aria-expanded="true"] {
+  border-bottom-color: var(--color-ink);
 }
 .select-trigger .select-caret {
   flex: 0 0 auto;

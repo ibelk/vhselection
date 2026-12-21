@@ -3,15 +3,18 @@
   «Контакт», сутність ЗАЯВКА / КОНТАКТ-ЗВЕРНЕННЯ). Job R4 — jtbd.md:
   «бути одразу зрозумілою у своїй ролі» (Primary, Виноробня — поле
   ролі в формі); запускає Main job.
-  Базова (робоча) сторінка — сама форма (екран введення: форма не
-  рахується станом, sitemap.md → «Стани»). Обслуговує flows.md,
-  Flow 1, вузол E → F → G: показ форми й вибір ролі, перед перевіркою
-  обов'язкових полів.
+  Базова панель — сама форма (екран введення: форма не рахується
+  станом, sitemap.md → «Стани»). Обслуговує flows.md, Flow 1, вузол
+  E → F → G: показ форми й вибір ролі, перед перевіркою обов'язкових
+  полів.
   Порожнього стану немає (sitemap.md → «Стани»: «—», форма завжди
-  доступна для заповнення). Інші стани — contact-error.html (два
-  випадки: невалідні поля, вузол H; сервіс недоступний, вузол K),
-  contact-loading.html (вузол I), contact-success.html (вузол N —
-  екран дії, має успіх).
+  доступна для заповнення). Усі стани — базовий, помилка (два
+  випадки: невалідні поля вузол H; сервіс недоступний вузол K),
+  завантаження (вузол I), успіх (вузол N) — тепер в одному файлі, не
+  окремих сторінках (на пряме прохання користувача 2026-12-21: «вони
+  мають бути не окремими екранами, а як цільні сторінки»). Перемикач
+  станів і внутрішні переходи між станами цього самого екрана — через
+  `data-state`/`_frame.js`, без перезавантаження.
   Крок 08: текст інтерфейсу переписано англійською (research.md,
   ВИСНОВОК 6 — сайт стартує англійською). Цей коментар, .zone-label,
   .zone-action і навігатор станів — робочі матеріали курсу, лишаються
@@ -39,12 +42,13 @@
 
       <nav class="zone state-switch" aria-label="Стани екрана «Контактна форма»">
         <span class="zone-label">Стани цього екрана
-        (wireframes/_conventions.md)</span>
+        (wireframes/_conventions.md) — перемикаються на місці, не
+        окремими сторінками</span>
         <ul>
-          <li class="current">Базова, форма (поточна)</li>
-          <li><a href="contact-error.html">Помилка</a></li>
-          <li><a href="contact-loading.html">Завантаження</a></li>
-          <li><a href="contact-success.html">Успіх</a></li>
+          <li class="current"><a href="#" data-state-target="default">Базова, форма (поточна)</a></li>
+          <li><a href="#" data-state-target="error">Помилка</a></li>
+          <li><a href="#" data-state-target="loading">Завантаження</a></li>
+          <li><a href="#" data-state-target="success">Успіх</a></li>
         </ul>
       </nav>
 
@@ -61,6 +65,8 @@
       </header>
 
       <main>
+
+        <div data-state="default" data-title="Contact form — VH Selection (wireframe)">
 
         <section class="zone" aria-label="Контактна форма — ЗАЯВКА">
           <span class="zone-label">Зона: контактна форма (sitemap.md,
@@ -96,13 +102,165 @@
             <label for="f-message">Message</label>
             <textarea id="f-message" name="message" rows="5" required></textarea>
 
-            <a class="action-btn" href="contact-loading.html">Submit application</a>
+            <a class="action-btn" href="#" data-state-target="loading">Submit application</a>
           </form>
 
           <p class="zone-action">Головна дія зони: надіслати заявку —
-          перший крок Main job, веде на сторінку результату дії
+          перший крок Main job, веде на панель результату дії
           (flows.md, Flow 1: `F` → `G` → `I` → `J` → `N`).</p>
         </section>
+
+        </div>
+
+        <div data-state="error" hidden data-title="Contact form — error — VH Selection (wireframe)">
+        <!--
+          Стан «помилка» — sitemap.md → «Стани» реєструє два реальні
+          випадки, обидва показано тут:
+          1. flows.md, Flow 1, вузол G → H: "Помилка: підсвічені поля
+             форми" — невалідне введення. Вихід не тупик: H → F, форма
+             лишається доступною для виправлення (тепер — перемикач
+             назад на базову панель).
+          2. flows.md, Flow 1, вузол J → K: "Помилка: сервіс
+             недоступний" — усі поля коректні, але заявка не дійшла.
+             Вихід — flows.md, вузол L {"Пробує ще раз?"}: Так → I
+             (повторне надсилання). L → Ні — задокументований тупик
+             `M` («виноробня йде з сайту, не достукавшись»); окремого
+             каналу підтримки ресерч не називає.
+        -->
+
+        <section class="zone" aria-label="Контактна форма — помилка: невалідні поля">
+          <span class="zone-label">Зона: контактна форма, помилка —
+          невалідні поля (flows.md, Flow 1, вузол G → H)</span>
+          <h1>Start the conversation</h1>
+
+          <form>
+            <label id="f-role-label-err" for="f-role-trigger-err">I am a</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-role-trigger-err"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-role-label-err f-role-trigger-err">
+                <span class="select-value">Winery</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-role-list-err" aria-labelledby="f-role-label-err" tabindex="-1" hidden>
+                <li role="option" id="f-role-opt-err-0" aria-selected="true" data-value="winery"><span>Winery</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-role-opt-err-1" aria-selected="false" data-value="importer"><span>Importer / distributor</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-role-opt-err-2" aria-selected="false" data-value="other"><span>Other</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="role" value="winery">
+            </div>
+
+            <label for="f-name-err">Name</label>
+            <input id="f-name-err" name="name" type="text" required value="Giulia Conti">
+
+            <label for="f-email-err">Email</label>
+            <input id="f-email-err" name="email" type="email" required
+              aria-invalid="true" value="giulia@">
+            <p class="field-error">Error: enter a valid email.</p>
+
+            <label for="f-message-err">Message</label>
+            <textarea id="f-message-err" name="message" rows="5" required
+              aria-invalid="true"></textarea>
+            <p class="field-error">Error: fill in the message.</p>
+
+            <a class="action-btn" href="#" data-state-target="default">Submit application</a>
+          </form>
+
+          <p class="zone-action">Помилка: підсвічені поля форми
+          (flows.md, Flow 1, вузол H). Вихід — виправити поля й
+          надіслати ще раз: посилання веде назад на базову панель
+          (`H` → `F`, не тупик).</p>
+        </section>
+
+        <section class="zone" aria-label="Контактна форма — помилка: сервіс недоступний">
+          <span class="zone-label">Зона: контактна форма, помилка —
+          сервіс недоступний (flows.md, Flow 1, вузол J → K)</span>
+          <p class="state-icon state-icon--error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></p>
+          <p><strong>Error: service unavailable.</strong> The
+          application from Giulia Conti (Winery) was filled in
+          correctly, but it didn't go through.</p>
+          <p>
+            <a class="action-btn" href="#" data-state-target="loading">Try
+            again</a>
+          </p>
+          <p class="zone-action">Вихід «спробувати ще» — flows.md, Flow
+          1, вузол L (`Так` → `I`). Якщо не спробувати ще раз, flows.md
+          документує це як тупик (`L` → `Ні` → `M`: «виноробня йде з
+          сайту, не достукавшись»); іншого каналу підтримки ресерч не
+          називає.</p>
+        </section>
+
+        </div>
+
+        <div data-state="loading" hidden data-title="Contact form — loading — VH Selection (wireframe)">
+        <!--
+          Стан «завантаження». flows.md, Flow 1, вузол I: "Завантаження:
+          заявка надсилається" — продукт чекає підтвердження від
+          сервісу, що заявку прийнято (I → J). Це екран дії (надсилання
+          даних), не контент-екран, тож замість сірих заглушок на місці
+          вмісту показано саму форму в неактивному стані з уже
+          внесеними значеннями — поля заблоковані (disabled), доки
+          триває надсилання.
+        -->
+        <section class="zone" aria-label="Контактна форма — завантаження">
+          <span class="zone-label">Зона: контактна форма, завантаження
+          (flows.md, Flow 1, вузол I)</span>
+          <h1>Start the conversation</h1>
+
+          <form>
+            <label for="f-role-load">I am a</label>
+            <select id="f-role-load" name="role" disabled>
+              <option selected>Winery</option>
+            </select>
+
+            <label for="f-name-load">Name</label>
+            <input id="f-name-load" type="text" disabled value="Giulia Conti">
+
+            <label for="f-email-load">Email</label>
+            <input id="f-email-load" type="email" disabled value="giulia@contirosso.it">
+
+            <label for="f-message-load">Message</label>
+            <textarea id="f-message-load" rows="5" disabled>Looking for an importer in Scandinavia for our sparkling wine range.</textarea>
+
+            <button type="submit" disabled>Submitting…</button>
+          </form>
+
+          <p class="zone-action">Завантаження: заявка надсилається.
+          Продукт чекає підтвердження від сервісу, що заявку прийнято
+          (flows.md, Flow 1, вузол I → J).</p>
+          <p class="zone-action">Симуляція результату надсилання —
+          рішення автоматичне, сторінка не має власної дії (flows.md,
+          Flow 1, вузол J — «Заявка дійшла успішно?»): <a
+          href="#" data-state-target="success">→ Так, дійшла (успіх)</a> · <a
+          href="#" data-state-target="error">→ Ні, сервіс недоступний
+          (помилка)</a></p>
+        </section>
+        </div>
+
+        <div data-state="success" hidden data-title="Contact form — success — VH Selection (wireframe)">
+        <!--
+          Стан «успіх» (екран дії, sitemap.md → «Стани»: людина вносить
+          дані заявки — успіх застосовний). flows.md, Flow 1, вузол N:
+          "Контактна форма: підтвердження отримано". Далі за flow:
+          N → O «Куратор зв'язується особисто — поза сайтом» → P «Main
+          job закрито». Вузол P — за межею того, що показує сайт
+          (flows.md, «Чесна межа»; sitemap.md, сутність УГОДА — `[?]`),
+          тут не зображений як дія сайту.
+        -->
+        <section class="zone" aria-label="Контактна форма — успіх">
+          <span class="zone-label">Зона: контактна форма, успіх
+          (flows.md, Flow 1, вузол N; job R4 запускає Main job)</span>
+          <h1>Thank you — application received</h1>
+          <p>We've received your application as a <strong>Winery</strong>
+          from Giulia Conti (giulia@contirosso.it).</p>
+          <p>Next: a VH Selection curator will contact you personally
+          — outside the site.</p>
+          <p class="zone-action">Головна дія зони: немає — це
+          підтверджувальний кінець дії. Сама домовленість про експорт
+          (flows.md, вузол P) фіксується поза сайтом — межа того, що
+          сайт відстежує (flows.md, «Чесна межа»; sitemap.md, сутність
+          УГОДА — `[?]`).</p>
+        </section>
+        </div>
 
       </main>
 
@@ -119,6 +277,7 @@
 </div>
 <script src="../_nav/tree.js"></script>
 <script src="../_nav/nav.js"></script>
+<script src="_frame.js"></script>
 <script src="../design-system/select.js"></script>
 </body>
 </html>

@@ -38,6 +38,33 @@
         ],
         "createdAt": "2026-12-15T17:54:55.686Z",
         "reason": "quote-attr — навмисно дрібний підпис цитати (fine print), той самий розмір, що й .source-note на цій сторінці, не основний текст"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "wireframes/home.html"
+        ],
+        "createdAt": "2026-12-21T19:20:04.980Z",
+        "reason": "user confirmed (2026-12-15): ЕКРАНИ screens revert to plain gray prototype, no design-system typography scale — flat hierarchy is the intended prototype look, not a defect"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "wireframes/home-empty.html"
+        ],
+        "createdAt": "2026-12-21T19:20:05.064Z",
+        "reason": "user confirmed (2026-12-15): same gray-prototype revert as home.html"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "wireframes/winery.html"
+        ],
+        "createdAt": "2026-12-21T19:20:05.177Z",
+        "reason": "user confirmed (2026-12-15): same gray-prototype revert as home.html"
       }
     ]
   }

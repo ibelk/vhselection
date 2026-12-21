@@ -138,17 +138,28 @@ blockquote {
   color: var(--color-ink);
 }
 
+/* Без рамки на кожній клітинці — той самий прийом, що й
+   design-system/kit.css (тримати в синхроні), concept/references.md
+   «Раунд 6» — The Editorial Data Table, на пряме прохання користувача
+   «застосуй форму і таблицю» (2026-12-16). */
 table {
   font-family: var(--font-body);
 }
+table th, table td {
+  border: none;
+}
 table th {
-  background: var(--color-neutral-bg);
+  background: none;
   color: var(--color-ink);
   font-family: var(--font-display);
   font-variant: small-caps;
+  border-bottom: 2px solid var(--color-ink);
 }
-table th, table td {
-  border-color: var(--color-border);
+table td {
+  border-bottom: 1px solid var(--color-border);
+}
+table tbody tr:last-child td {
+  border-bottom: none;
 }
 table a, table a:visited {
   color: var(--color-accent);
@@ -328,19 +339,24 @@ table a, table a:visited {
    жодним CSS (DESIGN.md → «Кастомний dropdown»). Поведінка —
    design-system/select.js. */
 .select { position: relative; margin-bottom: 14px; }
+/* Без боксу — лише нижня лінія, той самий прийом, що на звичайних
+   полях у kit.css (тримати в синхроні): Раунд 6, Essie Wine
+   «Underline Input Field», на пряме прохання користувача «застосуй
+   форму і таблицю» (2026-12-16). */
 .select-trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
   width: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
-  padding: 8px var(--space-3);
+  padding: 8px 0;
   cursor: pointer;
 }
 .select-trigger:focus-visible,

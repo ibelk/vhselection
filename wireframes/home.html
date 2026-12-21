@@ -1,18 +1,24 @@
 <!--
   Головний (sitemap.md → «Екрани», головний екран продукту).
-  Базова (робоча) сторінка. Обслуговує flows.md, Flow 1 (Main job,
-  primary-персона — Виноробня без власного sales-ресурсу):
+  Обслуговує flows.md, Flow 1 (Main job, primary-персона — Виноробня
+  без власного sales-ресурсу):
     Start → A["Головний"] → B{"Є бодай один named-відгук?"}
-    → D["Блок довіри з named-відгуком"] (цей, заповнений варіант)
+    → D["Блок довіри з named-відгуком"] (базовий стан)
     → E["Контактна форма"]
-  Порожній варіант вузла B (гілка "Ні" → C) — окрема сторінка
-  home-empty.html, тут не показано. Помилка/завантаження — так само
-  окремі сторінки (home-error.html, home-loading.html); у Головного
-  немає стану «успіх» — це не екран дії (sitemap.md → «Стани»).
+  Усі стани — базовий, порожній, помилка, завантаження — тепер в
+  одному файлі, не окремих сторінках (на пряме прохання користувача
+  2026-12-21: «вони мають бути не окремими екранами, а як цільні
+  сторінки»). Перемикач станів (`.state-switch`) більше не веде на
+  інший `.html` — клік міняє `data-state`-панель у `<main>` через
+  спільний `_frame.js`, без перезавантаження сторінки. Перехід МІЖ
+  маршрутами (Головний/Каталог/Контакт) і далі лишається справжнім
+  посиланням — не чіпали.
   Додано за фідбеком користувача (сторінка здавалась закороткою):
   «Воронка відбору»/умова ризику й «Для кого цей сайт» після хіро,
   соцмережі у футері — кожен зі своїм джерелом (research.md/
   CLAUDE.md), зареєстровані в sitemap.md → «Екрани», рядок Головний.
+  Ці дві зони й хіро не залежать від стану — однакові в усіх чотирьох
+  панелях нижче.
 -->
 <!doctype html>
 <html lang="en">
@@ -36,12 +42,13 @@
 
       <nav class="zone state-switch" aria-label="Стани екрана «Головний»">
         <span class="zone-label">Стани цього екрана
-        (wireframes/_conventions.md)</span>
+        (wireframes/_conventions.md) — перемикаються на місці, не
+        окремими сторінками</span>
         <ul>
-          <li class="current">Базова, робочий вигляд (поточна)</li>
-          <li><a href="home-empty.html">Порожній</a></li>
-          <li><a href="home-error.html">Помилка</a></li>
-          <li><a href="home-loading.html">Завантаження</a></li>
+          <li class="current"><a href="#" data-state-target="default">Базова, робочий вигляд (поточна)</a></li>
+          <li><a href="#" data-state-target="empty">Порожній</a></li>
+          <li><a href="#" data-state-target="error">Помилка</a></li>
+          <li><a href="#" data-state-target="loading">Завантаження</a></li>
         </ul>
       </nav>
 
@@ -58,6 +65,8 @@
       </header>
 
       <main>
+
+        <div data-state="default" data-title="Home — VH Selection (wireframe)">
 
         <section class="zone" aria-label="Main job primary-персони">
           <span class="zone-label">Зона: Main job (flows.md, Flow 1,
@@ -176,6 +185,192 @@
           а не безлика заявка»).</p>
         </section>
 
+        </div>
+
+        <div data-state="empty" hidden data-title="Home — empty — VH Selection (wireframe)">
+        <!--
+          Порожній стан. flows.md, Flow 1, вузол B → C: "Порожній стан:
+          блок довіри без прикладу" (немає named-відгуку) → C → E,
+          одразу веде на Контактну форму — не тупик.
+          flows.md, Flow 3, вузол E → F: "Порожній стан: лише загальні
+          слова без критеріїв" (чекліст є, але не конкретний) → F → G;
+          за цим flow — задокументований тупик (людина йде з сайту, не
+          дійшовши до каталогу). Тут усе одно лишаємо видимий вихід —
+          ту саму дію «Почати розмову» в зоні Main job і глобальну
+          навігацію; власного відновлення для цього випадку ресерч не
+          документує. Виправлено після суворої перевірки голосу: цей
+          самий вихід тепер продубльовано в реальному тексті кожної
+          порожньої зони (не лише в `.zone-action`), інакше він не
+          потрапляв у microcopy.md.
+          Хіро, воронка й «Для кого цей сайт» — статичні, не залежать
+          від цього стану, тому не дублюються тут; показує лише
+          панель default одночасно з empty було б зайвим — цю розмітку
+          нижче показують обидва стани через activate() у _frame.js.
+        -->
+
+        <section class="zone" aria-label="Main job primary-персони">
+          <span class="zone-label">Зона: Main job (flows.md, Flow 1,
+          вузол A → E)</span>
+          <h1>Reach a real export deal through a vetted
+          partner</h1>
+          <p>For wineries without an in-house international sales
+          team. We open access to promising wine markets and connect
+          you directly with vetted importers. We guide your export
+          growth from start to finish.</p>
+          <p>
+            <a class="action-btn" href="contact.html">Start the
+            conversation →</a>
+          </p>
+          <p class="zone-action">Головна дія зони: перехід на
+          Контактну форму — перший крок Main job, 1 клік з Головного
+          (flows.md, Flow 1, вузол E; sitemap.md, screen «Контактна
+          форма / «Почати розмову»»).</p>
+        </section>
+
+        <section class="zone" aria-label="Воронка відбору / умова ризику">
+          <span class="zone-label">Зона: воронка відбору — гіпотеза
+          (research.md, БЕНЧМАРК «Топ-3 механізми для MVP» п.3;
+          МАРКЕТИНГ «Що перенести в MVP» п.5 — зразок Toptal / MAC
+          Wine Services)</span>
+          <p><strong>Exact figures aren't confirmed yet.</strong></p>
+          <div class="chart-rows">
+            <div class="chart-row">
+              <i class="bi bi-envelope-open chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Applications reviewed monthly</span>
+              <span class="chart-value stat-placeholder">[?] N</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+            <div class="chart-row">
+              <i class="bi bi-patch-check chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Accepted into the portfolio</span>
+              <span class="chart-value stat-placeholder">[?] X%</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+            <div class="chart-row">
+              <i class="bi bi-building chart-icon" aria-hidden="true"></i>
+              <span class="chart-label">Wineries represented</span>
+              <span class="chart-value stat-placeholder">[?] N</span>
+            </div>
+            <div class="chart-track"><div class="chart-fill"></div></div>
+          </div>
+          <p class="zone-action">Головна дія зони: немає окремого
+          переходу — підсилює довіру поряд із хіро цифрою, а не лише
+          словом (research.md, БЕНЧМАРК: «подавати впевненим тоном...
+          але з розкритими, перевірними цифрами»). Поза flows.md —
+          статичний блок без власних станів (sitemap.md → «Стани»).</p>
+        </section>
+
+        <section class="zone" aria-label="Для кого цей сайт">
+          <span class="zone-label">Зона: аудиторія (CLAUDE.md, «Опис
+          продукту» → «Аудиторія»)</span>
+          <h2>Who we're for</h2>
+
+          <h3>Wineries</h3>
+          <p>Family and mid-scale wineries: want to start exporting or
+          enter new markets, don't have an in-house international
+          sales team, are looking for a representative at trade fairs
+          abroad or an importer. For them, VH Selection is an
+          international export partner.</p>
+
+          <h3>Importers and distributors</h3>
+          <p>Importers, national distributors, wine retail chains,
+          HoReCa distributors, wine buyers — the company is a source
+          of vetted producers.</p>
+
+          <p class="zone-action">Головна дія зони: немає окремого
+          переходу — уточнює, що Головний однаковий вхід для обох
+          персон (sitemap.md, розділ «Навігація»), перш ніж показати
+          докази довіри нижче.</p>
+        </section>
+
+        <section class="zone" aria-label="Блок довіри: named-відгук — порожній стан">
+          <span class="zone-label">Зона: блок довіри — named-відгук,
+          порожній стан (flows.md, Flow 1, вузол C; sitemap.md →
+          «Стани»)</span>
+          <p class="state-icon"><i class="bi bi-chat-square-quote" aria-hidden="true"></i></p>
+          <p>No partner testimonial published yet.</p>
+          <p><a href="contact.html">Start the conversation</a></p>
+          <p class="zone-action">Вихід: не тупик — flows.md (Flow 1,
+          вузол `C` → `E`) веде одразу далі, на Контактну форму (та
+          сама дія, що в зоні Main job вище).</p>
+        </section>
+
+        <section class="zone" aria-label="Чекліст критеріїв відбору — порожній стан">
+          <span class="zone-label">Зона: чекліст критеріїв відбору,
+          порожній стан (flows.md, Flow 3, вузол F; sitemap.md →
+          «Стани»)</span>
+          <h2>How we select partners</h2>
+          <p class="state-icon"><i class="bi bi-clipboard-x" aria-hidden="true"></i></p>
+          <p>Detailed criteria aren't published yet. We only work
+          with vetted partners.</p>
+          <p><a href="contact.html">Start the conversation</a></p>
+          <p class="zone-action">Вихід: flows.md (Flow 3, вузол `F` →
+          `G`) документує це як тупик у межах цього конкретного flow —
+          без конкретних критеріїв людина здебільшого йде з сайту, не
+          дійшовши до каталогу. Власного відновлення для ЦЬОГО flow
+          ресерч не описує; лишається той самий загальний вихід, що й
+          у зоні Main job вище, і глобальна навігація в хедері.</p>
+        </section>
+
+        </div>
+
+        <div data-state="error" hidden data-title="Home — error — VH Selection (wireframe)">
+        <!--
+          Стан «помилка». flows.md, Flow 3, вузол C: "Помилка: Головний
+          не завантажився" — уся сторінка, а не окремий блок: якщо
+          сторінка не завантажилась, не завантажилось нічого з неї.
+          Вихід за flows.md, вузол C1 {"Пробує ще раз?"}: Так →
+          A1 (повторне завантаження — тепер перемикає на панель
+          loading, не веде на інший файл), Ні → D (тупик,
+          задокументований ресерчем). Тут даємо обидва видимі виходи:
+          «Спробувати ще раз» і звернення через Контактну форму.
+        -->
+        <section class="zone" aria-label="Головний — помилка">
+          <span class="zone-label">Зона: уся сторінка Головний,
+          помилка (sitemap.md → «Екрани»; flows.md, Flow 3, вузол C,
+          переглянуто — стосується всієї сторінки, не окремого
+          блоку)</span>
+          <p class="state-icon state-icon--error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></p>
+          <p><strong>Error:</strong> the page failed to load.</p>
+          <p>
+            <a class="action-btn" href="#" data-state-target="loading">Try
+            again</a>
+          </p>
+          <p class="zone-action">Якщо проблема повторюється — <a
+          href="contact.html">contact us through the form</a>. Вихід
+          «спробувати ще» — flows.md, Flow 3, вузол `C1`; звернення по
+          допомогу flows.md не документує (там це задокументований
+          тупик `D`), додано, щоб не лишати сторінку без виходу.</p>
+        </section>
+        </div>
+
+        <div data-state="loading" hidden data-title="Home — loading — VH Selection (wireframe)">
+        <!--
+          Стан «завантаження». flows.md, Flow 3, вузол A1: "Завантаження:
+          Головний" — уся сторінка завантажується одним цілим, а не
+          окремими блоками.
+        -->
+        <section class="zone" aria-label="Головний — завантаження">
+          <span class="zone-label">Зона: уся сторінка Головний,
+          завантаження (sitemap.md → «Екрани»; flows.md, Flow 3, вузол
+          A1, переглянуто — стосується всієї сторінки, не окремого
+          блоку)</span>
+          <p>Loading…</p>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line short" aria-hidden="true"></div>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line short" aria-hidden="true"></div>
+          <p class="zone-action">Симуляція результату завантаження —
+          рішення автоматичне, сторінка не має власної дії (flows.md,
+          Flow 3, вузол B — «Сторінка завантажилась?»): <a
+          href="#" data-state-target="default">→ Так, завантажилась
+          (базова сторінка)</a> · <a href="#"
+          data-state-target="error">→ Ні, не вдалося (помилка)</a></p>
+        </section>
+        </div>
+
       </main>
 
       <footer class="site-footer">
@@ -202,5 +397,6 @@
 </div>
 <script src="../_nav/tree.js"></script>
 <script src="../_nav/nav.js"></script>
+<script src="_frame.js"></script>
 </body>
 </html>

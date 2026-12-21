@@ -1,6 +1,6 @@
 <!--
   Список виноробень (sitemap.md → «Екрани», група «Каталог»,
-  сутності ВИНОРОБНЯ, ВИНО). Базова (робочий вигляд) сторінка.
+  сутності ВИНОРОБНЯ, ВИНО).
   Job R1 — jtbd.md: «звузити вибір до реально підходящих партнерів»
   (Secondary, Імпортер-дослідник каталогу); підтримує й E2.
   Обслуговує flows.md, Flow 2:
@@ -9,8 +9,16 @@
     G["Обирає фільтри: регіон, сорт, сертифікати"]
     → H{"Фільтри повертають результати?"} → (Так) →
     L["Переглядає список карток"]
-  Інші стани — catalog-empty.html (два випадки: вузли `D2`, `I`),
-  catalog-error.html (вузол `E`), catalog-loading.html (вузол `C`).
+  Усі стани — базовий, порожній (два випадки: D2, I), помилка,
+  завантаження — тепер в одному файлі, не окремих сторінках (на пряме
+  прохання користувача 2026-12-21: «вони мають бути не окремими
+  екранами, а як цільні сторінки»). Перемикач станів (`.state-switch`)
+  і всі внутрішні переходи між станами цього самого екрана більше не
+  ведуть на інший `.html` — клік міняє `data-state`-панель у `<main>`
+  через спільний `_frame.js`. Перехід на Картку виноробні
+  (`winery.html#loading`) — інший маршрут, лишається справжнім
+  посиланням; `#loading` лише просить winery.html одразу показати
+  свою панель завантаження (flows.md, вузол `L` → `M0`).
   Успіх — «—» (sitemap.md → «Стани»): не екран дії.
   Крок 08: текст інтерфейсу переписано англійською (research.md,
   ВИСНОВОК 6 — сайт стартує англійською). Цей коментар, .zone-label,
@@ -42,12 +50,13 @@
 
       <nav class="zone state-switch" aria-label="Стани екрана «Список виноробень»">
         <span class="zone-label">Стани цього екрана
-        (wireframes/_conventions.md)</span>
+        (wireframes/_conventions.md) — перемикаються на місці, не
+        окремими сторінками</span>
         <ul>
-          <li class="current">Базова, робочий вигляд (поточна)</li>
-          <li><a href="catalog-empty.html">Порожній</a></li>
-          <li><a href="catalog-error.html">Помилка</a></li>
-          <li><a href="catalog-loading.html">Завантаження</a></li>
+          <li class="current"><a href="#" data-state-target="default">Базова, робочий вигляд (поточна)</a></li>
+          <li><a href="#" data-state-target="empty">Порожній</a></li>
+          <li><a href="#" data-state-target="error">Помилка</a></li>
+          <li><a href="#" data-state-target="loading">Завантаження</a></li>
         </ul>
       </nav>
 
@@ -64,6 +73,8 @@
       </header>
 
       <main>
+
+        <div data-state="default" data-title="Winery list — VH Selection (wireframe)">
 
         <aside class="zone" aria-label="Фільтри каталогу">
           <span class="zone-label">Зона: фільтри (sitemap.md →
@@ -115,7 +126,7 @@
           </form>
 
           <p class="zone-action">Симуляція: <a
-          href="catalog-empty.html">фільтри не дали результату
+          href="#" data-state-target="empty">фільтри не дали результату
           (`H` → `I`)</a> — рішення автоматичне, сторінка не має
           власної кнопки «Застосувати» (вайрфрейм фільтрів без
           бекенду).</p>
@@ -138,25 +149,25 @@
             </thead>
             <tbody>
               <tr>
-                <td><a href="winery-loading.html">Tenuta Conti Rosso</a></td>
+                <td><a href="winery.html#loading">Tenuta Conti Rosso</a></td>
                 <td>Toscana, Italia</td>
                 <td>still, red</td>
                 <td>DOCG</td>
               </tr>
               <tr>
-                <td><a href="winery-loading.html">Château Vallière</a></td>
+                <td><a href="winery.html#loading">Château Vallière</a></td>
                 <td>Bordeaux, France</td>
                 <td>still, red</td>
                 <td>AOC</td>
               </tr>
               <tr>
-                <td><a href="winery-loading.html">Masseria delle Rose</a></td>
+                <td><a href="winery.html#loading">Masseria delle Rose</a></td>
                 <td>Puglia, Italia</td>
                 <td>still, rosé/white</td>
                 <td>DOC</td>
               </tr>
               <tr>
-                <td><a href="winery-loading.html">Domaine Hauterive</a></td>
+                <td><a href="winery.html#loading">Domaine Hauterive</a></td>
                 <td>Languedoc, France</td>
                 <td>sparkling</td>
                 <td>AOC</td>
@@ -168,6 +179,168 @@
           виноробні — веде на завантаження картки (flows.md, Flow 2,
           вузол `L` → `M0`), не одразу на готову картку.</p>
         </section>
+
+        </div>
+
+        <div data-state="empty" hidden data-title="Winery list — empty — VH Selection (wireframe)">
+        <!--
+          Порожній стан — sitemap.md → «Стани» реєструє два реальні
+          випадки, обидва показано тут:
+          1. flows.md, Flow 2, вузол D1 → D2: "Порожній стан: каталог
+             ще порожній" (жодного партнера). Вихід — flows.md, вузол
+             D2 → D3: задокументований тупик лише в межах ЦЬОГО flow
+             («немає кого показати, іде з сайту»). Фільтрів тут не
+             показуємо (нема що фільтрувати).
+          2. flows.md, Flow 2, вузол H → I: "Порожній стан: немає
+             виноробень за цими фільтрами". Показуємо ті самі фільтри
+             (щоб бачила свій вибір) + повідомлення. Рішення J
+             {"Пробує ширші фільтри?"}: Так → G (назад до базової
+             панелі з фільтрами); Ні → задокументований тупик K
+             («іде з сайту, не знайшовши») — сторінки немає, чесно
+             позначено прозою.
+        -->
+
+        <section id="cold-start" class="zone" aria-label="Порожній стан: каталог ще порожній">
+          <span class="zone-label">Зона: каталог ще порожній
+          (flows.md, Flow 2, вузол D2; sitemap.md → «Стани»)</span>
+          <h1>Winery list</h1>
+          <p class="state-icon"><i class="bi bi-shop" aria-hidden="true"></i></p>
+          <p>No partners published in the catalog yet.</p>
+          <p>
+            <a class="action-btn" href="contact.html">Start the
+            conversation</a>
+          </p>
+          <p class="zone-action">Вихід: flows.md (Flow 2, вузол `D2`
+          → `D3`) документує це як тупик у межах цього конкретного
+          flow — «немає кого показати, імпортер іде з сайту».
+          Власного відновлення для ЦЬОГО flow ресерч не описує, але
+          сторінка не лишається без дії: той самий загальний вихід
+          «Почати розмову», що й на Головному та Картці виноробні
+          (voice.md, Мікрокопі → «Порожній стан»), плюс постійна
+          глобальна навігація в хедері.</p>
+        </section>
+
+        <section class="zone" aria-label="Порожній стан: немає виноробень за фільтрами">
+          <span class="zone-label">Зона: фільтри не дали результату
+          (flows.md, Flow 2, вузол H → I; sitemap.md → «Стани»)</span>
+
+          <aside aria-label="Поточний вибір фільтрів">
+          <form>
+            <label id="f-region-label-2" for="f-region-trigger-2">Region / country of origin</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-region-trigger-2"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-region-label-2 f-region-trigger-2">
+                <span class="select-value">Puglia, Italia</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-region-list-2" aria-labelledby="f-region-label-2" tabindex="-1" hidden>
+                <li role="option" id="f-region-opt-2-0" aria-selected="false" data-value=""><span>Any region</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-2-1" aria-selected="false" data-value="toscana"><span>Toscana, Italia</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-2-2" aria-selected="false" data-value="bordeaux"><span>Bordeaux, France</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-2-3" aria-selected="true" data-value="puglia"><span>Puglia, Italia</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-region-opt-2-4" aria-selected="false" data-value="languedoc"><span>Languedoc, France</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="region" value="puglia">
+            </div>
+
+            <label id="f-variety-label-2" for="f-variety-trigger-2">Variety / specialty</label>
+            <div class="select" data-select>
+              <button type="button" class="select-trigger" id="f-variety-trigger-2"
+                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="f-variety-label-2 f-variety-trigger-2">
+                <span class="select-value">Sparkling</span>
+                <i class="bi bi-chevron-down select-caret" aria-hidden="true"></i>
+              </button>
+              <ul class="select-list" role="listbox" id="f-variety-list-2" aria-labelledby="f-variety-label-2" tabindex="-1" hidden>
+                <li role="option" id="f-variety-opt-2-0" aria-selected="false" data-value=""><span>Any specialty</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-variety-opt-2-1" aria-selected="false" data-value="still-red"><span>Still, red</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-variety-opt-2-2" aria-selected="false" data-value="still-white-rose"><span>Still, rosé/white</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+                <li role="option" id="f-variety-opt-2-3" aria-selected="true" data-value="sparkling"><span>Sparkling</span><i class="bi bi-check select-check" aria-hidden="true"></i></li>
+              </ul>
+              <input type="hidden" name="variety" value="sparkling">
+            </div>
+
+            <fieldset>
+              <legend>Certifications</legend>
+              <label class="checkbox"><input type="checkbox" name="cert" value="docg" checked><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOCG</span></label>
+              <label class="checkbox"><input type="checkbox" name="cert" value="doc"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">DOC</span></label>
+              <label class="checkbox"><input type="checkbox" name="cert" value="aoc"><span class="checkbox-box"><i class="bi bi-check" aria-hidden="true"></i></span><span class="checkbox-label">AOC</span></label>
+            </fieldset>
+          </form>
+          </aside>
+
+          <p class="state-icon"><i class="bi bi-funnel" aria-hidden="true"></i></p>
+          <p>No wineries match these filters. None in the catalog fit
+          this combination.</p>
+          <p>
+            <a class="action-btn" href="#" data-state-target="default">Try broader
+            filters</a>
+          </p>
+          <p class="zone-action">Вихід «ширші фільтри» — flows.md,
+          Flow 2, вузол `J` (`Так` → `G`), веде назад на базову
+          панель з фільтрами. Якщо не пробує ширші фільтри,
+          flows.md документує це як тупик (`J` → `Ні` → `K`: «іде з
+          сайту, не знайшовши») — сторінки для цього немає, чесно
+          позначено тут проти вигадування зайвого екрана.</p>
+        </section>
+
+        </div>
+
+        <div data-state="error" hidden data-title="Winery list — error — VH Selection (wireframe)">
+        <!--
+          Стан «помилка». flows.md, Flow 2, вузол E: "Помилка: каталог
+          недоступний". Вихід за flows.md, вузол E1 {"Пробує ще раз?"}:
+          Так → C (повторне завантаження, тепер перемикає на панель
+          loading); Ні → F — задокументований тупик («імпортер іде з
+          сайту»), сторінки немає, чесно позначено прозою.
+        -->
+        <section class="zone" aria-label="Помилка: каталог недоступний">
+          <span class="zone-label">Зона: каталог недоступний
+          (flows.md, Flow 2, вузол E)</span>
+          <h1>Winery list</h1>
+          <p class="state-icon state-icon--error"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></p>
+          <p><strong>Error: the catalog is unavailable.</strong> The
+          winery list failed to load.</p>
+          <p>
+            <a class="action-btn" href="#" data-state-target="loading">Try
+            again</a>
+          </p>
+          <p class="zone-action">Вихід «спробувати ще» — flows.md,
+          Flow 2, вузол `E1` (`Так` → `C`). Якщо не спробувати ще
+          раз, flows.md документує це як тупик (`E1` → `Ні` → `F`:
+          «імпортер іде з сайту») — сторінки для цього немає, чесно
+          позначено тут.</p>
+        </section>
+        </div>
+
+        <div data-state="loading" hidden data-title="Winery list — loading — VH Selection (wireframe)">
+        <!--
+          Стан «завантаження». flows.md, Flow 2, вузол C: "Завантаження:
+          список виноробень". Сірі заглушки замінюють зону списку
+          карток; рішення D {"Список завантажився?"} і, якщо так, D1
+          {"Чи є хоч одна виноробня в каталозі?"} — автоматичні,
+          сторінка симулює всі три можливі результати цього ланцюжка.
+        -->
+        <section class="zone" aria-label="Завантаження: список виноробень">
+          <span class="zone-label">Зона: список карток ВИНОРОБНЯ,
+          завантаження (flows.md, Flow 2, вузол C)</span>
+          <h1>Winery list</h1>
+          <p>Loading…</p>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line" aria-hidden="true"></div>
+          <div class="skeleton-line short" aria-hidden="true"></div>
+
+          <p class="zone-action">Симуляція результату завантаження —
+          рішення автоматичне, сторінка не має власної дії (flows.md,
+          Flow 2, вузли `D` «Список завантажився?» і, якщо так, `D1`
+          «Чи є хоч одна виноробня в каталозі?»): <a
+          href="#" data-state-target="error">→ Ні, не вдалося (помилка)</a> ·
+          <a href="#" data-state-target="empty">→ Так, завантажився,
+          але каталог порожній (порожній стан, холодний старт)</a> ·
+          <a href="#" data-state-target="default">→ Так, завантажився і є виноробні
+          (базова сторінка)</a></p>
+        </section>
+        </div>
 
       </main>
 
@@ -184,6 +357,7 @@
 </div>
 <script src="../_nav/tree.js"></script>
 <script src="../_nav/nav.js"></script>
+<script src="_frame.js"></script>
 <script src="../design-system/select.js"></script>
 </body>
 </html>
