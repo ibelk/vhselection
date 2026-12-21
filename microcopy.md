@@ -94,6 +94,8 @@
 | `contact.success.next-steps` | contact-success | контактна форма, успіх | Next: a VH Selection curator will contact you personally — outside the site. | текст | продукт | Виправлено на кроці 03 (прибрано зайву примітку-джерело); перекладено на кроці 08 |
 | `catalog.title` | catalog | список виноробень | Winery list | заголовок | продукт | |
 | `catalog.intro` | catalog | фільтри каталогу | Narrow your search to the partners that truly fit. By region, variety, and certifications. | текст | продукт | Виправлено на кроці 03 (примітка-джерело) і кроці 07 (коротші речення); перекладено на кроці 08 |
+| `catalog.filters.label-name` | catalog | фільтри каталогу | Winery name | підпис поля | продукт | Новий фільтр (2026-12-21) — `research.md`, ВИСНОВОК 11а: персона «Імпортер із виставки» приходить, уже знаючи назву компанії, а не через атрибути; `jtbd.md`, job R3 |
+| `catalog.filters.placeholder-name` | catalog | фільтри каталогу | e.g. Tenuta Conti Rosso | текст (placeholder) | продукт | Приклад назви — та сама виноробня, що й у `winery.html` |
 | `catalog.filters.label-region` | catalog | фільтри каталогу | Region / country of origin | підпис поля | продукт | |
 | `catalog.filters.option-region-any` | catalog | фільтри каталогу | Any region | текст | продукт | |
 | `catalog.filters.option-region-toscana` | catalog | фільтри каталогу | Toscana, Italia | текст | зовнішні дані | Географічна назва, не продуктовий текст |
