@@ -27,8 +27,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home — VH Selection (wireframe)</title>
 <link rel="stylesheet" href="../_nav/nav.css">
-<link rel="stylesheet" href="_frame.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="_frame.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
@@ -71,20 +74,27 @@
         <section class="zone" aria-label="Main job primary-персони">
           <span class="zone-label">Зона: Main job (flows.md, Flow 1,
           вузол A → E)</span>
-          <h1>Reach a real export deal through a vetted
-          partner</h1>
-          <p>For wineries without an in-house international sales
-          team. We open access to promising wine markets and connect
-          you directly with vetted importers. We guide your export
-          growth from start to finish.</p>
-          <p>
-            <a class="action-btn" href="contact.html">Start the
-            conversation →</a>
-          </p>
+          <div class="hero-grid">
+            <div>
+              <h1>Reach a real export deal through a vetted
+              partner</h1>
+              <p>For wineries without an in-house international sales
+              team. We open access to promising wine markets and connect
+              you directly with vetted importers. We guide your export
+              growth from start to finish.</p>
+              <p>
+                <a class="action-btn" href="contact.html">Start the
+                conversation →</a>
+              </p>
+            </div>
+            <div class="photo-placeholder" role="img" aria-label="Фото: виноградник або дегустація (плейсхолдер, реального фото ще нема)">Фото виноградні</div>
+          </div>
           <p class="zone-action">Головна дія зони: перехід на
           Контактну форму — перший крок Main job, 1 клік з Головного
           (flows.md, Flow 1, вузол E; sitemap.md, screen «Контактна
-          форма / «Почати розмову»»).</p>
+          форма / «Почати розмову»»). Фото праворуч — плейсхолдер
+          (патерн «блок кольору замість dashed-рамки» з референсу
+          2026-12-21, DESIGN.md), не підключене джерело світлин.</p>
         </section>
 
         <section class="zone" aria-label="Воронка відбору / умова ризику">
@@ -93,31 +103,34 @@
           МАРКЕТИНГ «Що перенести в MVP» п.5 — зразок Toptal / MAC
           Wine Services)</span>
           <p><strong>Exact figures aren't confirmed yet.</strong></p>
-          <div class="chart-rows">
-            <div class="chart-row">
-              <i class="bi bi-envelope-open chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Applications reviewed monthly</span>
-              <span class="chart-value stat-placeholder">[?] N</span>
+          <div class="process-stepper">
+            <div class="process-step">
+              <span class="process-step-line" aria-hidden="true"></span>
+              <span class="process-step-dot"><i class="bi bi-envelope-open" aria-hidden="true"></i></span>
+              <span class="process-step-value stat-placeholder">[?] N</span>
+              <span class="process-step-label">Applications reviewed monthly</span>
             </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
-            <div class="chart-row">
-              <i class="bi bi-patch-check chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Accepted into the portfolio</span>
-              <span class="chart-value stat-placeholder">[?] X%</span>
+            <div class="process-step">
+              <span class="process-step-line" aria-hidden="true"></span>
+              <span class="process-step-dot"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+              <span class="process-step-value stat-placeholder">[?] X%</span>
+              <span class="process-step-label">Accepted into the portfolio</span>
             </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
-            <div class="chart-row">
-              <i class="bi bi-building chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Wineries represented</span>
-              <span class="chart-value stat-placeholder">[?] N</span>
+            <div class="process-step">
+              <span class="process-step-dot"><i class="bi bi-building" aria-hidden="true"></i></span>
+              <span class="process-step-value stat-placeholder">[?] N</span>
+              <span class="process-step-label">Wineries represented</span>
             </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
           </div>
           <p class="zone-action">Головна дія зони: немає окремого
           переходу — підсилює довіру поряд із хіро цифрою, а не лише
           словом (research.md, БЕНЧМАРК: «подавати впевненим тоном...
           але з розкритими, перевірними цифрами»). Поза flows.md —
-          статичний блок без власних станів (sitemap.md → «Стани»).</p>
+          статичний блок без власних станів (sitemap.md → «Стани»).
+          Розмітка — горизонтальний степер (референс CIRC REGEN,
+          DESIGN.md 2026-12-21) замість чарт-барів: та сама воронка
+          (reviewed → accepted → represented) природно читається як
+          послідовні кроки.</p>
         </section>
 
         <section class="zone" aria-label="Для кого цей сайт">
@@ -167,22 +180,36 @@
           (sitemap.md, сутність КРИТЕРІЙ ВІДБОРУ; підтримує R2/E1/S1
           — jtbd.md)</span>
           <h2>How we select partners</h2>
-          <table>
-            <thead>
-              <tr><th>Criterion</th><th>Threshold</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Active export experience</td><td>3+ years</td></tr>
-              <tr><td>Annual production volume</td><td>50,000–500,000 bottles</td></tr>
-              <tr><td>Certification of origin (DOC/DOCG/AOC or equivalent)</td><td>required</td></tr>
-              <tr><td>Personal winery inspection by a VH Selection curator</td><td>before catalog listing</td></tr>
-            </tbody>
-          </table>
+          <div class="criteria-grid">
+            <div class="criteria-card">
+              <span class="criteria-card-num">01</span>
+              <p class="criteria-card-title">Active export experience</p>
+              <p class="criteria-card-value">3+ years</p>
+            </div>
+            <div class="criteria-card">
+              <span class="criteria-card-num">02</span>
+              <p class="criteria-card-title">Annual production volume</p>
+              <p class="criteria-card-value">50,000–500,000 bottles</p>
+            </div>
+            <div class="criteria-card">
+              <span class="criteria-card-num">03</span>
+              <p class="criteria-card-title">Certification of origin (DOC/DOCG/AOC or equivalent)</p>
+              <p class="criteria-card-value">required</p>
+            </div>
+            <div class="criteria-card">
+              <span class="criteria-card-num">04</span>
+              <p class="criteria-card-title">Personal winery inspection by a VH Selection curator</p>
+              <p class="criteria-card-value">before catalog listing</p>
+            </div>
+          </div>
           <p class="zone-action">Головна дія зони: немає окремого
           переходу — контент підтверджує відбір прямо на Головному
           (sitemap.md: «без окремого переходу»); закриває одразу E1
           («бачать як конкретну компанію») і S1 («перевірений гравець,
-          а не безлика заявка»).</p>
+          а не безлика заявка»). Розмітка — картки-бейджі 01-04
+          (референс CIRC REGEN, DESIGN.md 2026-12-21) замість таблиці
+          — той самий зміст, читається як 4 рівнозначні факти, не
+          рядки даних.</p>
         </section>
 
         </div>
@@ -202,25 +229,31 @@
           самий вихід тепер продубльовано в реальному тексті кожної
           порожньої зони (не лише в `.zone-action`), інакше він не
           потрапляв у microcopy.md.
-          Хіро, воронка й «Для кого цей сайт» — статичні, не залежать
-          від цього стану, тому не дублюються тут; показує лише
-          панель default одночасно з empty було б зайвим — цю розмітку
-          нижче показують обидва стани через activate() у _frame.js.
+          Хіро, воронка й «Для кого цей сайт» продубльовані нижче (не
+          спільний DOM-вузол із панеллю default — кожна панель сама по
+          собі повний сайблінг у main, _frame.js лише ховає/показує
+          через [hidden]), розмітку синхронізовано з default-панеллю
+          2026-12-21 (нові .hero-grid/.process-stepper, див. вище).
         -->
 
         <section class="zone" aria-label="Main job primary-персони">
           <span class="zone-label">Зона: Main job (flows.md, Flow 1,
           вузол A → E)</span>
-          <h1>Reach a real export deal through a vetted
-          partner</h1>
-          <p>For wineries without an in-house international sales
-          team. We open access to promising wine markets and connect
-          you directly with vetted importers. We guide your export
-          growth from start to finish.</p>
-          <p>
-            <a class="action-btn" href="contact.html">Start the
-            conversation →</a>
-          </p>
+          <div class="hero-grid">
+            <div>
+              <h1>Reach a real export deal through a vetted
+              partner</h1>
+              <p>For wineries without an in-house international sales
+              team. We open access to promising wine markets and connect
+              you directly with vetted importers. We guide your export
+              growth from start to finish.</p>
+              <p>
+                <a class="action-btn" href="contact.html">Start the
+                conversation →</a>
+              </p>
+            </div>
+            <div class="photo-placeholder" role="img" aria-label="Фото: виноградник або дегустація (плейсхолдер, реального фото ще нема)">Фото виноградні</div>
+          </div>
           <p class="zone-action">Головна дія зони: перехід на
           Контактну форму — перший крок Main job, 1 клік з Головного
           (flows.md, Flow 1, вузол E; sitemap.md, screen «Контактна
@@ -233,25 +266,24 @@
           МАРКЕТИНГ «Що перенести в MVP» п.5 — зразок Toptal / MAC
           Wine Services)</span>
           <p><strong>Exact figures aren't confirmed yet.</strong></p>
-          <div class="chart-rows">
-            <div class="chart-row">
-              <i class="bi bi-envelope-open chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Applications reviewed monthly</span>
-              <span class="chart-value stat-placeholder">[?] N</span>
+          <div class="process-stepper">
+            <div class="process-step">
+              <span class="process-step-line" aria-hidden="true"></span>
+              <span class="process-step-dot"><i class="bi bi-envelope-open" aria-hidden="true"></i></span>
+              <span class="process-step-value stat-placeholder">[?] N</span>
+              <span class="process-step-label">Applications reviewed monthly</span>
             </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
-            <div class="chart-row">
-              <i class="bi bi-patch-check chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Accepted into the portfolio</span>
-              <span class="chart-value stat-placeholder">[?] X%</span>
+            <div class="process-step">
+              <span class="process-step-line" aria-hidden="true"></span>
+              <span class="process-step-dot"><i class="bi bi-patch-check" aria-hidden="true"></i></span>
+              <span class="process-step-value stat-placeholder">[?] X%</span>
+              <span class="process-step-label">Accepted into the portfolio</span>
             </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
-            <div class="chart-row">
-              <i class="bi bi-building chart-icon" aria-hidden="true"></i>
-              <span class="chart-label">Wineries represented</span>
-              <span class="chart-value stat-placeholder">[?] N</span>
+            <div class="process-step">
+              <span class="process-step-dot"><i class="bi bi-building" aria-hidden="true"></i></span>
+              <span class="process-step-value stat-placeholder">[?] N</span>
+              <span class="process-step-label">Wineries represented</span>
             </div>
-            <div class="chart-track"><div class="chart-fill"></div></div>
           </div>
           <p class="zone-action">Головна дія зони: немає окремого
           переходу — підсилює довіру поряд із хіро цифрою, а не лише
