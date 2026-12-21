@@ -17,7 +17,9 @@
    заокруглення референсу теж не береться. */
 
 :root {
-  --wf-accent: #6c7fe0;
+  --wf-accent: #5463af;      /* затемнено з #6c7fe0 референсу — на
+    #ffffff/#f4f6fc/#e3e7fb дає 5.55/5.14/4.52:1, проходить AA
+    (impeccable audit, 2026-12-21); відтінок той самий, періwinkle */
   --wf-accent-soft: #e3e7fb;
   --wf-surface: #f4f6fc;
   --wf-border: #d6dcf4;
